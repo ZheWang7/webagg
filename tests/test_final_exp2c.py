@@ -534,5 +534,6 @@ def test_a_refused_token_stops_selection_and_decides_nothing(env):
 
     with pytest.raises(fin.StageBlocked, match="OPENCITATIONS_ACCESS_TOKEN"):
         _sel(fin, P, world, _Bad(world))
-    decided = json.loads((fin.sel_dir(P) / "decisions.json").read_text())
+    f = fin.sel_dir(P) / "decisions.json"           # may not exist yet
+    decided = json.loads(f.read_text()) if f.exists() else {}
     assert not any(d["decision"] == "skip" for d in decided.values())
