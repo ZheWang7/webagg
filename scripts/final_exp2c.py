@@ -354,7 +354,7 @@ def build_cohort(P, *, oa=None, ep=None, oracle=None, log=print) -> dict:
     oa = oa or OpenAlexIndex()
     ep = ep or EuropePMCIndex()
     # big citing lists are several MB: allow a few retries per download
-    oracle = oracle or OpenCitationsDriver(attempts=4)
+    oracle = oracle or OpenCitationsDriver(attempts=6)
     sd = sel_dir(P)
 
     pool = fetch_pool(oa, P, log)
@@ -458,7 +458,7 @@ def _decide(c, si, oa, ep, oracle, OracleError, P, sd) -> dict:
         # unreachable oracle = no information about this paper. Skipping it
         # would let network luck choose the cohort, so stop and retry later.
         raise StageBlocked(
-            f"The oracle was unreachable for {c['doi']} ({str(e)[:90]}). "
+            f"The oracle was unreachable for {c['doi']} ({str(e)[:260]}). "
             "Nothing was decided for this paper — run again to continue. "
             "Everything decided so far is saved.")
     except OracleError as e:

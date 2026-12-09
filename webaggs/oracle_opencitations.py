@@ -87,6 +87,11 @@ class OpenCitationsDriver:
         self.max_pieces = 25                      # resumes within one try
         self._last = 0.0
 
+    def _backoff(self, attempt: int) -> float:
+        """Wait 10 s, 20 s, 40 s ... (max 2 min) between tries: a busy
+        server needs longer than a few seconds to recover."""
+        return min(self.retry_cooldown * 2 ** (attempt - 1), 120.0)
+
     def _fetch(self, url: str, headers: dict):
         """One GET that survives a connection cut off part-way.
 
@@ -166,9 +171,9 @@ class OpenCitationsDriver:
             except requests.RequestException as e:
                 # includes a download cut off part-way (ChunkedEncodingError):
                 # a big citing list is several MB and the link can drop
-                detail = type(e).__name__
+                detail = f"{type(e).__name__}: {str(e)[:140]}"
                 if not last:
-                    time.sleep(self.retry_cooldown * attempt)
+                    time.sleep(self._backoff(attempt))
                 continue
             if resp.status_code == 200:
                 try:
@@ -186,7 +191,7 @@ class OpenCitationsDriver:
             if not transient:
                 break
             if not last:
-                time.sleep(self.retry_cooldown * attempt)
+                time.sleep(self._backoff(attempt))
         kind = OracleUnavailable if transient else OracleError
         raise kind(f"Oracle request failed: {path} ({detail}). "
                    "Raising loudly — an empty or partial truth table "
