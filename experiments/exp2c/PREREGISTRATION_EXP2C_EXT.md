@@ -1,7 +1,8 @@
 # PREREGISTRATION — Experiment 2-C, extension to a full cohort
 
-**Status: DRAFT. In force only after the supervisor signs §11 and this file
-is committed, both BEFORE the first "Run All" of
+**Status: IN FORCE. Reviewed and approved verbally by the supervisor
+(Nick Koudas) on 2026-12-08, who waived a written signature. Committed
+BEFORE the first "Run All" of
 `notebooks/exp2c_final_evaluation.ipynb`.** It extends
 PREREGISTRATION_EXP2C.md (rev 4, signed) and changes nothing in it except
 what §4 states.
@@ -10,7 +11,7 @@ Drafted 2026-12-08, after the five runs of rev 4 were graded
 (3 certified, 0 violations, recall 93 to 97 percent). No run, selection or
 oracle call of the extension has been made.
 
-Supervisor sign-off: ______________________  (name / date)
+Supervisor sign-off: verbal approval, Nick Koudas, 2026-12-08 (reported by Zhe Wang)
 
 ## 1. Why extend
 
@@ -221,4 +222,4 @@ From the ledgers of both cohorts, offline:
 I have reviewed §4 (design change), §5 (cohort rule), §6 (stopping rule
 and lock) and §7 (infrastructure failures).
 
-Supervisor: ______________________   Date: ____________
+Supervisor: Nick Koudas (verbal approval, no written signature required)   Date: 2026-12-08

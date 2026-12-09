@@ -16,7 +16,7 @@ contract for every run.
 **Run All**: cohort selection, truth freeze, live runs, offline replay,
 tables and figures. Every stage skips what is already done, so it can be
 stopped and run again at any time. Its contract is
-`experiments/exp2c/PREREGISTRATION_EXP2C_EXT.md` (must be signed first).
+`experiments/exp2c/PREREGISTRATION_EXP2C_EXT.md` (approved 2026-12-08).
 
 - **Sample size.** With zero violations in n certified stops the 95% upper
   bound on the violation rate is about 3/n, so the target is 60 certified
