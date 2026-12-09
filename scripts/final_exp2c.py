@@ -69,7 +69,7 @@ PROTOCOL = {
     "min_truth": 200,               # oracle must list at least this many citers
     # an oracle list that cannot be downloaded: the paper waits and is asked
     # again on later runs; it is dropped only after this many failed
-    # attempts, each at least this far apart (a failed attempt = 6 tries)
+    # attempts, each at least this far apart (a failed attempt = 2 patient tries)
     "oracle_fail_limit": 3,
     "oracle_fail_gap_s": 1800,
     "oracle_down_streak": 3,        # this many papers in a row = server down
@@ -361,7 +361,7 @@ def build_cohort(P, *, oa=None, ep=None, oracle=None, log=print) -> dict:
     oa = oa or OpenAlexIndex(retries=6, cooldown=10.0)
     ep = ep or EuropePMCIndex(retries=6, cooldown=10.0)
     # big citing lists are several MB: allow a few retries per download
-    oracle = oracle or OpenCitationsDriver(attempts=6)
+    oracle = oracle or OpenCitationsDriver(attempts=2)
     sd = sel_dir(P)
 
     pool = fetch_pool(oa, P, log)

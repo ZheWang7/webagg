@@ -218,3 +218,30 @@ def test_a_download_that_makes_no_progress_gives_up():
                             attempts=2)
     with pytest.raises(OracleUnavailable):
         d.citers("10.1234/target", "2023-12-31")
+
+
+def test_a_server_that_goes_silent_between_pieces_is_waited_out():
+    """Real behaviour seen on 2026-12-09: a piece, then several refused
+    requests, then pieces again. Progress must be kept across the silence."""
+    from requests.exceptions import ConnectionError as ReqConn
+
+    class _Moody(_CuttingServer):
+        def __init__(self, *a, **k):
+            super().__init__(*a, **k)
+            self.n = 0
+
+        def get(self, url, headers=None, timeout=None, stream=False):
+            if "/citation-count/" not in url:
+                self.n += 1
+                if self.n % 3 == 0:               # every third request: silence
+                    raise ReqConn("RemoteDisconnected")
+            return super().get(url, headers=headers, timeout=timeout,
+                               stream=stream)
+
+    srv = _Moody(_rows(40), cut=300)
+    d = OpenCitationsDriver(pace_seconds=0, retry_cooldown=0, client=srv,
+                            attempts=1)
+    rows, _ = d.citers("10.1234/target", "2023-12-31")
+    assert len(rows) == 40
+    starts = [int(r.split("=")[1][:-1]) for r in srv.range_headers if r]
+    assert starts == sorted(starts)               # never went back to zero

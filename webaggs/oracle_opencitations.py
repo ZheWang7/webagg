@@ -89,7 +89,8 @@ class OpenCitationsDriver:
         self.client = client or requests          # tests inject fakes
         self.retry_cooldown = retry_cooldown
         self.attempts = max(1, attempts)          # tries per request
-        self.max_pieces = 40                      # resumes within one try
+        self.max_pieces = 400                     # resumes within one try
+        self.max_stalls = 10                      # silent spells waited out
         self.trace = lambda msg: None             # set to print for diagnosis
         self._last = 0.0
 
@@ -126,10 +127,13 @@ class OpenCitationsDriver:
                 self.trace(f"request failed at byte {len(buf)}: "
                            f"{type(e).__name__}: {str(e)[:120]}")
                 # keep what we have: a refused resume is retried a few times
+                # The server goes silent for a minute or two after a few
+                # requests, then answers again: wait it out (20 s, 40 s, ...
+                # 2 min, about 15 min in all) instead of starting over.
                 stalls += 1
-                if not buf or stalls > 4:
+                if not buf or stalls > self.max_stalls:
                     raise
-                time.sleep(min(self.retry_cooldown * stalls, 60.0))
+                time.sleep(min(self.retry_cooldown * 2 * stalls, 120.0))
                 continue
             if not hasattr(resp, "iter_content"): # a test fake: whole body
                 return resp
@@ -167,6 +171,7 @@ class OpenCitationsDriver:
                     if total is None or len(buf) == before:
                         raise
                     stalls = 0
+                    time.sleep(self.retry_cooldown * 0.3)   # do not hammer
                     continue
             finally:
                 resp.close()

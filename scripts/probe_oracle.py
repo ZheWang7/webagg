@@ -17,7 +17,7 @@ from webaggs.oracle_opencitations import (OpenCitationsDriver,  # noqa: E402
 
 def main() -> None:
     doi = sys.argv[1] if len(sys.argv) > 1 else "10.1186/gb-2013-14-4-r36"
-    drv = OpenCitationsDriver(attempts=2)
+    drv = OpenCitationsDriver(attempts=1)
     t0 = time.time()
     drv.trace = lambda m: print(f"  [{time.time() - t0:6.1f}s] {m}")
     try:
