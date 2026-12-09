@@ -111,3 +111,21 @@ def test_optional_access_token_is_sent_as_a_header(monkeypatch):
     d = _drv([_row()])
     d.citation_count("10.1234/target")
     assert d.client.headers[0]["authorization"] == "tok-123"
+
+
+def test_a_download_cut_off_part_way_is_retried_then_reported_as_unavailable():
+    from requests.exceptions import ChunkedEncodingError
+    from webaggs.oracle_opencitations import OracleUnavailable
+    # one broken download, then a good one: the caller never sees it
+    d = _drv([_row()], fail_first=ChunkedEncodingError("IncompleteRead"))
+    rows, _rep = d.citers("10.1234/target", "2023-12-31")
+    assert len(rows) == 1
+
+    class _Dead:
+        def get(self, *a, **k):
+            raise ChunkedEncodingError("IncompleteRead")
+    d = OpenCitationsDriver(pace_seconds=0, retry_cooldown=0, client=_Dead(),
+                            attempts=3)
+    # still broken after every try: "unreachable", not an answer on the paper
+    with pytest.raises(OracleUnavailable):
+        d.citers("10.1234/target", "2023-12-31")

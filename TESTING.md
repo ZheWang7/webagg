@@ -16,7 +16,7 @@
 > 6,000-citer synthetic paper; `test_final_notebook.py` executes the
 > final notebook headlessly on a finished and on an unfinished experiment.
 
-Suite: **133 tests (126 offline + 7 opt-in online)**, pyflakes clean. Run
+Suite: **135 tests (128 offline + 7 opt-in online)**, pyflakes clean. Run
 with `pytest` from the repo root. The suite is the gate: it must be green
 before any live spend. (The layer table below predates rev 3; file names
 ending `exp2s` are now `exp2c`, and the oracle rows describe the sports

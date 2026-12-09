@@ -120,6 +120,14 @@ consulted.
    - (b) **oracle**: OpenCitations returns a citing list that passes its
      self-validation and has at least 200 DOI-registered citers at the
      cutoff.
+
+   A network failure (an index or the oracle unreachable after retries)
+   is not an answer about the paper. Selection stops, records no decision
+   for that paper, and asks again on the next run, so the cohort is the
+   same one an undisturbed run would produce. (Clarification added
+   2026-12-08 after the first selection attempt lost a connection on its
+   second candidate; one candidate had been decided, a rejection from
+   index totals, and no paper had been accepted or run.)
 6. **Quota.** A stratum stops at 25 accepted papers or when its list ends.
 7. **Run order.** Strata are interleaved (first of each, second of each,
    and so on), so a cohort that stops early still spans all sizes.

@@ -439,3 +439,34 @@ def test_real_protocol_at_scale_the_walks_fit_and_the_certificate_fires(
     assert run["recall"] == pytest.approx(5700 / 5900, abs=1e-3)
     live = next(h for h in A["summary"]["headline_pooled"] if h["eps"] == 0.6)
     assert live["certified"] == 1 and live["violations"] == 0
+
+
+def test_an_unreachable_oracle_pauses_selection_and_decides_nothing(env):
+    """A dropped oracle download must not skip the paper: network luck
+    would then choose the cohort. Selection stops and the next run asks
+    again, ending in exactly the cohort an undisturbed run produces."""
+    from webaggs.oracle_opencitations import OracleUnavailable
+    fin, P, world, data = env
+
+    class _Flaky(_Oracle):
+        def citers(self, doi, cutoff):
+            if self.calls == 1:                     # the second paper drops
+                self.calls += 1
+                raise OracleUnavailable("ChunkedEncodingError")
+            return super().citers(doi, cutoff)
+
+    with pytest.raises(fin.StageBlocked, match="unreachable"):
+        fin.build_cohort(P, oa=_SelIndex("openalex", world, "oa"),
+                         ep=_SelIndex("europepmc", world, "ep"),
+                         oracle=_Flaky(world), log=lambda *_: None)
+    assert not fin.cohort_frozen(P)
+    decided = json.loads((fin.sel_dir(P) / "decisions.json").read_text())
+    assert all(not str(d.get("why", "")).startswith("oracle: Oracle request")
+               for d in decided.values())           # no skip was recorded
+    _build(fin, P, world)                           # resume
+    resumed = fin.targets_path(P).read_text()
+
+    import shutil
+    shutil.rmtree(fin.sel_dir(P))                   # an undisturbed run
+    _build(fin, P, world)
+    assert fin.targets_path(P).read_text() == resumed

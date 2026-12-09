@@ -322,7 +322,14 @@ def _index_total(ix, cand, handle, P):
             f"{ix.name} refused access during selection: set its API key, or "
             "today's usage budget is spent — run again after midnight UTC. "
             "Everything decided so far is saved.")
-    return page.total if page is not None else None
+    if page is None:
+        # a network failure tells us nothing about the paper: stop, do not
+        # record a decision, and let the next Run All ask again
+        raise StageBlocked(
+            f"{ix.name} did not answer during selection ({src.status}). "
+            "Nothing was decided for this paper — run again to continue. "
+            "Everything decided so far is saved.")
+    return page.total
 
 
 def build_cohort(P, *, oa=None, ep=None, oracle=None, log=print) -> dict:
@@ -346,7 +353,8 @@ def build_cohort(P, *, oa=None, ep=None, oracle=None, log=print) -> dict:
     from webaggs.oracle_opencitations import OpenCitationsDriver, OracleError
     oa = oa or OpenAlexIndex()
     ep = ep or EuropePMCIndex()
-    oracle = oracle or OpenCitationsDriver()
+    # big citing lists are several MB: allow a few retries per download
+    oracle = oracle or OpenCitationsDriver(attempts=4)
     sd = sel_dir(P)
 
     pool = fetch_pool(oa, P, log)
@@ -431,6 +439,7 @@ def build_cohort(P, *, oa=None, ep=None, oracle=None, log=print) -> dict:
 
 def _decide(c, si, oa, ep, oracle, OracleError, P, sd) -> dict:
     """One candidate against the rule. -> a decision record (cached)."""
+    from webaggs.oracle_opencitations import OracleUnavailable
     d = {"decision": "skip", "why": "", "stratum": si, "title": c["title"]}
     n_oa = _index_total(oa, c, c["oa_id"], P)
     n_ep = _index_total(ep, c, c["pmid"], P)
@@ -445,6 +454,13 @@ def _decide(c, si, oa, ep, oracle, OracleError, P, sd) -> dict:
         return d
     try:
         citers, rep = oracle.citers(c["doi"], P["cutoff"])
+    except OracleUnavailable as e:
+        # unreachable oracle = no information about this paper. Skipping it
+        # would let network luck choose the cohort, so stop and retry later.
+        raise StageBlocked(
+            f"The oracle was unreachable for {c['doi']} ({str(e)[:90]}). "
+            "Nothing was decided for this paper — run again to continue. "
+            "Everything decided so far is saved.")
     except OracleError as e:
         d.update(decision="skip", why=f"oracle: {str(e)[:60]}")
         return d

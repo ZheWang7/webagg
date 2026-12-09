@@ -33,8 +33,6 @@ import re
 import time
 
 import requests
-from requests.exceptions import ConnectionError as ReqConnectionError
-from requests.exceptions import Timeout as ReqTimeout
 
 from .canon import canonical_doi, cite_key_from_parts
 
@@ -46,6 +44,12 @@ _CUTOFF = re.compile(r"^(\d{4})-12-31$")
 
 class OracleError(RuntimeError):
     pass
+
+
+class OracleUnavailable(OracleError):
+    """The oracle could not be reached (dropped connection, timeout, 5xx,
+    429) even after the retries. This says nothing about the paper, so a
+    caller should try again later instead of treating it as an answer."""
 
 
 def citing_dois(citing_field: str) -> list[str]:
@@ -64,10 +68,11 @@ class OpenCitationsDriver:
     """Paced, retried once on transient errors, loud on everything else."""
 
     def __init__(self, pace_seconds: float = 0.5, client=None,
-                 retry_cooldown: float = 10.0):
+                 retry_cooldown: float = 10.0, attempts: int = 2):
         self.pace = pace_seconds
         self.client = client or requests          # tests inject fakes
         self.retry_cooldown = retry_cooldown
+        self.attempts = max(1, attempts)          # tries per request
         self._last = 0.0
 
     def _get(self, path: str):
@@ -79,34 +84,41 @@ class OpenCitationsDriver:
         if wait > 0:
             time.sleep(wait)
         detail = "no response"
-        for attempt in (1, 2):
+        transient = True                          # False = a real answer
+        for attempt in range(1, self.attempts + 1):
+            last = attempt == self.attempts
             self._last = time.time()
             try:
                 resp = self.client.get(f"{_BASE}/{path}", headers=headers,
                                        timeout=(10, 300))   # big lists are slow
-            except (ReqTimeout, ReqConnectionError) as e:
+            except requests.RequestException as e:
+                # includes a download cut off part-way (ChunkedEncodingError):
+                # a big citing list is several MB and the link can drop
                 detail = type(e).__name__
-                if attempt == 1:
-                    time.sleep(self.retry_cooldown)
+                if not last:
+                    time.sleep(self.retry_cooldown * attempt)
                 continue
             if resp.status_code == 200:
                 try:
                     data = resp.json()
                 except ValueError:
-                    detail = "200 but not JSON"
+                    detail, transient = "200 but not JSON", False
                     break
                 if not isinstance(data, list):
-                    detail = "unexpected payload shape"
+                    detail, transient = "unexpected payload shape", False
                     break
                 return data
             detail = f"HTTP {resp.status_code}"
-            if resp.status_code == 404:
+            # 429 and 5xx are the server being busy; other codes are answers
+            transient = resp.status_code == 429 or resp.status_code >= 500
+            if not transient:
                 break
-            if attempt == 1:
-                time.sleep(self.retry_cooldown)
-        raise OracleError(f"Oracle request failed: {path} ({detail}). "
-                          "Raising loudly — an empty or partial truth table "
-                          "must never look like data.")
+            if not last:
+                time.sleep(self.retry_cooldown * attempt)
+        kind = OracleUnavailable if transient else OracleError
+        raise kind(f"Oracle request failed: {path} ({detail}). "
+                   "Raising loudly — an empty or partial truth table "
+                   "must never look like data.")
 
     def citation_count(self, doi: str) -> int:
         """The API's own count of incoming citations for one DOI."""
