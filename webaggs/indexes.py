@@ -140,8 +140,11 @@ class CitationIndex:
             src.status = "denied"
             return src, None
         status, data = self._get(base, {**public, **private})
-        if status in (401, 402, 403):
-            src.status = "paywall"         # access censored (bad/missing key)
+        if status in (401, 402, 403, 429):
+            # access REFUSED: bad/missing key, or the usage budget is spent
+            # (OpenAlex answers 429 once the daily budget is used up; a 429
+            # that survives the retries above is a refusal, not a blip)
+            src.status = "paywall"
             return src, None
         if status != 200 or data is None:
             return src, None               # status stays "error"
@@ -303,11 +306,12 @@ INDEXES = {"openalex": OpenAlexIndex, "europepmc": EuropePMCIndex,
            "semanticscholar": SemanticScholarIndex}
 
 
-def make_indexes(names=("openalex", "europepmc")) -> list:
+def make_indexes(names=("openalex", "europepmc"), **kw) -> list:
     """Build enumerators by name; the default pair is the pre-registered
-    one (prereg §6.2). The oracle can never be built here."""
+    one (prereg §6.2). The oracle can never be built here. `kw` (retries,
+    cooldown, pace_seconds) tunes the transport of every index built."""
     unknown = [n for n in names if n not in INDEXES]
     if unknown:
         raise ValueError(f"unknown index {unknown}; choose from "
                          f"{sorted(INDEXES)}")
-    return [INDEXES[n]() for n in names]
+    return [INDEXES[n](**kw) for n in names]

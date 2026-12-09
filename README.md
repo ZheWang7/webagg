@@ -10,6 +10,33 @@ lives on the `sports` branch.
 Read `experiments/exp2c/PREREGISTRATION_EXP2C.md` first — it is the
 contract for every run.
 
+## Final evaluation (the full cohort) — start here
+
+`notebooks/exp2c_final_evaluation.ipynb` runs the whole experiment with
+**Run All**: cohort selection, truth freeze, live runs, offline replay,
+tables and figures. Every stage skips what is already done, so it can be
+stopped and run again at any time. Its contract is
+`experiments/exp2c/PREREGISTRATION_EXP2C_EXT.md` (must be signed first).
+
+- **Sample size.** With zero violations in n certified stops the 95% upper
+  bound on the violation rate is about 3/n, so the target is 60 certified
+  stops (bound below the theorem's 5%).
+- **One design change.** The index page size (= Y_CAP) is a per-paper
+  constant fixed before the run from the two indexes' public totals, so
+  papers from 3,000 to about 60,000 citers qualify. ε = 0.6 and
+  τ_max = 1,150 are unchanged.
+- **Results stay locked** until the cohort is complete; the analysis
+  stage will not open a truth table before that.
+- **Cost.** About half an hour per paper and a few GB of disk for the
+  ledgers. A free OpenAlex key covers roughly 15 papers a day (about
+  $0.06 of usage per paper); the notebook stops cleanly when the daily
+  usage runs out and resumes on the next Run All.
+
+All logic is in `scripts/final_exp2c.py` (the notebook is a thin shell);
+outputs go to `data/experiments/exp2c/final/`. The notebook
+`exp2c_stopping_guarantee.ipynb` and the per-step scripts below are the
+first five papers' record and stay as they are.
+
 ## The design in one screen
 
 | Role | Source | Notes |
@@ -53,7 +80,8 @@ webaggs/                 the pipeline package
   fetch.py               deny list + fetch-outcome classifier
   llm.py, search.py      single-provider LLM, Serper
 notebooks/
-  exp2c_stopping_guarantee.ipynb   the experiment end to end
+  exp2c_final_evaluation.ipynb     the full cohort, Run All (start here)
+  exp2c_stopping_guarantee.ipynb   the first five papers
 scripts/
   probe_enumerators.py   $0: oracle size, reach, overlap u, feasible band
   pilot_walk.py          short live walk + automatic gate calibration
@@ -62,7 +90,8 @@ scripts/
   replay_exp2c.py        OFFLINE arms + self-tests S1/S2 + C1/C2 tables
   grade_exp2c.py         exact grading vs the frozen key
   pilot_diagnose.py      explain a run's discovery rate from its ledger
-tests/                   112 tests (see TESTING.md) — the gate
+  final_exp2c.py         the FINAL evaluation: selection, runs, analysis, figures
+tests/                   133 tests (see TESTING.md) — the gate
 ```
 
 ## Setup (PyCharm / Windows)

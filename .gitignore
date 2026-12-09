@@ -6,3 +6,5 @@ data/runs/
 data/experiments/*/runs/
 .pytest_cache/
 .idea/
+# selection cache copies of the oracle lists (the frozen copies live in data/truth/)
+data/experiments/*/selection_*/truth/

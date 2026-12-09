@@ -82,6 +82,20 @@ def add_if_novel(state: FrontierState, fm: Formulation) -> None:
 
 
 # ---------------------------------------------------------------------------
+class RunAborted(RuntimeError):
+    """The run cannot produce a valid result and must be restarted from a
+    clean ledger (infrastructure failure, NOT an experimental outcome)."""
+
+
+class IndexAccessRefused(RunAborted):
+    """An enumerator refused access (key missing, usage budget spent)."""
+
+
+class IndexWalkAborted(RunAborted):
+    """An enumerator's walk could not be completed (page failed after all
+    retries, or the index could not resolve the target)."""
+
+
 def run_query(player: str, run_id: str, ledger, *, search, gate,
               eps_g: float = config.EPS_G, delta_m: float = config.DELTA_M,
               eta: float = config.ETA, budget_usd: float = config.BUDGET_USD,
@@ -91,7 +105,8 @@ def run_query(player: str, run_id: str, ledger, *, search, gate,
               page_size: int = config.INDEX_PAGE_SIZE,
               y_cap: int | None = None,
               truncate_intake: bool | None = None,
-              index_reader: str | None = None):
+              index_reader: str | None = None,
+              abort_on_index_failure: bool = False):
     """FrontierDiscovery (webaggr.pdf Alg. 1). Returns (state, artifacts).
 
     `search`, `gate` are required collaborators; `llm` and `fetch` are
@@ -101,6 +116,14 @@ def run_query(player: str, run_id: str, ledger, *, search, gate,
     walked one page per capture occasion for `target` (an indexes.Target),
     listing citers published <= `cutoff`. `y_cap` overrides the novelty
     bound (the experiment passes y_cap = page_size).
+
+    `abort_on_index_failure`: an index walk that cannot be completed
+    raises RunAborted instead of letting the run finish on partial index
+    coverage. A half-walked index leaves its records as singletons, so
+    such a run would END looking like an honest "abandoned" result while
+    really being an infrastructure failure. Default False = the behavior
+    of every run made before this flag existed (none of which had a
+    failed page).
     """
     if truncate_intake is None:
         truncate_intake = config.TRUNCATE_INTAKE
@@ -160,6 +183,10 @@ def run_query(player: str, run_id: str, ledger, *, search, gate,
                 run_id, 0, stratum,       # the remaining sources
                 "index_unavailable", 1.0,
                 extra={"index": ix.name, "why": str(e)[:300]})
+            if abort_on_index_failure:
+                ledger.commit()
+                raise IndexWalkAborted(
+                    f"{ix.name} could not resolve the target: {e}") from e
             continue
         add_page(ix, handle, ix.first_cursor, 1)
 
@@ -218,6 +245,17 @@ def run_query(player: str, run_id: str, ledger, *, search, gate,
             ledger.log_fetch_outcome(run_id, step, url, src.domain, src.status,
                                      len(src.main_text))
             ledger.add_source(src)
+            if (plan is not None and abort_on_index_failure
+                    and src.status == "paywall"):
+                # the index REFUSED access: retrying burns occasions and
+                # cannot succeed — stop now, restart from a clean ledger
+                ledger.log_measurement(run_id, step, stratum,
+                                       "index_access_refused", 1.0,
+                                       extra={"index": ix.name,
+                                              "page_no": plan["page_no"]})
+                ledger.commit()
+                raise IndexAccessRefused(
+                    f"{ix.name} refused access at page {plan['page_no']}")
             if src.status != "ok":            # denied/paywall/empty/error:
                 url_cache[url] = []           # a CENSORED observation, logged,
                 continue                      # never an evidence-of-absence vote
@@ -294,6 +332,14 @@ def run_query(player: str, run_id: str, ledger, *, search, gate,
                                        "index_walk_aborted", 1.0,
                                        extra={"index": ix.name,
                                               "page_no": plan["page_no"]})
+                # a DENIED page is the withheld oracle doing its job, not a
+                # failure; anything else leaves the walk incomplete
+                if abort_on_index_failure and src.status != "denied":
+                    ledger.commit()
+                    raise IndexWalkAborted(
+                        f"{ix.name} page {plan['page_no']} failed after "
+                        f"{config.INDEX_PAGE_RETRIES + 1} attempts "
+                        f"(last status: {src.status})")
 
         if new_keys_this_step and plan is None:
             # LLM follow-ups come from SEARCH occasions only: an index page

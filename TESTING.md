@@ -9,7 +9,14 @@
 > through a two-index walk; a partial-overlap world must REFUSE to
 > certify; a failed page is retried; the oracle cannot be walked.
 
-Suite: **112 tests (105 offline + 7 opt-in online)**, pyflakes clean. Run
+> FINAL EVALUATION (prereg extension): `test_final_exp2c.py` drives
+> selection by rule, the truth freeze, resumable live runs, the analysis
+> lock and every figure with fake network collaborators and the real
+> pipeline, including a dress rehearsal of the real parameters on a
+> 6,000-citer synthetic paper; `test_final_notebook.py` executes the
+> final notebook headlessly on a finished and on an unfinished experiment.
+
+Suite: **133 tests (126 offline + 7 opt-in online)**, pyflakes clean. Run
 with `pytest` from the repo root. The suite is the gate: it must be green
 before any live spend. (The layer table below predates rev 3; file names
 ending `exp2s` are now `exp2c`, and the oracle rows describe the sports
