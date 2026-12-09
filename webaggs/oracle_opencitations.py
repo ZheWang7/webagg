@@ -89,7 +89,8 @@ class OpenCitationsDriver:
         self.client = client or requests          # tests inject fakes
         self.retry_cooldown = retry_cooldown
         self.attempts = max(1, attempts)          # tries per request
-        self.max_pieces = 25                      # resumes within one try
+        self.max_pieces = 40                      # resumes within one try
+        self.trace = lambda msg: None             # set to print for diagnosis
         self._last = 0.0
 
     def _backoff(self, attempt: int) -> float:
@@ -111,16 +112,32 @@ class OpenCitationsDriver:
         h = dict(headers)
         h["Accept-Encoding"] = "identity"         # byte offsets = file offsets
         buf, total, etag = bytearray(), None, None
+        stalls = 0                                # resume requests refused in a row
         for _piece in range(self.max_pieces):
             req = dict(h)
             if buf:
                 req["Range"] = f"bytes={len(buf)}-"
                 if etag:
                     req["If-Range"] = etag        # only if the file is unchanged
-            resp = self.client.get(url, headers=req, timeout=(10, 300),
-                                   stream=True)
+            try:
+                resp = self.client.get(url, headers=req, timeout=(10, 300),
+                                       stream=True)
+            except requests.RequestException as e:
+                self.trace(f"request failed at byte {len(buf)}: "
+                           f"{type(e).__name__}: {str(e)[:120]}")
+                # keep what we have: a refused resume is retried a few times
+                stalls += 1
+                if not buf or stalls > 4:
+                    raise
+                time.sleep(min(self.retry_cooldown * stalls, 60.0))
+                continue
             if not hasattr(resp, "iter_content"): # a test fake: whole body
                 return resp
+            self.trace(f"HTTP {resp.status_code} from byte {len(buf)} "
+                       f"len={resp.headers.get('Content-Length')} "
+                       f"range={resp.headers.get('Content-Range')} "
+                       f"enc={resp.headers.get('Content-Encoding')} "
+                       f"etag={resp.headers.get('ETag')}")
             try:
                 hdr = resp.headers
                 if buf and resp.status_code == 200:
@@ -143,10 +160,13 @@ class OpenCitationsDriver:
                 try:
                     for chunk in resp.iter_content(65536):
                         buf.extend(chunk)
-                except requests.RequestException:
+                except requests.RequestException as e:
+                    self.trace(f"cut off at byte {len(buf)} of {total}: "
+                               f"{type(e).__name__}")
                     # cut off: resume if we know the size and got somewhere
                     if total is None or len(buf) == before:
                         raise
+                    stalls = 0
                     continue
             finally:
                 resp.close()
