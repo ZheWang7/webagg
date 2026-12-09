@@ -441,32 +441,84 @@ def test_real_protocol_at_scale_the_walks_fit_and_the_certificate_fires(
     assert live["certified"] == 1 and live["violations"] == 0
 
 
-def test_an_unreachable_oracle_pauses_selection_and_decides_nothing(env):
-    """A dropped oracle download must not skip the paper: network luck
-    would then choose the cohort. Selection stops and the next run asks
-    again, ending in exactly the cohort an undisturbed run produces."""
-    from webaggs.oracle_opencitations import OracleUnavailable
+class _Flaky(_Oracle):
+    """Unreachable for chosen papers (by call order) for a while."""
+
+    def __init__(self, world, down=lambda n, doi: False):
+        super().__init__(world)
+        self.down, self.n = down, 0
+
+    def citers(self, doi, cutoff):
+        from webaggs.oracle_opencitations import OracleUnavailable
+        self.n += 1
+        if self.down(self.n, doi):
+            raise OracleUnavailable("RemoteDisconnected")
+        return super().citers(doi, cutoff)
+
+
+def _sel(fin, P, world, oracle):
+    return fin.build_cohort(P, oa=_SelIndex("openalex", world, "oa"),
+                            ep=_SelIndex("europepmc", world, "ep"),
+                            oracle=oracle, log=lambda *_: None)
+
+
+def test_an_unreachable_oracle_makes_the_paper_wait_and_decides_nothing(env):
+    """A list that cannot be downloaded must not skip the paper: network
+    luck would then choose the cohort. The paper waits, the others go on,
+    nothing is frozen, and the resumed selection ends in exactly the cohort
+    an undisturbed run produces."""
     fin, P, world, data = env
-
-    class _Flaky(_Oracle):
-        def citers(self, doi, cutoff):
-            if self.calls == 1:                     # the second paper drops
-                self.calls += 1
-                raise OracleUnavailable("ChunkedEncodingError")
-            return super().citers(doi, cutoff)
-
-    with pytest.raises(fin.StageBlocked, match="unreachable"):
-        fin.build_cohort(P, oa=_SelIndex("openalex", world, "oa"),
-                         ep=_SelIndex("europepmc", world, "ep"),
-                         oracle=_Flaky(world), log=lambda *_: None)
+    flaky = _Flaky(world, down=lambda n, doi: n == 2)   # the 2nd paper drops
+    with pytest.raises(fin.StageBlocked, match="waiting for the oracle"):
+        _sel(fin, P, world, flaky)
+    assert flaky.n > 2                              # it kept going past it
     assert not fin.cohort_frozen(P)
+    pending = json.loads((fin.sel_dir(P) / "pending.json").read_text())
     decided = json.loads((fin.sel_dir(P) / "decisions.json").read_text())
-    assert all(not str(d.get("why", "")).startswith("oracle: Oracle request")
-               for d in decided.values())           # no skip was recorded
+    assert len(pending) == 1 and not set(pending) & set(decided)
     _build(fin, P, world)                           # resume
     resumed = fin.targets_path(P).read_text()
+    assert json.loads((fin.sel_dir(P) / "pending.json").read_text()) == {}
 
     import shutil
     shutil.rmtree(fin.sel_dir(P))                   # an undisturbed run
     _build(fin, P, world)
     assert fin.targets_path(P).read_text() == resumed
+
+
+def test_a_paper_is_dropped_only_after_spaced_failed_attempts(env):
+    fin, P, world, data = env
+    victim = {}
+
+    def down(n, doi):
+        victim.setdefault("doi", doi) if n == 2 else None
+        return doi == victim.get("doi")             # this one never works
+
+    # attempts minutes apart count once: pressing Run All again changes nothing
+    for _ in range(4):
+        with pytest.raises(fin.StageBlocked, match="waiting"):
+            _sel(fin, P, world, _Flaky(world, down))
+    pend = json.loads((fin.sel_dir(P) / "pending.json").read_text())
+    assert pend[victim["doi"]]["fails"] == 1
+
+    # spaced attempts do count; at the limit the paper is dropped with a reason
+    Q = fin.protocol(**OVERRIDES, oracle_fail_gap_s=0)
+    with pytest.raises(fin.StageBlocked, match="waiting"):
+        _sel(fin, Q, world, _Flaky(world, down))     # attempt 2
+    _sel(fin, Q, world, _Flaky(world, down))         # attempt 3 -> dropped
+    assert fin.cohort_frozen(Q)
+    decided = json.loads((fin.sel_dir(Q) / "decisions.json").read_text())
+    assert decided[victim["doi"]]["decision"] == "skip"
+    assert "3 separate attempts" in decided[victim["doi"]]["why"]
+    t = json.loads(fin.targets_path(Q).read_text())
+    assert victim["doi"] not in {v["doi"] for v in t["targets"].values()}
+
+
+def test_an_oracle_that_is_down_stops_selection_early(env):
+    fin, P, world, data = env
+    flaky = _Flaky(world, down=lambda n, doi: True)
+    with pytest.raises(fin.StageBlocked, match="appears to be down"):
+        _sel(fin, P, world, flaky)
+    assert flaky.n == 3                             # not the whole pool
+    pend = json.loads((fin.sel_dir(P) / "pending.json").read_text())
+    assert all(v["fails"] == 1 for v in pend.values())

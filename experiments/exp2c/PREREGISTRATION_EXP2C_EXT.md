@@ -121,13 +121,23 @@ consulted.
      self-validation and has at least 200 DOI-registered citers at the
      cutoff.
 
-   A network failure (an index or the oracle unreachable after retries)
-   is not an answer about the paper. Selection stops, records no decision
-   for that paper, and asks again on the next run, so the cohort is the
-   same one an undisturbed run would produce. (Clarification added
-   2026-12-08 after the first selection attempt lost a connection on its
-   second candidate; one candidate had been decided, a rejection from
-   index totals, and no paper had been accepted or run.)
+   A network failure is not an answer about the paper, and it must not
+   choose the cohort. (Added 2026-12-08 during the first selection
+   attempts, after OpenCitations repeatedly failed to deliver citing
+   lists; two papers had been accepted and none had been run.)
+   - An index that does not answer stops selection; the next run asks
+     again.
+   - An oracle list that cannot be downloaded (6 tries with backoff, and
+     broken downloads are resumed) leaves the paper **waiting**. Selection
+     goes on with the other candidates, and the paper is asked again on
+     each later run. The cohort is frozen only when no paper is waiting,
+     so a paper that becomes reachable takes exactly the place it would
+     have had in an undisturbed selection.
+   - A paper is dropped ("oracle list could not be downloaded") only after
+     3 failed attempts at least 30 minutes apart. Such a paper fails
+     criterion (b): without a truth list it cannot be graded at all. The
+     drop depends on the oracle's server alone and on nothing the agent
+     does. Every drop is listed in `selection_report.csv`.
 6. **Quota.** A stratum stops at 25 accepted papers or when its list ends.
 7. **Run order.** Strata are interleaved (first of each, second of each,
    and so on), so a cohort that stops early still spans all sizes.

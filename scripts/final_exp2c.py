@@ -67,6 +67,12 @@ PROTOCOL = {
     "seed": 20261208,
     "elig_margin": 0.10,            # certificate must be possible with this slack
     "min_truth": 200,               # oracle must list at least this many citers
+    # an oracle list that cannot be downloaded: the paper waits and is asked
+    # again on later runs; it is dropped only after this many failed
+    # attempts, each at least this far apart (a failed attempt = 6 tries)
+    "oracle_fail_limit": 3,
+    "oracle_fail_gap_s": 1800,
+    "oracle_down_streak": 3,        # this many papers in a row = server down
     "exclude_dois": ["10.1038/s41586-021-03819-2"],   # the pilot paper (AlphaFold 2)
     # cohort stopping rule: run in the frozen order until this many
     # statistically certified stops exist (both cohorts), or the list ends
@@ -366,6 +372,9 @@ def build_cohort(P, *, oa=None, ep=None, oracle=None, log=print) -> dict:
     taken_names = set((pilot_t.get("targets") or {}).keys())
 
     decisions = _read_json(sd / "decisions.json", {})
+    pending = _read_json(sd / "pending.json", {})   # papers awaiting the oracle
+    waiting: list[str] = []                         # ... still waiting this run
+    streak = 0                                      # oracle failures in a row
     accepted_by_stratum: list[list[dict]] = []
     for si, (lo, hi) in enumerate(P["strata"]):
         cands = sorted((c for c in pool if lo <= c["est_at_cutoff"] < hi
@@ -380,7 +389,37 @@ def build_cohort(P, *, oa=None, ep=None, oracle=None, log=print) -> dict:
                 break
             d = decisions.get(c["doi"])
             if d is None:
-                d = _decide(c, si, oa, ep, oracle, OracleError, P, sd)
+                try:
+                    d = _decide(c, si, oa, ep, oracle, OracleError, P, sd)
+                except _OracleDown as e:
+                    # The list could not be downloaded. Do not decide: let
+                    # the paper wait, move on, and ask again next run. The
+                    # cohort is frozen only when nobody is waiting, so the
+                    # result does not depend on when the server was busy.
+                    spent = _note_oracle_failure(pending, c["doi"], str(e), P)
+                    _write_json(sd / "pending.json", pending)
+                    streak += 1
+                    if not spent:
+                        waiting.append(c["doi"])
+                        log(f"  wait   {c['title'][:52]:52s} oracle "
+                            f"unreachable (attempt "
+                            f"{pending[c['doi']]['fails']} of "
+                            f"{P['oracle_fail_limit']})")
+                        if streak >= P["oracle_down_streak"]:
+                            raise StageBlocked(
+                                f"The oracle failed for {streak} papers in a "
+                                "row, so it appears to be down "
+                                f"({str(e)[:200]}). Run again later. "
+                                "Everything decided so far is saved.")
+                        continue
+                    d = {"decision": "skip", "stratum": si,
+                         "title": c["title"],
+                         "why": "oracle list could not be downloaded in "
+                                f"{P['oracle_fail_limit']} separate attempts"}
+                if "truth" in d or str(d.get("why", "")).startswith("oracle:"):
+                    streak = 0                      # the oracle answered
+                pending.pop(c["doi"], None)
+                _write_json(sd / "pending.json", pending)
                 decisions[c["doi"]] = d
                 _write_json(sd / "decisions.json", decisions)
                 log(f"  {d['decision']:6s} {c['title'][:52]:52s} "
@@ -394,6 +433,14 @@ def build_cohort(P, *, oa=None, ep=None, oracle=None, log=print) -> dict:
                 taken_names.add(name)
                 acc.append({**c, **d})
         accepted_by_stratum.append(acc)
+
+    if waiting:
+        raise StageBlocked(
+            f"{len(waiting)} paper(s) are waiting for the oracle, which could "
+            "not deliver their citing lists this time. All other candidates "
+            "are decided and saved. Run again later (attempts count once per "
+            f"{P['oracle_fail_gap_s'] // 60} minutes) — the cohort is frozen "
+            "once nobody is waiting.")
 
     # run order: interleave the strata (1st of each, 2nd of each, ...) so a
     # run that stops early at the certified target still spans all sizes
@@ -437,6 +484,25 @@ def build_cohort(P, *, oa=None, ep=None, oracle=None, log=print) -> dict:
     return {"frozen": True, "n_papers": len(order)}
 
 
+class _OracleDown(Exception):
+    """The oracle could not deliver this paper's list right now."""
+
+
+def _note_oracle_failure(pending: dict, doi: str, detail: str, P) -> bool:
+    """Count one failed attempt for a waiting paper. Attempts closer
+    together than oracle_fail_gap_s count once (one bad half hour is one
+    failure, however often Run All is pressed).
+    -> True when the paper has used up its attempts."""
+    now = time.time()
+    rec = pending.setdefault(doi, {"fails": 0, "counted_at": None})
+    last = rec["counted_at"]
+    if last is None or now - last >= P["oracle_fail_gap_s"]:
+        rec["fails"] += 1
+        rec["counted_at"] = now
+    rec["detail"] = detail
+    return rec["fails"] >= P["oracle_fail_limit"]
+
+
 def _decide(c, si, oa, ep, oracle, OracleError, P, sd) -> dict:
     """One candidate against the rule. -> a decision record (cached)."""
     from webaggs.oracle_opencitations import OracleUnavailable
@@ -455,12 +521,9 @@ def _decide(c, si, oa, ep, oracle, OracleError, P, sd) -> dict:
     try:
         citers, rep = oracle.citers(c["doi"], P["cutoff"])
     except OracleUnavailable as e:
-        # unreachable oracle = no information about this paper. Skipping it
-        # would let network luck choose the cohort, so stop and retry later.
-        raise StageBlocked(
-            f"The oracle was unreachable for {c['doi']} ({str(e)[:260]}). "
-            "Nothing was decided for this paper — run again to continue. "
-            "Everything decided so far is saved.")
+        # unreachable oracle = no information about this paper. Deciding now
+        # would let network luck choose the cohort: the caller makes it wait.
+        raise _OracleDown(str(e)[:260])
     except OracleError as e:
         d.update(decision="skip", why=f"oracle: {str(e)[:60]}")
         return d
