@@ -26,7 +26,7 @@ class _Client:
         self.fail_first = fail_first
         self.urls, self.headers = [], []
 
-    def get(self, url, headers=None, timeout=None):
+    def get(self, url, headers=None, timeout=None, stream=False):
         self.urls.append(url)
         self.headers.append(headers or {})
         if self.fail_first is not None:
@@ -127,5 +127,94 @@ def test_a_download_cut_off_part_way_is_retried_then_reported_as_unavailable():
     d = OpenCitationsDriver(pace_seconds=0, retry_cooldown=0, client=_Dead(),
                             attempts=3)
     # still broken after every try: "unreachable", not an answer on the paper
+    with pytest.raises(OracleUnavailable):
+        d.citers("10.1234/target", "2023-12-31")
+
+
+# ---- resumable download (the real server cuts big lists off part-way) -------
+class _StreamResp:
+    def __init__(self, status, body, headers, cut=None):
+        self.status_code, self._body, self.headers = status, body, headers
+        self._cut = cut                       # bytes delivered before the drop
+
+    def iter_content(self, n):
+        from requests.exceptions import ChunkedEncodingError
+        send = self._body if self._cut is None else self._body[:self._cut]
+        for i in range(0, len(send), 7):
+            yield send[i:i + 7]
+        if self._cut is not None and self._cut < len(self._body):
+            raise ChunkedEncodingError("IncompleteRead")
+
+    def close(self):
+        pass
+
+
+class _CuttingServer:
+    """Serves the citations list, dropping each response after `cut` bytes.
+    Honours Range like the real API (unless told to misbehave)."""
+
+    def __init__(self, rows, cut, ranges=True, lie=False):
+        import json as _json
+        self.body = _json.dumps(rows).encode()
+        self.count = len(rows)
+        self.cut, self.ranges, self.lie = cut, ranges, lie
+        self.range_headers = []
+
+    def get(self, url, headers=None, timeout=None, stream=False):
+        if "/citation-count/" in url:
+            return _Resp([{"count": str(self.count)}])
+        rng = (headers or {}).get("Range")
+        self.range_headers.append(rng)
+        assert (headers or {}).get("Accept-Encoding") == "identity"
+        if rng and self.ranges:
+            start = int(rng.split("=")[1].rstrip("-"))
+            rest = self.body[start:]
+            shown = start + (5 if self.lie else 0)
+            return _StreamResp(206, rest, {
+                "Content-Range": f"bytes {shown}-{len(self.body) - 1}"
+                                 f"/{len(self.body)}"}, cut=self.cut)
+        cut = self.cut
+        if rng and not self.ranges:           # second full try goes through
+            cut = None
+        return _StreamResp(200, self.body,
+                           {"Content-Length": str(len(self.body))}, cut=cut)
+
+
+def _rows(n):
+    return [_row(doi=f"10.5555/x.{i}") for i in range(n)]
+
+
+def test_a_cut_off_download_is_resumed_from_where_it_broke():
+    srv = _CuttingServer(_rows(40), cut=500)
+    d = OpenCitationsDriver(pace_seconds=0, retry_cooldown=0, client=srv,
+                            attempts=1)
+    rows, rep = d.citers("10.1234/target", "2023-12-31")
+    assert len(rows) == 40 and rep["raw_rows"] == 40    # complete and exact
+    asked = [r for r in srv.range_headers if r]
+    assert asked[0] == "bytes=500-" and asked[1] == "bytes=1000-"
+
+
+def test_a_server_that_ignores_range_restarts_cleanly():
+    srv = _CuttingServer(_rows(40), cut=500, ranges=False)
+    d = OpenCitationsDriver(pace_seconds=0, retry_cooldown=0, client=srv,
+                            attempts=1)
+    rows, _ = d.citers("10.1234/target", "2023-12-31")
+    assert len(rows) == 40                    # no half-list glued to a full one
+
+
+def test_a_resumed_piece_that_does_not_line_up_is_never_stitched():
+    from webaggs.oracle_opencitations import OracleUnavailable
+    srv = _CuttingServer(_rows(40), cut=500, lie=True)
+    d = OpenCitationsDriver(pace_seconds=0, retry_cooldown=0, client=srv,
+                            attempts=2)
+    with pytest.raises(OracleUnavailable):
+        d.citers("10.1234/target", "2023-12-31")
+
+
+def test_a_download_that_makes_no_progress_gives_up():
+    from webaggs.oracle_opencitations import OracleUnavailable
+    srv = _CuttingServer(_rows(40), cut=0)
+    d = OpenCitationsDriver(pace_seconds=0, retry_cooldown=0, client=srv,
+                            attempts=2)
     with pytest.raises(OracleUnavailable):
         d.citers("10.1234/target", "2023-12-31")

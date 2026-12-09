@@ -28,6 +28,7 @@ Scope rules it encodes (PREREGISTRATION_EXP2C.md rev 3):
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import time
@@ -64,6 +65,16 @@ def citing_dois(citing_field: str) -> list[str]:
     return out
 
 
+class _Body:
+    """A finished download: status + bytes, parsed on demand."""
+
+    def __init__(self, status_code: int, body: bytes):
+        self.status_code, self._body = status_code, body
+
+    def json(self):
+        return json.loads(self._body.decode("utf-8"))
+
+
 class OpenCitationsDriver:
     """Paced, retried once on transient errors, loud on everything else."""
 
@@ -73,7 +84,69 @@ class OpenCitationsDriver:
         self.client = client or requests          # tests inject fakes
         self.retry_cooldown = retry_cooldown
         self.attempts = max(1, attempts)          # tries per request
+        self.max_pieces = 25                      # resumes within one try
         self._last = 0.0
+
+    def _fetch(self, url: str, headers: dict):
+        """One GET that survives a connection cut off part-way.
+
+        A big citing list is 1-2 MB and the link to the server often drops
+        before the end. The server honours HTTP Range, so instead of
+        starting over we ask for the missing tail ("bytes=N-") and append
+        it. Safety: every piece must report the same total size and start
+        exactly where the last one ended, the finished body must have
+        exactly that size, and the caller still checks the row count
+        against /citation-count. Anything else raises and is retried from
+        zero. -> a response-like object with .status_code and .json()."""
+        h = dict(headers)
+        h["Accept-Encoding"] = "identity"         # byte offsets = file offsets
+        buf, total, etag = bytearray(), None, None
+        for _piece in range(self.max_pieces):
+            req = dict(h)
+            if buf:
+                req["Range"] = f"bytes={len(buf)}-"
+                if etag:
+                    req["If-Range"] = etag        # only if the file is unchanged
+            resp = self.client.get(url, headers=req, timeout=(10, 300),
+                                   stream=True)
+            if not hasattr(resp, "iter_content"): # a test fake: whole body
+                return resp
+            try:
+                hdr = resp.headers
+                if buf and resp.status_code == 200:
+                    buf.clear()                   # Range ignored: full restart
+                    total = None
+                elif buf and resp.status_code == 206:
+                    m = re.match(r"bytes (\d+)-\d+/(\d+)",
+                                 hdr.get("Content-Range", ""))
+                    if not m or int(m.group(1)) != len(buf) \
+                            or int(m.group(2)) != total:
+                        raise requests.exceptions.ContentDecodingError(
+                            "resumed piece does not line up")
+                elif resp.status_code != 200:
+                    return _Body(resp.status_code, b"")
+                if total is None:
+                    cl = hdr.get("Content-Length")
+                    total = int(cl) if cl and cl.isdigit() else None
+                    etag = hdr.get("ETag")
+                before = len(buf)
+                try:
+                    for chunk in resp.iter_content(65536):
+                        buf.extend(chunk)
+                except requests.RequestException:
+                    # cut off: resume if we know the size and got somewhere
+                    if total is None or len(buf) == before:
+                        raise
+                    continue
+            finally:
+                resp.close()
+            if total is None or len(buf) == total:
+                return _Body(200, bytes(buf))
+            if len(buf) > total or len(buf) == before:
+                break                             # nonsense or no progress
+        raise requests.exceptions.ChunkedEncodingError(
+            f"download incomplete after {self.max_pieces} pieces "
+            f"({len(buf)} of {total} bytes)")
 
     def _get(self, path: str):
         headers = dict(_UA)
@@ -89,8 +162,7 @@ class OpenCitationsDriver:
             last = attempt == self.attempts
             self._last = time.time()
             try:
-                resp = self.client.get(f"{_BASE}/{path}", headers=headers,
-                                       timeout=(10, 300))   # big lists are slow
+                resp = self._fetch(f"{_BASE}/{path}", headers)
             except requests.RequestException as e:
                 # includes a download cut off part-way (ChunkedEncodingError):
                 # a big citing list is several MB and the link can drop
