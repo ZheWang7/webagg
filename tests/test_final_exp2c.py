@@ -522,3 +522,17 @@ def test_an_oracle_that_is_down_stops_selection_early(env):
     assert flaky.n == 3                             # not the whole pool
     pend = json.loads((fin.sel_dir(P) / "pending.json").read_text())
     assert all(v["fails"] == 1 for v in pend.values())
+
+
+def test_a_refused_token_stops_selection_and_decides_nothing(env):
+    from webaggs.oracle_opencitations import OracleRefused
+    fin, P, world, data = env
+
+    class _Bad(_Oracle):
+        def citers(self, doi, cutoff):
+            raise OracleRefused("HTTP 403")
+
+    with pytest.raises(fin.StageBlocked, match="OPENCITATIONS_ACCESS_TOKEN"):
+        _sel(fin, P, world, _Bad(world))
+    decided = json.loads((fin.sel_dir(P) / "decisions.json").read_text())
+    assert not any(d["decision"] == "skip" for d in decided.values())

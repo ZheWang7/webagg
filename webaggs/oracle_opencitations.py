@@ -47,6 +47,11 @@ class OracleError(RuntimeError):
     pass
 
 
+class OracleRefused(OracleError):
+    """The oracle rejected our credentials (HTTP 401/403), e.g. a wrong
+    OPENCITATIONS_ACCESS_TOKEN. A setup problem, not a fact about a paper."""
+
+
 class OracleUnavailable(OracleError):
     """The oracle could not be reached (dropped connection, timeout, 5xx,
     429) even after the retries. This says nothing about the paper, so a
@@ -193,6 +198,8 @@ class OpenCitationsDriver:
             if not last:
                 time.sleep(self._backoff(attempt))
         kind = OracleUnavailable if transient else OracleError
+        if detail in ("HTTP 401", "HTTP 403"):
+            kind = OracleRefused
         raise kind(f"Oracle request failed: {path} ({detail}). "
                    "Raising loudly — an empty or partial truth table "
                    "must never look like data.")

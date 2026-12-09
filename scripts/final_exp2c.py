@@ -506,7 +506,7 @@ def _note_oracle_failure(pending: dict, doi: str, detail: str, P) -> bool:
 
 def _decide(c, si, oa, ep, oracle, OracleError, P, sd) -> dict:
     """One candidate against the rule. -> a decision record (cached)."""
-    from webaggs.oracle_opencitations import OracleUnavailable
+    from webaggs.oracle_opencitations import OracleRefused, OracleUnavailable
     d = {"decision": "skip", "why": "", "stratum": si, "title": c["title"]}
     n_oa = _index_total(oa, c, c["oa_id"], P)
     n_ep = _index_total(ep, c, c["pmid"], P)
@@ -521,6 +521,12 @@ def _decide(c, si, oa, ep, oracle, OracleError, P, sd) -> dict:
         return d
     try:
         citers, rep = oracle.citers(c["doi"], P["cutoff"])
+    except OracleRefused:
+        # a wrong token must never be recorded as a decision about a paper
+        raise StageBlocked(
+            "The oracle refused the request (HTTP 401/403). Check "
+            "OPENCITATIONS_ACCESS_TOKEN in .env (or remove the line), then "
+            "run again. Nothing was decided for this paper.")
     except OracleUnavailable as e:
         # unreachable oracle = no information about this paper. Deciding now
         # would let network luck choose the cohort: the caller makes it wait.
