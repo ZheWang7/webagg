@@ -357,8 +357,9 @@ def build_cohort(P, *, oa=None, ep=None, oracle=None, log=print) -> dict:
                            "network (it spends nothing).")
     from webaggs.indexes import EuropePMCIndex, OpenAlexIndex
     from webaggs.oracle_opencitations import OpenCitationsDriver, OracleError
-    oa = oa or OpenAlexIndex()
-    ep = ep or EuropePMCIndex()
+    # selection runs for hours: ride out a blip of a few minutes
+    oa = oa or OpenAlexIndex(retries=6, cooldown=10.0)
+    ep = ep or EuropePMCIndex(retries=6, cooldown=10.0)
     # big citing lists are several MB: allow a few retries per download
     oracle = oracle or OpenCitationsDriver(attempts=6)
     sd = sel_dir(P)
