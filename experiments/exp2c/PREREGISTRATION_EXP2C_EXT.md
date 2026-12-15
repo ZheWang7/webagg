@@ -122,22 +122,31 @@ consulted.
      cutoff.
 
    A network failure is not an answer about the paper, and it must not
-   choose the cohort. (Added 2026-12-08 during the first selection
-   attempts, after OpenCitations repeatedly failed to deliver citing
-   lists; two papers had been accepted and none had been run.)
+   choose the cohort. (Added 2026-12-08 and revised 2026-12-15, during
+   selection and before any paper of the extension was run, because
+   OpenCitations limits how much one client may download and then stays
+   silent for minutes.)
    - An index that does not answer stops selection; the next run asks
      again.
-   - An oracle list that cannot be downloaded (6 tries with backoff, and
-     broken downloads are resumed) leaves the paper **waiting**. Selection
-     goes on with the other candidates, and the paper is asked again on
-     each later run. The cohort is frozen only when no paper is waiting,
-     so a paper that becomes reachable takes exactly the place it would
-     have had in an undisturbed selection.
-   - A paper is dropped ("oracle list could not be downloaded") only after
-     3 failed attempts at least 30 minutes apart. Such a paper fails
-     criterion (b): without a truth list it cannot be graded at all. The
-     drop depends on the oracle's server alone and on nothing the agent
-     does. Every drop is listed in `selection_report.csv`.
+   - An oracle list that cannot be downloaded leaves the paper
+     **waiting**. Broken downloads are resumed and silent spells of up to
+     about 15 minutes are waited out first. Selection goes on with the
+     other candidates and never stops for this. After three failures in a
+     row the oracle is not asked for 20 minutes while candidates are still
+     screened on the index totals.
+   - A stratum is walked until accepted plus waiting papers reach its
+     quota. Waiting papers are asked again on every later run. The cohort
+     is frozen only when no paper is waiting, so a paper that becomes
+     reachable takes exactly the place it would have had in an undisturbed
+     selection.
+   - **No paper is dropped automatically.** (The 2026-12-08 text dropped a
+     paper after 3 spaced failures; one paper had been dropped that way
+     and it waits again.) The experimenter may give up on papers that were
+     already waiting and fail once more, by setting `DROP_WAITING = True`
+     for one run. Such a paper fails criterion (b): without a truth list
+     it cannot be graded. The decision can depend only on the oracle's
+     availability, since no extension paper has been run when it is taken.
+     Every drop is listed with its date in `selection_report.csv`.
 6. **Quota.** A stratum stops at 25 accepted papers or when its list ends.
 7. **Run order.** Strata are interleaved (first of each, second of each,
    and so on), so a cohort that stops early still spans all sizes.

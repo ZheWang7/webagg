@@ -130,8 +130,11 @@ class OpenCitationsDriver:
                 # The server goes silent for a minute or two after a few
                 # requests, then answers again: wait it out (20 s, 40 s, ...
                 # 2 min, about 15 min in all) instead of starting over.
+                # This also covers the very first request: after a large
+                # download the server is silent for the NEXT paper too.
                 stalls += 1
-                if not buf or stalls > self.max_stalls:
+                limit = self.max_stalls if buf else self.max_stalls // 2
+                if stalls > limit:
                     raise
                 time.sleep(min(self.retry_cooldown * 2 * stalls, 120.0))
                 continue

@@ -486,7 +486,7 @@ def test_an_unreachable_oracle_makes_the_paper_wait_and_decides_nothing(env):
     assert fin.targets_path(P).read_text() == resumed
 
 
-def test_a_paper_is_dropped_only_after_spaced_failed_attempts(env):
+def test_a_waiting_paper_is_never_dropped_automatically(env):
     fin, P, world, data = env
     victim = {}
 
@@ -494,34 +494,84 @@ def test_a_paper_is_dropped_only_after_spaced_failed_attempts(env):
         victim.setdefault("doi", doi) if n == 2 else None
         return doi == victim.get("doi")             # this one never works
 
-    # attempts minutes apart count once: pressing Run All again changes nothing
-    for _ in range(4):
-        with pytest.raises(fin.StageBlocked, match="waiting"):
-            _sel(fin, P, world, _Flaky(world, down))
-    pend = json.loads((fin.sel_dir(P) / "pending.json").read_text())
-    assert pend[victim["doi"]]["fails"] == 1
-
-    # spaced attempts do count; at the limit the paper is dropped with a reason
     Q = fin.protocol(**OVERRIDES, oracle_fail_gap_s=0)
-    with pytest.raises(fin.StageBlocked, match="waiting"):
-        _sel(fin, Q, world, _Flaky(world, down))     # attempt 2
-    _sel(fin, Q, world, _Flaky(world, down))         # attempt 3 -> dropped
-    assert fin.cohort_frozen(Q)
+    for _ in range(6):                              # however often it fails
+        with pytest.raises(fin.StageBlocked, match="Nothing was dropped"):
+            _sel(fin, Q, world, _Flaky(world, down))
     decided = json.loads((fin.sel_dir(Q) / "decisions.json").read_text())
+    assert victim["doi"] not in decided and not fin.cohort_frozen(Q)
+    pend = json.loads((fin.sel_dir(Q) / "pending.json").read_text())
+    assert pend[victim["doi"]]["fails"] == 6
+
+
+def test_drop_waiting_is_an_explicit_switch_and_the_next_candidate_steps_in(env):
+    fin, P, world, data = env
+    victim = {}
+
+    def down(n, doi):
+        victim.setdefault("doi", doi) if n == 2 else None
+        return doi == victim.get("doi")
+
+    with pytest.raises(fin.StageBlocked, match="DROP_WAITING"):
+        _sel(fin, P, world, _Flaky(world, down))
+    fin.build_cohort(P, oa=_SelIndex("openalex", world, "oa"),
+                     ep=_SelIndex("europepmc", world, "ep"),
+                     oracle=_Flaky(world, down), log=lambda *_: None,
+                     drop_waiting=True)
+    assert fin.cohort_frozen(P)
+    decided = json.loads((fin.sel_dir(P) / "decisions.json").read_text())
     assert decided[victim["doi"]]["decision"] == "skip"
-    assert "3 separate attempts" in decided[victim["doi"]]["why"]
-    t = json.loads(fin.targets_path(Q).read_text())
+    assert decided[victim["doi"]]["why"].startswith("dropped by decision on")
+    t = json.loads(fin.targets_path(P).read_text())
     assert victim["doi"] not in {v["doi"] for v in t["targets"].values()}
 
 
-def test_an_oracle_that_is_down_stops_selection_early(env):
+def test_drop_waiting_never_drops_a_paper_that_fails_for_the_first_time(env):
+    fin, P, world, data = env
+    with pytest.raises(fin.StageBlocked, match="waiting"):
+        fin.build_cohort(P, oa=_SelIndex("openalex", world, "oa"),
+                         ep=_SelIndex("europepmc", world, "ep"),
+                         oracle=_Flaky(world, lambda n, doi: n == 2),
+                         log=lambda *_: None, drop_waiting=True)
+    decided = json.loads((fin.sel_dir(P) / "decisions.json").read_text())
+    assert not any(str(d["why"]).startswith("dropped") for d in decided.values())
+
+
+def test_an_oracle_that_is_down_is_rested_and_selection_goes_on(env):
     fin, P, world, data = env
     flaky = _Flaky(world, down=lambda n, doi: True)
-    with pytest.raises(fin.StageBlocked, match="appears to be down"):
-        _sel(fin, P, world, flaky)
-    assert flaky.n == 3                             # not the whole pool
+    seen = []
+    with pytest.raises(fin.StageBlocked, match="waiting for the oracle"):
+        fin.build_cohort(P, oa=_SelIndex("openalex", world, "oa"),
+                         ep=_SelIndex("europepmc", world, "ep"),
+                         oracle=flaky, log=seen.append)
+    assert flaky.n == 3                             # asked 3 times, then rested
+    assert any("not asked" in str(m) for m in seen) # ... but it kept screening
     pend = json.loads((fin.sel_dir(P) / "pending.json").read_text())
-    assert all(v["fails"] == 1 for v in pend.values())
+    assert len(pend) > 3
+    assert sorted(v["fails"] for v in pend.values())[-3:] == [1, 1, 1]
+    # nothing is decided on the oracle's silence
+    f = fin.sel_dir(P) / "decisions.json"
+    decided = json.loads(f.read_text()) if f.exists() else {}
+    assert all(d["decision"] == "reject" for d in decided.values())
+
+
+def test_a_paper_dropped_by_the_old_automatic_rule_waits_again(env):
+    fin, P, world, data = env
+    _build(fin, P, world)
+    import shutil
+    t = json.loads(fin.targets_path(P).read_text())
+    doi = next(iter(t["targets"].values()))["doi"]
+    shutil.rmtree(fin.truth_dir(P))                 # un-freeze (targets too)
+    f = fin.sel_dir(P) / "decisions.json"
+    decided = json.loads(f.read_text())
+    decided[doi] = {"decision": "skip", "stratum": decided[doi]["stratum"],
+                    "title": decided[doi]["title"],
+                    "why": "oracle list could not be downloaded in 3 "
+                           "separate attempts"}
+    f.write_text(json.dumps(decided))
+    _build(fin, P, world)                           # the oracle answers now
+    assert json.loads(f.read_text())[doi]["decision"] == "ACCEPT"
 
 
 def test_a_refused_token_stops_selection_and_decides_nothing(env):
