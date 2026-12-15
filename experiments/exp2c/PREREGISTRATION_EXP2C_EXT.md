@@ -139,14 +139,20 @@ consulted.
      is frozen only when no paper is waiting, so a paper that becomes
      reachable takes exactly the place it would have had in an undisturbed
      selection.
-   - **No paper is dropped automatically.** (The 2026-12-08 text dropped a
-     paper after 3 spaced failures; one paper had been dropped that way
-     and it waits again.) The experimenter may give up on papers that were
-     already waiting and fail once more, by setting `DROP_WAITING = True`
-     for one run. Such a paper fails criterion (b): without a truth list
-     it cannot be graded. The decision can depend only on the oracle's
-     availability, since no extension paper has been run when it is taken.
-     Every drop is listed with its date in `selection_report.csv`.
+   - **Unreachable lists are discarded** (experimenter's decision of
+     2026-12-15, notebook switch `DROP_UNREACHABLE`, on by default). A
+     paper whose list fails, and fails again after the oracle has rested
+     20 minutes, is discarded and the next candidate in the seeded order
+     takes its place. Such a paper fails criterion (b): without a truth
+     list it cannot be graded. The discard depends only on the oracle's
+     server, since no extension paper has been run when it happens. Every
+     discard is listed with its date in `selection_report.csv`. Six
+     failures with no success in between stop the stage instead, so an
+     outage cannot empty the candidate list.
+   - **Known consequence.** Larger lists fail more often, so within a
+     stratum the discards lean toward its larger papers. Strata still fix
+     the size range, and substitutes are never chosen by hand: they are
+     the next papers of the same fixed-seed shuffle.
 6. **Quota.** A stratum stops at 25 accepted papers or when its list ends.
 7. **Run order.** Strata are interleaved (first of each, second of each,
    and so on), so a cohort that stops early still spans all sizes.

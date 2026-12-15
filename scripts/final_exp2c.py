@@ -72,6 +72,7 @@ PROTOCOL = {
     "oracle_fail_gap_s": 1800,      # failed attempts are counted this far apart
     "oracle_down_streak": 3,        # this many papers in a row = server resting
     "oracle_cooloff_s": 1200,       # ... so do not ask it again for this long
+    "oracle_outage_stop": 6,        # failures with no success between = outage
     "exclude_dois": ["10.1038/s41586-021-03819-2"],   # the pilot paper (AlphaFold 2)
     # cohort stopping rule: run in the frozen order until this many
     # statistically certified stops exist (both cohorts), or the list ends
@@ -338,7 +339,7 @@ def _index_total(ix, cand, handle, P):
 
 
 def build_cohort(P, *, oa=None, ep=None, oracle=None, log=print,
-                 drop_waiting=False) -> dict:
+                 drop_unreachable=False) -> dict:
     """Select the extension cohort by the pre-registered rule and freeze
     its truth. Resumable: every decision is cached as it is made.
 
@@ -383,87 +384,126 @@ def build_cohort(P, *, oa=None, ep=None, oracle=None, log=print,
     if pending:
         _write_json(sd / "pending.json", pending)
         _write_json(sd / "decisions.json", decisions)
-    was_waiting = set(pending)                      # waiting before this run
-    waiting: list[str] = []                         # ... still waiting this run
     streak = 0                                      # oracle failures in a row
     rest_until = 0.0                                # oracle not asked before this
-    accepted_by_stratum: list[list[dict]] = []
-    for si, (lo, hi) in enumerate(P["strata"]):
-        cands = sorted((c for c in pool if lo <= c["est_at_cutoff"] < hi
-                        and c["doi"] not in excluded),
-                       key=lambda c: c["doi"])
-        random.Random(f"{P['seed']}:{si}").shuffle(cands)
-        acc: list[dict] = []
-        log(f"stratum {si + 1} ({lo:,}-{hi:,} citers): {len(cands)} "
-            "candidates in the pool")
-        n_wait = 0                                  # waiting in this stratum
-        for c in cands:
-            # accepted + waiting already fill the quota: no need to look
-            # further until the waiting papers are settled
-            if len(acc) + n_wait >= P["per_stratum"]:
-                break
-            d = decisions.get(c["doi"])
-            if d is None:
-                try:
-                    d = _decide(c, si, oa, ep, oracle, OracleError, P, sd,
-                                ask_oracle=time.time() >= rest_until)
-                except _OracleDown as e:
-                    # The list could not be downloaded. Do not decide and do
-                    # not stop: the paper waits, selection goes on, and the
-                    # paper is asked again on every later run. The cohort is
-                    # frozen only when nobody is waiting, so the result does
-                    # not depend on when the server was busy.
-                    if e.asked:
-                        _note_oracle_failure(pending, c["doi"], str(e), P)
-                        streak += 1
-                    else:
-                        pending.setdefault(c["doi"],
-                                           {"fails": 0, "counted_at": None})
+    dry = 0                                         # failures since a success
+    base_names = set(taken_names)
+    # One pass walks every stratum. With drop_unreachable, papers that are
+    # only waiting for the oracle's rest to end are asked again in a further
+    # pass of the same run, so the stage finishes without leftovers.
+    for _pass in range(500):
+        taken_names = set(base_names)               # rebuilt on every pass
+        waiting: list[str] = []                         # ... still waiting this run
+        accepted_by_stratum: list[list[dict]] = []
+        for si, (lo, hi) in enumerate(P["strata"]):
+            cands = sorted((c for c in pool if lo <= c["est_at_cutoff"] < hi
+                            and c["doi"] not in excluded),
+                           key=lambda c: c["doi"])
+            random.Random(f"{P['seed']}:{si}").shuffle(cands)
+            acc: list[dict] = []
+            log(f"stratum {si + 1} ({lo:,}-{hi:,} citers): {len(cands)} "
+                "candidates in the pool")
+            n_wait = 0                                  # waiting in this stratum
+            for c in cands:
+                # accepted + waiting already fill the quota: no need to look
+                # further until the waiting papers are settled
+                if len(acc) + n_wait >= P["per_stratum"]:
+                    break
+                d = decisions.get(c["doi"])
+                if d is None:
+                    try:
+                        d = _decide(c, si, oa, ep, oracle, OracleError, P, sd,
+                                    ask_oracle=time.time() >= rest_until)
+                    except _OracleDown as e:
+                        # The list could not be downloaded. Do not decide and do
+                        # not stop: the paper waits, selection goes on, and the
+                        # paper is asked again on every later run. The cohort is
+                        # frozen only when nobody is waiting, so the result does
+                        # not depend on when the server was busy.
+                        prev = pending.get(c["doi"]) or {}
+                        failed_before = prev.get("fails", 0) >= 1 and (
+                            time.time() - (prev.get("counted_at") or 0)
+                            >= P["oracle_cooloff_s"])
+                        if e.asked:
+                            dry += 1
+                            if dry >= P["oracle_outage_stop"]:
+                                # nothing has come through for a long time:
+                                # an outage must not empty the candidate list
+                                _note_oracle_failure(pending, c["doi"],
+                                                     str(e), P)
+                                _write_json(sd / "pending.json", pending)
+                                raise StageBlocked(
+                                    f"The oracle has failed {dry} times with "
+                                    "no success in between, so it appears to "
+                                    "be down or unable to deliver lists of "
+                                    f"this size (stratum {si + 1}). Nothing "
+                                    "more is discarded. Everything decided is "
+                                    "saved: run again later.")
+                        if e.asked:
+                            _note_oracle_failure(pending, c["doi"], str(e), P)
+                            streak += 1
+                        else:
+                            pending.setdefault(c["doi"],
+                                               {"fails": 0, "counted_at": None})
+                        _write_json(sd / "pending.json", pending)
+                        if drop_unreachable and e.asked and failed_before:
+                            # the experimenter's decision (notebook switch
+                            # DROP_UNREACHABLE): a list that fails twice, the
+                            # second time after the oracle has rested, is
+                            # discarded and the next candidate steps in
+                            d = {"decision": "skip", "stratum": si,
+                                 "title": c["title"],
+                                 "why": "discarded on "
+                                        f"{time.strftime('%Y-%m-%d')}: oracle list "
+                                        "could not be downloaded in "
+                                        f"{pending[c['doi']]['fails']} attempts"}
+                        else:
+                            waiting.append(c["doi"])
+                            n_wait += 1
+                            log(f"  wait   {c['title'][:52]:52s} "
+                                + (f"oracle unreachable (attempt "
+                                   f"{pending[c['doi']]['fails']})" if e.asked
+                                   else "oracle is resting, not asked"))
+                            if e.asked and streak >= P["oracle_down_streak"]:
+                                # several in a row: stop asking for a while, but
+                                # keep screening candidates on the index totals
+                                rest_until = time.time() + P["oracle_cooloff_s"]
+                                streak = 0
+                                log("  ....   the oracle failed "
+                                    f"{P['oracle_down_streak']} times in a row: "
+                                    "not asking it for "
+                                    f"{P['oracle_cooloff_s'] // 60} minutes")
+                            continue
+                    if "truth" in d or str(d.get("why", "")).startswith("oracle:"):
+                        streak = 0                      # the oracle answered
+                        dry = 0
+                    pending.pop(c["doi"], None)
                     _write_json(sd / "pending.json", pending)
-                    if drop_waiting and e.asked and c["doi"] in was_waiting:
-                        # the experimenter's explicit decision (notebook
-                        # switch DROP_WAITING): give up on papers that were
-                        # already waiting and still cannot be downloaded
-                        d = {"decision": "skip", "stratum": si,
-                             "title": c["title"],
-                             "why": "dropped by decision on "
-                                    f"{time.strftime('%Y-%m-%d')}: oracle list "
-                                    "still unavailable after "
-                                    f"{pending[c['doi']]['fails']} attempts"}
-                    else:
-                        waiting.append(c["doi"])
-                        n_wait += 1
-                        log(f"  wait   {c['title'][:52]:52s} "
-                            + (f"oracle unreachable (attempt "
-                               f"{pending[c['doi']]['fails']})" if e.asked
-                               else "oracle is resting, not asked"))
-                        if e.asked and streak >= P["oracle_down_streak"]:
-                            # several in a row: stop asking for a while, but
-                            # keep screening candidates on the index totals
-                            rest_until = time.time() + P["oracle_cooloff_s"]
-                            streak = 0
-                            log("  ....   the oracle failed "
-                                f"{P['oracle_down_streak']} times in a row: "
-                                "not asking it for "
-                                f"{P['oracle_cooloff_s'] // 60} minutes")
-                        continue
-                if "truth" in d or str(d.get("why", "")).startswith("oracle:"):
-                    streak = 0                      # the oracle answered
-                pending.pop(c["doi"], None)
-                _write_json(sd / "pending.json", pending)
-                decisions[c["doi"]] = d
-                _write_json(sd / "decisions.json", decisions)
-                log(f"  {d['decision']:6s} {c['title'][:52]:52s} "
-                    f"{d.get('why') or ''}")
-            name = normalize_name(c["title"])
-            if d["decision"] == "ACCEPT":
-                if len(name) < 15 or name in taken_names:
-                    d["decision"], d["why"] = "skip", "title unusable as a key"
+                    decisions[c["doi"]] = d
                     _write_json(sd / "decisions.json", decisions)
-                    continue
-                taken_names.add(name)
-                acc.append({**c, **d})
-        accepted_by_stratum.append(acc)
+                    log(f"  {d['decision']:6s} {c['title'][:52]:52s} "
+                        f"{d.get('why') or ''}")
+                name = normalize_name(c["title"])
+                if d["decision"] == "ACCEPT":
+                    if len(name) < 15 or name in taken_names:
+                        d["decision"], d["why"] = "skip", "title unusable as a key"
+                        _write_json(sd / "decisions.json", decisions)
+                        continue
+                    taken_names.add(name)
+                    acc.append({**c, **d})
+            accepted_by_stratum.append(acc)
+
+        if not (waiting and drop_unreachable):
+            break
+        # sleep until the oracle may be asked again, then walk once more
+        # (decided papers are read from the cache: no request is repeated)
+        due = max([rest_until] + [
+            (pending[d].get("counted_at") or 0) + P["oracle_cooloff_s"]
+            for d in waiting if d in pending])
+        pause = max(0.0, due - time.time())
+        log(f"  ....   {len(waiting)} paper(s) wait for the oracle: asking "
+            f"again in {pause / 60:.0f} minutes")
+        time.sleep(pause)
 
     if waiting:
         got = ", ".join(f"stratum {i + 1}: {len(a)}"
@@ -472,9 +512,8 @@ def build_cohort(P, *, oa=None, ep=None, oracle=None, log=print,
             f"{len(waiting)} paper(s) are waiting for the oracle, which could "
             "not deliver their citing lists this time. Nothing was dropped "
             f"and everything decided is saved (accepted so far — {got}). Run "
-            "again later to retry them. To give up on papers that are still "
-            "unavailable and let the next candidates take their place, set "
-            "DROP_WAITING = True for one run.")
+            "again later to retry them, or set DROP_UNREACHABLE = True to "
+            "discard lists that fail twice and take the next candidates.")
 
     # run order: interleave the strata (1st of each, 2nd of each, ...) so a
     # run that stops early at the certified target still spans all sizes

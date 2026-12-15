@@ -504,37 +504,60 @@ def test_a_waiting_paper_is_never_dropped_automatically(env):
     assert pend[victim["doi"]]["fails"] == 6
 
 
-def test_drop_waiting_is_an_explicit_switch_and_the_next_candidate_steps_in(env):
+def _sel_drop(fin, P, world, oracle, log=lambda *_: None):
+    return fin.build_cohort(P, oa=_SelIndex("openalex", world, "oa"),
+                            ep=_SelIndex("europepmc", world, "ep"),
+                            oracle=oracle, log=log, drop_unreachable=True)
+
+
+def test_an_unreachable_list_is_discarded_and_the_next_candidate_steps_in(env):
+    """DROP_UNREACHABLE: one run, no leftovers. A list that fails, and
+    fails again after the oracle has rested, is discarded with a dated
+    reason; the stratum is refilled from the next candidates."""
     fin, P, world, data = env
+    Q = fin.protocol(**OVERRIDES, oracle_cooloff_s=0)
     victim = {}
 
     def down(n, doi):
         victim.setdefault("doi", doi) if n == 2 else None
-        return doi == victim.get("doi")
+        return doi == victim.get("doi")             # this one never works
 
-    with pytest.raises(fin.StageBlocked, match="DROP_WAITING"):
-        _sel(fin, P, world, _Flaky(world, down))
-    fin.build_cohort(P, oa=_SelIndex("openalex", world, "oa"),
-                     ep=_SelIndex("europepmc", world, "ep"),
-                     oracle=_Flaky(world, down), log=lambda *_: None,
-                     drop_waiting=True)
-    assert fin.cohort_frozen(P)
-    decided = json.loads((fin.sel_dir(P) / "decisions.json").read_text())
+    _sel_drop(fin, Q, world, _Flaky(world, down))
+    assert fin.cohort_frozen(Q)                     # finished in ONE call
+    decided = json.loads((fin.sel_dir(Q) / "decisions.json").read_text())
     assert decided[victim["doi"]]["decision"] == "skip"
-    assert decided[victim["doi"]]["why"].startswith("dropped by decision on")
-    t = json.loads(fin.targets_path(P).read_text())
+    assert decided[victim["doi"]]["why"].startswith("discarded on")
+    t = json.loads(fin.targets_path(Q).read_text())
     assert victim["doi"] not in {v["doi"] for v in t["targets"].values()}
+    assert json.loads((fin.sel_dir(Q) / "pending.json").read_text()) == {}
 
 
-def test_drop_waiting_never_drops_a_paper_that_fails_for_the_first_time(env):
+def test_a_list_that_fails_once_gets_a_second_try_before_it_is_discarded(env):
+    """One silent spell must not cost a paper: the second try succeeds and
+    the cohort equals the one an undisturbed run produces."""
     fin, P, world, data = env
-    with pytest.raises(fin.StageBlocked, match="waiting"):
-        fin.build_cohort(P, oa=_SelIndex("openalex", world, "oa"),
-                         ep=_SelIndex("europepmc", world, "ep"),
-                         oracle=_Flaky(world, lambda n, doi: n == 2),
-                         log=lambda *_: None, drop_waiting=True)
-    decided = json.loads((fin.sel_dir(P) / "decisions.json").read_text())
-    assert not any(str(d["why"]).startswith("dropped") for d in decided.values())
+    Q = fin.protocol(**OVERRIDES, oracle_cooloff_s=0)
+    _sel_drop(fin, Q, world, _Flaky(world, lambda n, doi: n == 2))
+    disturbed = fin.targets_path(Q).read_text()
+    decided = json.loads((fin.sel_dir(Q) / "decisions.json").read_text())
+    assert not any(str(d["why"]).startswith("discarded")
+                   for d in decided.values())
+    import shutil
+    shutil.rmtree(fin.sel_dir(Q)); shutil.rmtree(fin.truth_dir(Q))
+    _build(fin, Q, world)
+    assert fin.targets_path(Q).read_text() == disturbed
+
+
+def test_an_outage_stops_the_stage_before_it_empties_the_candidate_list(env):
+    fin, P, world, data = env
+    Q = fin.protocol(**OVERRIDES, oracle_cooloff_s=0)
+    with pytest.raises(fin.StageBlocked, match="appears to be down"):
+        _sel_drop(fin, Q, world, _Flaky(world, lambda n, doi: True))
+    assert not fin.cohort_frozen(Q)
+    f = fin.sel_dir(Q) / "decisions.json"
+    decided = json.loads(f.read_text()) if f.exists() else {}
+    gone = [d for d in decided.values() if str(d["why"]).startswith("discarded")]
+    assert len(gone) <= 3                           # not the whole pool
 
 
 def test_an_oracle_that_is_down_is_rested_and_selection_goes_on(env):
