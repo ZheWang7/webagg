@@ -62,7 +62,12 @@ PROTOCOL = {
     "page_max": 100,                # OpenAlex's per-page maximum
     # cohort rule
     "strata": [[3000, 6000], [6000, 12000], [12000, 24000], [24000, 64000]],
-    "per_stratum": 25,              # -> a frozen list of up to 100 papers
+    "per_stratum": 25,              # default quota of a stratum
+    # Addendum 2 (2026-12-15): the oracle's API cannot deliver the citing
+    # lists of the larger strata (5-27 MB). Strata 2-4 are closed: stratum 2
+    # keeps the 5 papers accepted before the closure, strata 3-4 had none.
+    # The rest of the cohort comes from stratum 1.  -> up to 100 papers
+    "quota": [95, 5, 0, 0],         # accepted papers per stratum
     "year_max": 2021,
     "seed": 20261208,
     "elig_margin": 0.10,            # certificate must be possible with this slack
@@ -96,6 +101,9 @@ def protocol(**overrides) -> dict:
     if env:
         p.update(json.loads(env))
     p.update(overrides)
+    given = dict(json.loads(env) if env else {}, **overrides)
+    if "strata" in given and "quota" not in given:
+        p["quota"] = None           # other strata: per_stratum applies
     return p
 
 
@@ -381,6 +389,11 @@ def build_cohort(P, *, oa=None, ep=None, oracle=None, log=print,
                 if str(v.get("why", "")).startswith(_OLD_AUTO_DROP)]:
         pending.setdefault(doi, {"fails": 3, "counted_at": None})
         del decisions[doi]
+    # an empty oracle list was once recorded as a rejection: undo it
+    for doi in [k for k, v in decisions.items()
+                if v.get("why") == "oracle lists only 0 citers"]:
+        del decisions[doi]
+        pending.setdefault(doi, {"fails": 1, "counted_at": None})
     if pending:
         _write_json(sd / "pending.json", pending)
         _write_json(sd / "decisions.json", decisions)
@@ -402,12 +415,12 @@ def build_cohort(P, *, oa=None, ep=None, oracle=None, log=print,
             random.Random(f"{P['seed']}:{si}").shuffle(cands)
             acc: list[dict] = []
             log(f"stratum {si + 1} ({lo:,}-{hi:,} citers): {len(cands)} "
-                "candidates in the pool")
+                f"candidates in the pool, quota {_quota(P, si)}")
             n_wait = 0                                  # waiting in this stratum
             for c in cands:
                 # accepted + waiting already fill the quota: no need to look
                 # further until the waiting papers are settled
-                if len(acc) + n_wait >= P["per_stratum"]:
+                if len(acc) + n_wait >= _quota(P, si):
                     break
                 d = decisions.get(c["doi"])
                 if d is None:
@@ -557,6 +570,12 @@ def build_cohort(P, *, oa=None, ep=None, oracle=None, log=print,
     return {"frozen": True, "n_papers": len(order)}
 
 
+def _quota(P, si: int) -> int:
+    """How many papers stratum si may contribute."""
+    q = P.get("quota")
+    return int(q[si]) if q else int(P["per_stratum"])
+
+
 class _OracleDown(Exception):
     """The oracle could not deliver this paper's list right now.
     asked=False: it was not even asked (it is resting after failures)."""
@@ -615,6 +634,10 @@ def _decide(c, si, oa, ep, oracle, OracleError, P, sd,
     except OracleError as e:
         d.update(decision="skip", why=f"oracle: {str(e)[:60]}")
         return d
+    if not rep.get("raw_rows"):
+        # A candidate has thousands of citers in both indexes. An EMPTY
+        # oracle list is the server misbehaving, not an answer: wait.
+        raise _OracleDown("the oracle returned an empty list")
     d["truth"] = len(citers)
     if len(citers) < P["min_truth"]:
         d.update(decision="reject",

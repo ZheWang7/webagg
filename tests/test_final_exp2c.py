@@ -610,3 +610,62 @@ def test_a_refused_token_stops_selection_and_decides_nothing(env):
     f = fin.sel_dir(P) / "decisions.json"           # may not exist yet
     decided = json.loads(f.read_text()) if f.exists() else {}
     assert not any(d["decision"] == "skip" for d in decided.values())
+
+
+def _by_stratum(fin, P):
+    t = json.loads(fin.targets_path(P).read_text())
+    out = {}
+    for name, m in t["meta"].items():
+        out.setdefault(m["stratum"], []).append(t["targets"][name]["doi"])
+    return out
+
+
+def test_per_stratum_quotas_close_a_stratum_and_keep_what_it_has(env):
+    """Addendum 2: a closed stratum keeps the papers accepted before the
+    closure and is not asked for more; quota 0 takes nothing."""
+    fin, P, world, data = env
+    _build(fin, P, world)                           # 3 per stratum
+    by = _by_stratum(fin, P)
+    import shutil
+    shutil.rmtree(fin.truth_dir(P))                 # un-freeze
+
+    class _Count(_Oracle):
+        asked = 0
+
+        def citers(self, doi, cutoff):
+            _Count.asked += 1
+            return super().citers(doi, cutoff)
+
+    Q = dict(P, quota=[3, 1])
+    _sel(fin, Q, world, _Count(world))
+    got = _by_stratum(fin, Q)
+    assert sorted(got[0]) == sorted(by[0]) and len(got[1]) == 1
+    assert got[1][0] in by[1]                       # one it already had
+    assert _Count.asked == 0                        # nothing new was asked
+
+    shutil.rmtree(fin.truth_dir(Q))
+    _sel(fin, dict(P, quota=[3, 0]), world, _Count(world))
+    assert set(_by_stratum(fin, P)) == {0}
+
+
+def test_an_empty_oracle_list_is_not_an_answer(env):
+    fin, P, world, data = env
+    Q = fin.protocol(**OVERRIDES, oracle_cooloff_s=0)
+
+    class _Empty(_Oracle):
+        n = 0
+
+        def citers(self, doi, cutoff):
+            _Empty.n += 1
+            if _Empty.n == 1:                       # the server hiccups once
+                return [], {"raw_rows": 0}
+            return super().citers(doi, cutoff)
+
+    _sel_drop(fin, Q, world, _Empty(world))
+    disturbed = fin.targets_path(Q).read_text()
+    decided = json.loads((fin.sel_dir(Q) / "decisions.json").read_text())
+    assert not any("only 0 citers" in str(d["why"]) for d in decided.values())
+    import shutil
+    shutil.rmtree(fin.sel_dir(Q)); shutil.rmtree(fin.truth_dir(Q))
+    _build(fin, Q, world)
+    assert fin.targets_path(Q).read_text() == disturbed

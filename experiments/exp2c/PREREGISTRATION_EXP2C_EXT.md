@@ -56,7 +56,7 @@ are copied into the frozen `targets.json` when the cohort is frozen.
 | reserve (occasions kept free for web searches and retries) | 60 |
 | page size limits | 2 to 100 (100 is OpenAlex's per-page maximum) |
 | size strata (citation count at the cutoff) | 3,000–6,000 · 6,000–12,000 · 12,000–24,000 · 24,000–64,000 |
-| papers per stratum | up to 25 (a frozen list of up to 100) |
+| papers per stratum | originally up to 25 each; since Addendum 2: up to 95 · 5 · 0 · 0 (a frozen list of up to 100) |
 | publication year | ≤ 2021 |
 | shuffle seed | 20261208 |
 | eligibility margin | 0.10 |
@@ -153,7 +153,9 @@ consulted.
      stratum the discards lean toward its larger papers. Strata still fix
      the size range, and substitutes are never chosen by hand: they are
      the next papers of the same fixed-seed shuffle.
-6. **Quota.** A stratum stops at 25 accepted papers or when its list ends.
+6. **Quota.** A stratum stops at its quota of accepted papers or when its
+   list ends. The quotas are 95, 5, 0 and 0 (Addendum 2; originally 25
+   each).
 7. **Run order.** Strata are interleaved (first of each, second of each,
    and so on), so a cohort that stops early still spans all sizes.
 8. **Freeze.** The truth table is written with its hash manifest, with
@@ -166,6 +168,42 @@ them. The claim under test (recall ≥ 1 − ε whenever a certificate fires)
 is unaffected, but the share of papers that certify is **not** an
 estimate of how often certification is reachable in general. The number
 excluded by (a) is reported.
+
+## 5b. Addendum 2 (2026-12-15): strata 2 to 4 closed
+
+Made during selection, before any paper of the extension was run and
+before any recall of the extension existed.
+
+**Why.** The oracle's API limits how much one client may download. Lists
+of 1.3 to 2.5 MB (stratum 1) come through; larger ones mostly do not. On
+2026-12-15, in three and a half hours, two lists of stratum 2 arrived, ten
+downloads failed, and all seven lists asked for in stratum 3 (5 to 10 MB)
+failed. Strata 2 to 4 need about 700 MB.
+
+**What changes.**
+- Stratum 2 is closed with the 5 papers it had accepted. Strata 3 and 4
+  are closed with none. Papers of these strata that were waiting for the
+  oracle are neither accepted nor rejected: they are simply not asked.
+- Stratum 1 (3,000 to 6,000 citers) supplies the rest: its quota rises
+  from 25 to 95. The 25 papers already accepted keep their places, and
+  the next ones are the next eligible papers of the same seeded order.
+- Nothing else changes: the eligibility rule, the page-size rule, eps,
+  tau_max, the stop test, the target of 60 certified stops, the lock.
+
+**What it costs.** The extension no longer spans paper sizes: about 95 of
+its papers have 3,000 to 6,000 citers. The guarantee is tested on many
+papers, not across sizes; the larger papers are the 5 of stratum 2 and the
+pilot. Figure "recall by size" is read with this in mind, and the paper
+states it.
+
+**Possible later step.** If a size range is wanted, the truth for strata
+2 to 4 can be built from the OpenCitations bulk dump (same data, no API).
+That would be a further addendum, and those runs would be reported as a
+separate tranche.
+
+**Also.** An empty oracle list for a candidate is treated as "oracle
+unreachable", not as "fewer than 200 citers": every candidate has
+thousands of citers in both indexes. One such rejection was undone.
 
 ## 6. Cohort stopping rule and the analysis lock
 
