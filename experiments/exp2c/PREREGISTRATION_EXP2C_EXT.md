@@ -205,6 +205,25 @@ separate tranche.
 unreachable", not as "fewer than 200 citers": every candidate has
 thousands of citers in both indexes. One such rejection was undone.
 
+## 5c. Addendum 3 (2026-12-16): two tranches and an interim look
+
+Made before any paper of the extension was run.
+
+- **Tranche 1** is frozen now: the 30 papers accepted so far (25 of
+  stratum 1 and 5 of stratum 2), in the pre-registered run order.
+- **Tranche 2** is the next 70 eligible papers of stratum 1 in the same
+  seeded order, selected afterwards by the same rule. Its selection uses
+  only the index totals and the oracle's availability, so it cannot
+  depend on tranche 1's results. Tranche 1's run order is a prefix of the
+  full order.
+- The cohort is complete only at 60 certified stops or when both
+  tranches have been run. Until then every table and figure is
+  **interim**.
+- **Interim look.** The experimenter will look at an interim analysis of
+  tranche 1 (`ALLOW_INTERIM = True`) to judge whether the result is worth
+  completing. This is disclosed in the paper. The stopping point of the
+  cohort does not depend on what the interim look shows.
+
 ## 6. Cohort stopping rule and the analysis lock
 
 Papers are run in the frozen order until **60 statistically certified

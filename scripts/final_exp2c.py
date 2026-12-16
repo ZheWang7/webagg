@@ -67,7 +67,14 @@ PROTOCOL = {
     # lists of the larger strata (5-27 MB). Strata 2-4 are closed: stratum 2
     # keeps the 5 papers accepted before the closure, strata 3-4 had none.
     # The rest of the cohort comes from stratum 1.  -> up to 100 papers
-    "quota": [95, 5, 0, 0],         # accepted papers per stratum
+    # Addendum 3 (2026-12-16): the cohort is frozen and run in two tranches.
+    # Tranche 1 = the 30 papers accepted so far (25 + 5). Tranche 2 (70 more
+    # of stratum 1, same seeded order) is selected afterwards. While a
+    # tranche is still to come, the cohort is not complete and every result
+    # is interim.
+    "quota": [25, 5, 0, 0],         # accepted papers per stratum (tranche 1)
+    "final_quota": [95, 5, 0, 0],   # ... once tranche 2 is added
+    "more_papers_planned": True,
     "year_max": 2021,
     "seed": 20261208,
     "elig_margin": 0.10,            # certificate must be possible with this slack
@@ -104,6 +111,9 @@ def protocol(**overrides) -> dict:
     given = dict(json.loads(env) if env else {}, **overrides)
     if "strata" in given and "quota" not in given:
         p["quota"] = None           # other strata: per_stratum applies
+        p.setdefault("final_quota", None)
+        if "more_papers_planned" not in given:
+            p["more_papers_planned"] = False
     return p
 
 
@@ -674,8 +684,10 @@ def status(P) -> dict:
     cert_pilot = sum(1 for v in pilot.values()
                      if v.get("certificate") == "statistical")
     certified = cert_new + cert_pilot
+    # the list's end closes the cohort only when no further tranche is planned
     complete = bool(order) and (certified >= P["target_certified"]
-                                or len(done) == len(order))
+                                or (len(done) == len(order)
+                                    and not P.get("more_papers_planned")))
     return {"frozen": cohort_frozen(P), "listed": len(order),
             "done_new": len(done), "certified_new": cert_new,
             "done_pilot": len(pilot), "certified_pilot": cert_pilot,

@@ -669,3 +669,36 @@ def test_an_empty_oracle_list_is_not_an_answer(env):
     shutil.rmtree(fin.sel_dir(Q)); shutil.rmtree(fin.truth_dir(Q))
     _build(fin, Q, world)
     assert fin.targets_path(Q).read_text() == disturbed
+
+
+def test_a_cohort_with_a_tranche_still_to_come_is_never_complete(env):
+    """Addendum 3: reaching the end of tranche 1 must not unlock a final
+    analysis; only an interim one is possible."""
+    fin, P, world, data = env
+    _build(fin, P, world)
+    order = json.loads(fin.targets_path(P).read_text())["order"]
+    fin._write_json(fin.index_path(P), {"runs": {
+        k: {"done": True, "certificate": "none"} for k in order}})
+    assert fin.status(P)["complete"]
+    assert not fin.status(dict(P, more_papers_planned=True))["complete"]
+    assert fin.protocol()["more_papers_planned"] is True
+    assert fin.protocol()["quota"] == [25, 5, 0, 0]
+
+
+def test_an_interim_analysis_of_a_part_run_cohort_draws_every_figure(env, gate):
+    """The morning-after case: some papers run, the cohort unfinished,
+    ALLOW_INTERIM=True. Tables and all five figures must come out, marked
+    interim."""
+    fin, P, world, data = env
+    _build(fin, P, world)
+    _live(fin, P, world, gate, max_new_runs=2)
+    Q = dict(P, more_papers_planned=True)
+    assert fin.analyze(Q, log=lambda *_: None) is None          # locked
+    A = fin.analyze(Q, allow_interim=True, log=lambda *_: None)
+    assert A["summary"]["interim"] and A["summary"]["runs_analyzed"] == 5
+    import matplotlib
+    matplotlib.use("Agg")
+    fin.style()
+    for f in (fin.fig_calibration, fin.fig_coverage, fin.fig_anatomy,
+              fin.fig_recall_by_size, fin.fig_shortfall):
+        assert f(A, Q) is not None
