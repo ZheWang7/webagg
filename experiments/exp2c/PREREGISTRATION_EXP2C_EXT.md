@@ -224,6 +224,17 @@ Made before any paper of the extension was run.
   completing. This is disclosed in the paper. The stopping point of the
   cohort does not depend on what the interim look shows.
 
+## 5d. Addendum 4 (2026-12-16): the language model
+
+Made before any paper of the extension was run. The first cohort used
+OpenAI `gpt-5-mini`. OpenAI has retired that model (the API answers
+"model_not_found"), so the extension uses its successor in the same tier,
+pinned to the snapshot `gpt-5.4-mini-2026-03-17`. In this experiment the
+model only proposes search wording at the start of a run and for follow-up
+searches; index pages are read by code, and the estimator, the stop test
+and the grading use no model. The pooled table is also reported for the
+extension alone, so any difference between the two models is visible.
+
 ## 6. Cohort stopping rule and the analysis lock
 
 Papers are run in the frozen order until **60 statistically certified

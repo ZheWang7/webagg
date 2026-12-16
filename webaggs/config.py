@@ -103,7 +103,10 @@ CITE_VALUE = 1
 CLAIMS_ENABLED = False
 
 # --- LLM (single-provider design: one API, one model) --------------------
-LLM_MODEL = os.environ.get("WEBAGG_LLM_MODEL", "gpt-5-mini")
+# gpt-5-mini (used by the five first-cohort runs) was retired by OpenAI and
+# answers 404 since December 2026. Its successor in the same tier is pinned
+# to a dated snapshot so every run of the extension uses the same model.
+LLM_MODEL = os.environ.get("WEBAGG_LLM_MODEL", "gpt-5.4-mini-2026-03-17")
 OPENAI_API_KEY_ENV = "OPENAI_API_KEY"
 SERPER_API_KEY_ENV = "SERPER_API_KEY"
 
