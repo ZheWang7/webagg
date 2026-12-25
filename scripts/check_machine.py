@@ -164,7 +164,7 @@ def oracle(exp, add) -> tuple[float, float]:
                 add(NOTE, label, f"Figshare: {e}. The copy on Zenodo will be "
                     "used")
             else:
-                add(FIX, label, f"listed, but not downloadable: {e}. {help_}")
+                add(FIX, label, f"cannot be downloaded right now: {e}. {help_}")
             continue
         gb = sum(f["size"] for f in files) / 1e9
         h = gb * 1e9 / speed / 3600
