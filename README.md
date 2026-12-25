@@ -10,7 +10,45 @@ lives on the `sports` branch.
 Read `experiments/exp2c/PREREGISTRATION_EXP2C.md` first — it is the
 contract for every run.
 
-## Final evaluation (the full cohort) — start here
+## Experiment 2-D: full cohort, bulk-dump oracle (start here)
+
+The final test of the stopping guarantee (Theorem 1). Same agent and same
+parameters as Exp 2-C. The oracle is still OpenCitations, now read from its
+downloadable database, so no server can block the experiment, and the papers
+come from all research fields and all four size bands.
+
+```bash
+pip install -r requirements.txt
+pytest                             # must be green
+python scripts/check_machine.py    # 2 minutes: disk, keys, services, speeds
+```
+
+Then open `notebooks/exp2d_bulk_oracle_evaluation.ipynb` and press **Run
+All**. It works for several days by itself, waits out outages, and continues
+after any interruption. `python scripts/exp2d.py run` does the same from a
+terminal, and `python scripts/exp2d.py status` shows where it stands.
+
+| File | Role |
+|---|---|
+| `experiments/exp2d/PREREGISTRATION_EXP2D.md` | the rules, fixed in advance |
+| `webaggs/oc_dump.py` | downloads and reads the OpenCitations dump |
+| `scripts/exp2d.py` | the stages: select, build truth, run, grade |
+| `scripts/exp2d_figures.py` | the paper figures and their captions |
+| `scripts/check_machine.py` | can this machine run it? |
+| `webaggs/watch.py` | messages, log, keeping the machine awake |
+
+Optional lines in `.env`:
+
+| Line | Effect |
+|---|---|
+| `NTFY_TOPIC=some-long-random-name` | messages on your phone through the free app ntfy |
+| `WEBAGG_DUMP_DIR=E:/ocdump` | keep the dump on another drive |
+| `FIGSHARE_TOKEN=...` | only if Figshare blocks anonymous downloads |
+
+Results: `data/experiments/exp2d/final/`. Answer key and paper list:
+`data/truth/cite_v3/`.
+
+## Exp 2-C extension (superseded by Exp 2-D)
 
 `notebooks/exp2c_final_evaluation.ipynb` runs the whole experiment with
 **Run All**: cohort selection, truth freeze, live runs, offline replay,
@@ -91,7 +129,7 @@ scripts/
   grade_exp2c.py         exact grading vs the frozen key
   pilot_diagnose.py      explain a run's discovery rate from its ledger
   final_exp2c.py         the FINAL evaluation: selection, runs, analysis, figures
-tests/                   151 tests (see TESTING.md) — the gate
+tests/                   197 tests (see TESTING.md) — the gate
 ```
 
 ## Setup (PyCharm / Windows)

@@ -16,7 +16,15 @@
 > 6,000-citer synthetic paper; `test_final_notebook.py` executes the
 > final notebook headlessly on a finished and on an unfinished experiment.
 
-Suite: **151 tests (144 offline + 7 opt-in online)**, pyflakes clean. Run
+> EXPERIMENT 2-D: `test_oc_dump.py` checks the bulk-dump reader against
+> files in the real layout (nested zips, no header, several ids per work,
+> chunk borders, dropped downloads, wrong checksums). `test_exp2d.py` runs
+> the whole experiment offline with a simulated outside world and REAL
+> worker processes, with injected failures; it also proves that the grading
+> can fail (a bound that is too low is caught). `test_exp2d_notebook.py`
+> executes Run All from nothing to figures.
+
+Suite: **197 tests (190 offline + 7 opt-in online)**, pyflakes clean. Run
 with `pytest` from the repo root. The suite is the gate: it must be green
 before any live spend. (The layer table below predates rev 3; file names
 ending `exp2s` are now `exp2c`, and the oracle rows describe the sports

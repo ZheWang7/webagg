@@ -8,3 +8,11 @@ data/experiments/*/runs/
 .idea/
 # selection cache copies of the oracle lists (the frozen copies live in data/truth/)
 data/experiments/*/selection_*/truth/
+# Exp 2-D: the downloaded dump, worker files and logs stay on the machine
+data/experiments/exp2d/dump/
+data/experiments/exp2d/live/
+data/experiments/exp2d/oracle/hits_*/
+data/experiments/exp2d/oracle/citing_dois_*
+data/experiments/exp2d/experiment.lock
+data/experiments/exp2d/log.txt
+data/experiments/exp2d/pool.json
