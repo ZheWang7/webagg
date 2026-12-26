@@ -118,6 +118,14 @@ class SelIndex:
         return src, IndexPage(rows=[], total=len(self.w.lists(p)[1 + self.side]))
 
 
+def _member(name) -> zipfile.ZipInfo:
+    """Fixed date: the same world gives the same bytes, so its checksums
+    hold across processes, as those of a published file do."""
+    info = zipfile.ZipInfo(name, (2026, 7, 28, 0, 0, 0))
+    info.compress_type = zipfile.ZIP_DEFLATED
+    return info
+
+
 # ---- the dump, in the real layout -------------------------------------------
 def build_dump(world: World, extra_papers=()) -> dict[str, bytes]:
     """extra_papers: [(doi, [citing DOIs])], for the cross-check papers."""
@@ -174,8 +182,8 @@ def build_dump(world: World, extra_papers=()) -> dict[str, bytes]:
         part, buf = rows[i * k: (i + 1) * k if i < 2 else None], io.BytesIO()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
             h = len(part) // 2
-            z.writestr("2026_a.csv", table(part[:h]))
-            z.writestr("2026_b.csv", table(part[h:]))
+            z.writestr(_member("2026_a.csv"), table(part[:h]))
+            z.writestr(_member("2026_b.csv"), table(part[h:]))
         files[f"{i}_0.zip"] = buf.getvalue()
     # the index comes as SEVERAL files: here its table is even split in two
     keys = sorted(pid)
@@ -186,8 +194,8 @@ def build_dump(world: World, extra_papers=()) -> dict[str, bytes]:
             w.writerow([key, "; ".join(f"omid:br/{o}"
                                        for o in sorted(pid[key]))])
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-            z.writestr("meta_ra.csv", "orcid:0000,omid:ra/0612\r\n")
-            z.writestr("meta_br.csv", s.getvalue())
+            z.writestr(_member("meta_ra.csv"), "orcid:0000,omid:ra/0612\r\n")
+            z.writestr(_member("meta_br.csv"), s.getvalue())
         files[name] = buf.getvalue()
     files["rows"] = len(rows)
     return files

@@ -143,3 +143,34 @@ test it just as well.
 - **The oracle is not perfect.** Works that OpenCitations does not list are
   not counted as found, even when the agent found them. They are reported as
   extra.
+
+## Addendum 1 (2026-12-26): 200 papers, all of them run
+
+Decided by Zhe Wang on 2026-12-26 to make the conclusion stronger and able
+to stand a few failures. Written without knowledge of any result of this
+cohort. The program records in `data/truth/cite_v3/targets.json` how many
+runs were finished and whether results had been shown at the moment the
+cohort was enlarged, and the report repeats it if they had.
+
+**What changes**
+- §4 step 5: up to 110 eligible papers per size band (was 45).
+- §4 step 7: the list holds up to 200 papers (was 100). It is the same walk
+  through the same seeded order, continued. Papers already frozen keep their
+  places, page sizes and answer keys, and finished runs are kept.
+- §5: **every listed paper is run.** The early end at 60 certified stops is
+  dropped, so the number of runs is fixed in advance.
+- §8, replacing the table there. A theorem that allows failure in 5% of runs
+  is not refuted by a single failure, so the reading depends on the limit:
+
+| Outcome | Reading |
+|---|---|
+| The upper 95% limit on the failure rate is below 5% | Supported at the stated level. Every failure is reported with paper, step and size |
+| No failure, but the limit is 5% or more | Supported, with too few runs for the stated level |
+| At least one failure and the limit is 5% or more | Not clearly supported |
+
+With 200 runs the limit is 1.5% with no failure, 2.3% with one, 3.1% with
+two and 4.5% with four. Five failures would exceed 5%.
+
+**What stays.** The agent, every parameter of §2, the oracle, the
+eligibility rule, the primary analysis (one trial per finished run) and the
+lock on results until the last run.

@@ -143,6 +143,53 @@ def test_the_cohort_stops_at_the_certified_target(world):
     assert st["complete"] and st["certified"] == 2 and st["run"] < st["listed"]
 
 
+@pytest.mark.parametrize("seen", [False, True])
+def test_a_larger_cohort_continues_the_running_one(world, seen):
+    """Addendum 1: frozen papers, answer keys and finished runs stay as they
+    are; new papers are added behind them; seen results are on record."""
+    e = world(papers=12, cohort_size=3, screen_per_stratum=2)
+    st = e.everything(max_new_runs=None if seen else 1)
+    assert st["complete"] is seen
+    if seen:
+        assert e.analyze() is not None
+    old = json.loads(e.targets_path.read_text())
+    keys = {k: e.paper_truth(k) for k in old["order"]}
+    runs = json.loads(e.index_path.read_text())["runs"]
+
+    e = world(papers=12, cohort_size=7, screen_per_stratum=5)
+    assert e.extension_due() and not e.status()["complete"]
+    assert e.analyze() is None                    # locked again
+    st = e.everything()
+    new = json.loads(e.targets_path.read_text())
+    assert st["complete"] and st["run"] == st["listed"] == 7
+    assert new["order"][:3] == old["order"]
+    assert all(new["meta"][k] == old["meta"][k] for k in old["order"])
+    assert all(e.paper_truth(k) == v for k, v in keys.items())
+    after = json.loads(e.index_path.read_text())["runs"]
+    assert all(after[k] == v for k, v in runs.items())     # nothing re-run
+    (rec,) = new["extensions"]
+    assert rec["results_seen"] is seen and rec["runs_finished"] == len(runs)
+    assert (e.dir / "final_first_3" / "summary.json").exists() is seen
+    text = figs.verdict(e.analyze())
+    assert ("enlarged from 3 papers after results" in text) is seen
+    assert not e.extension_due()
+
+
+def test_the_larger_list_begins_with_the_smaller_one(world):
+    """The extension is no new choice of papers: a cohort frozen at the
+    larger size from the start would begin with the same papers."""
+    e = world(papers=12, cohort_size=3, screen_per_stratum=2)
+    e.candidates()
+    e.truth()
+    small = json.loads(e.targets_path.read_text())["order"]
+    exp2d.shutil.rmtree(e.dir)
+    exp2d.shutil.rmtree(e.truth_dir)
+    e = world(papers=12, cohort_size=7, screen_per_stratum=5)
+    e.candidates()
+    e.truth()
+    assert json.loads(e.targets_path.read_text())["order"][:3] == small
+
+
 def test_disagreeing_indexes_end_without_a_certificate(world):
     e = world(papers=6, split_every=6)            # paper 2 is a split one
     e.everything()
@@ -248,7 +295,7 @@ def test_the_protocol_keeps_every_parameter_of_exp2c():
     old = exp2d.fin.PROTOCOL
     for k in ("eps", "arms", "tau_max", "delta_m", "cutoff", "indexes",
               "reserve", "page_min", "page_max", "strata", "year_max",
-              "elig_margin", "min_truth", "target_certified", "budget_usd"):
+              "elig_margin", "min_truth", "budget_usd"):
         assert exp2d.PROTOCOL[k] == old[k], k
 
 
@@ -326,6 +373,10 @@ def _analysis(n=60, bad=0, interim=False):
 def test_the_verdict_is_computed_not_assumed():
     assert figs.verdict(_analysis(60)).startswith("SUPPORTED. In all 60 runs")
     assert "too few runs" in figs.verdict(_analysis(20))
+    # the theorem allows failures: 2 in 200 is well within 5%, and is said
+    some = figs.verdict(_analysis(200, bad=2))
+    assert some.startswith("SUPPORTED. ") and "2 of 200 runs" in some
+    assert figs.verdict(_analysis(200, bad=5)).startswith("NOT CLEARLY")
     bad = figs.verdict(_analysis(60, bad=4))
     assert bad.startswith("NOT CLEARLY SUPPORTED") and "4 of 60" in bad
     assert "4 of them broke it" in bad

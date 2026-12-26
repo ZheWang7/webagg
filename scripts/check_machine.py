@@ -147,7 +147,7 @@ def oracle(exp, add) -> tuple[float, float]:
     read_h = oc_dump.CITATIONS["rows_published"] / rate / procs / 3600
     add(OK, "Reading speed", f"{rate / 1e6:.1f} million rows per second and "
         f"core: the 2.56 billion rows take about {read_h:.1f} h")
-    if exp.frozen():
+    if exp.frozen() and not exp.extension_due():
         add(OK, "Dump", "not needed any more, the answer key is frozen")
         return 0.0, 0.0
     help_ = ("Try again in an hour. If it stays like this, create a free "
@@ -193,12 +193,15 @@ def services(exp, add) -> None:
         if left is None:
             add(NOTE, "OpenAlex", "the usage page did not answer")
         else:
+            st = exp.status()
+            size = max(exp.P["cohort_size"], st["listed"]) - st["run"]
             n = int(left / 0.07)
-            add(OK if n >= 100 else NOTE, "OpenAlex",
-                f"${left:.2f} of usage left now, enough for about {n} papers. "
-                + ("" if n >= 100 else "The free allowance is $1 a day; the "
-                   "experiment waits for each reset. About $7 prepaid removes "
-                   "the waiting"))
+            add(OK if n >= size else NOTE, "OpenAlex",
+                f"${left:.2f} of usage left now, enough for about {n} papers"
+                + ("" if n >= size else f"; {size} are to be run. The free "
+                   "allowance is $1 a day and the experiment waits for each "
+                   f"reset. About ${size * 0.07 - left + 1:.0f} more prepaid "
+                   "removes the waiting"))
     _oa, ep = exp.sv.selection_indexes()
     tgt = exp2d.Target(title="PLINK", doi="10.1086/519795", pmid="17701901")
     src, page = ep.fetch_page(tgt, "17701901", ep.first_cursor, 1,
@@ -230,8 +233,8 @@ def past_work(exp, add) -> None:
                                    "data/experiments/exp2c/runs"))
     st = exp.status()
     if st["frozen"]:
-        add(OK, "Progress", f"{st['run']} of up to {st['listed']} papers run, "
-            f"{st['certified']} of {st['target']} certified")
+        add(OK, "Progress", f"{st['run']} of {st['listed']} papers run, "
+            f"{st['certified']} certified")
 
 
 def check(exp=None, echo=print) -> bool:
@@ -250,9 +253,9 @@ def check(exp=None, echo=print) -> bool:
     past_work(exp, add)
     messages(exp, add)
     st = exp.status()
-    left = max(0, (st["listed"] or exp.P["cohort_size"]) - st["run"])
+    left = max(0, max(st["listed"], exp.P["cohort_size"]) - st["run"])
     runs_h = left * MIN_PER_RUN / 60 / exp.workers
-    echo(f"\n  Time: about {max(down, read) + 1.5 * (not st['frozen']):.0f} h "
+    echo(f"\n  Time: about {max(down, read) + 2 * (not st['frozen'] or exp.extension_due()):.0f} h "
          f"to build the answer key, then up to {runs_h:.0f} h of agent runs "
          f"({left} papers, {exp.workers} at a time)"
          " if OpenAlex usage does not run out.")

@@ -349,7 +349,14 @@ def verdict(A) -> str:
                f"{c['min_recall']:.0%}."
                if not c["violations"] else
                f"{c['violations']} of them broke it."))
-    ok = t["runs_crossed"] == 0 and (t["rate_upper95"] or 1) < d
+    # a failure rate below delta is what the theorem claims: some failures
+    # are allowed, as long as the limit stays below it (prereg §8)
+    ok = (t["rate_upper95"] or 1) < d
+    seen = [x for x in s.get("extensions", []) if x["results_seen"]]
+    if seen:
+        parts.append(f"Note: the cohort was enlarged from "
+                     f"{seen[0]['from_papers']} papers after results had been "
+                     "shown; this has to be reported.")
     head = "SUPPORTED" if ok else \
         "SUPPORTED, but with too few runs for the 5% level" \
         if t["runs_crossed"] == 0 else "NOT CLEARLY SUPPORTED"

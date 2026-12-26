@@ -71,11 +71,15 @@ PROTOCOL = {
     "reserve": 60, "page_min": 2, "page_max": 100,
     "strata": [[3000, 6000], [6000, 12000], [12000, 24000], [24000, 64000]],
     "year_max": 2021, "elig_margin": 0.10, "min_truth": 200,
-    "target_certified": 60, "budget_usd": 25.0,
+    "budget_usd": 25.0,
     # ---- new ---------------------------------------------------------------
     "seed": 20261225,
-    "cohort_size": 100,             # the frozen list
-    "screen_per_stratum": 45,       # eligible papers looked up per size band
+    # Addendum 1 (2026-12-26): 200 papers, all of them run. It was up to
+    # 100, ending at 60 certified stops. 200 runs keep the 95% limit on the
+    # failure rate below 5% even if the bound fails in up to 4 of them.
+    "cohort_size": 200,             # the frozen list
+    "target_certified": None,       # a number = stop at that many certificates
+    "screen_per_stratum": 110,      # eligible papers looked up per size band
     "exclude_dois": ["10.1038/s41586-021-03819-2"],   # AlphaFold 2 (pilot)
     "crosscheck_min": 0.95,         # dump and API must agree on the pilot papers
     "max_attempts": 5,              # tries per paper before it is set aside
@@ -202,8 +206,11 @@ class Experiment:
         fields take turns, each field in a fixed random order -> keep the
         papers whose certificate is arithmetically within reach."""
         done = _read_json(self.cand_path, None)
-        if done:
+        if done and all(done["protocol"].get(k) == self.P[k] for k in
+                        ("cohort_size", "screen_per_stratum")):
             return done["candidates"]
+        # a larger cohort is wanted: the same walk goes on where it ended
+        # (pool and totals are read from disk, so its beginning is the same)
         P = self.P
         oa, ep = self.sv.selection_indexes()
         pool = self.patiently("Reading the candidate pool from OpenAlex",
@@ -324,12 +331,23 @@ class Experiment:
         return (self.truth_dir / "manifest.json").exists() \
             and self.targets_path.exists()
 
+    def extension_due(self) -> bool:
+        """Frozen for a smaller cohort than the protocol now asks for."""
+        size = _read_json(self.targets_path, {}).get("protocol", {}).get(
+            "cohort_size")
+        return self.frozen() and size is not None \
+            and size < self.P["cohort_size"]
+
     def truth(self) -> dict:
         """Download the dump file by file, scan each one as it arrives,
         build every candidate's citing list, compare the dump with the API
         on the five pilot papers, then freeze the cohort."""
-        if self.frozen():
+        if self.frozen() and not self.extension_due():
             return _read_json(self.targets_path, {})
+        if self.extension_due():
+            self.note.say("the cohort grows to "
+                          f"{self.P['cohort_size']} papers; everything already "
+                          "listed and run stays")
         cands = self.candidates()
         pilots = self._pilot_targets()
         dois = [c["doi"] for c in cands] + [v["doi"] for v in pilots.values()]
@@ -591,7 +609,8 @@ class Experiment:
     def _freeze(self, cands, works_for) -> None:
         """Size bands take turns until cohort_size papers are listed; a band
         that runs out leaves its places to the others. Truth files are
-        hashed; the manifest is written last."""
+        hashed. If a smaller cohort is already frozen, its papers keep their
+        places, page sizes and answer keys, and new ones are added behind."""
         P, bands, report = self.P, [[] for _ in self.P["strata"]], []
         papers = self.truth_dir / "papers"
         papers.mkdir(parents=True, exist_ok=True)
@@ -612,6 +631,7 @@ class Experiment:
         order = []
         for j in range(max((len(b) for b in bands), default=0)):
             order += [b[j] for b in bands if j < len(b)]
+        order, ext = self._behind_the_old(order)
         order = order[:P["cohort_size"]]
         if not order:
             raise NeedsUser("The oracle lists no candidate.")
@@ -620,8 +640,14 @@ class Experiment:
             if f"papers/{f.name}" not in used:
                 f.unlink()
         _write_csv(self.truth_dir / "selection_report.csv", report)
+        _write_json(self.truth_dir / "manifest.json", {
+            "cohort": P["cohort"],
+            "papers": {c["name"]: {"file": c["file"], "sha256": c["sha256"],
+                                   "n": c["truth"], "doi": c["doi"]}
+                       for c in order}})
+        # written last: from here on the (larger) cohort exists
         _write_json(self.targets_path, {
-            "cutoff": P["cutoff"], "protocol": P,
+            "cutoff": P["cutoff"], "protocol": P, "extensions": ext,
             "oracle": "OpenCitations bulk dump",
             "oracle_source": _read_json(self.dir / "oracle"
                                         / "scan_summary.json", {}),
@@ -632,17 +658,40 @@ class Experiment:
             "meta": {c["name"]: {k: c[k] for k in (
                 "stratum", "field", "page_size", "n_oa", "n_ep", "truth",
                 "oa_id", "year", "est_at_cutoff")} for c in order}})
-        _write_json(self.truth_dir / "manifest.json", {
-            "cohort": P["cohort"],
-            "papers": {c["name"]: {"file": c["file"], "sha256": c["sha256"],
-                                   "n": c["truth"], "doi": c["doi"]}
-                       for c in order}})
         fields = {c["field"] for c in order}
         self.note.tell(f"Cohort frozen: {len(order)} papers from "
                        f"{len(fields)} research fields, "
                        f"{sum(c['truth'] for c in order):,} citing works in "
                        "the answer key. The agent runs start now.",
                        level="good")
+
+    def _behind_the_old(self, order: list[dict]) -> tuple[list[dict], list]:
+        """-> (old cohort first and unchanged + new papers, the record of
+        extensions). The record says whether any result had been seen."""
+        old = _read_json(self.targets_path, {}) if self.frozen() else {}
+        if not old:
+            return order, []
+        man = _read_json(self.truth_dir / "manifest.json", {})["papers"]
+        keep = [{**old["targets"][k], **old["meta"][k], "name": k,
+                 "file": man[k]["file"], "sha256": man[k]["sha256"]}
+                for k in old["order"]]
+        for c in keep:                           # byte for byte the old key
+            if fin._sha256(self.truth_dir / c["file"]) != c["sha256"]:
+                raise NeedsUser(f"The answer key of {c['title'][:60]} differs "
+                                "from the frozen one. Nothing was changed in "
+                                "the cohort.")
+        shown = _read_json(self.out_dir / "summary.json", None)
+        ix = self._index()
+        rec = {"at": time.strftime("%Y-%m-%d %H:%M:%S"),
+               "from_papers": len(keep), "to_at_most": self.P["cohort_size"],
+               "runs_finished": sum(k in ix["runs"] for k in old["order"]),
+               "results_seen": shown is not None}
+        if shown is not None:                    # keep what was shown
+            shutil.copytree(self.out_dir, self.dir
+                            / f"final_first_{len(keep)}", dirs_exist_ok=True)
+        have = {c["doi"] for c in keep}
+        return keep + [c for c in order if c["doi"] not in have], \
+            old.get("extensions", []) + [rec]
 
     def paper_truth(self, name: str) -> list[list[str]]:
         """One paper's answer key, refused if it changed after freezing."""
@@ -674,9 +723,13 @@ class Experiment:
                 "run": len(done), "certified": cert,
                 "target": self.P["target_certified"],
                 "set_aside": len(aside), "failures": len(ix["failures"]),
-                "complete": bool(order) and (
-                    cert >= self.P["target_certified"]
+                "complete": bool(order) and not self.extension_due() and (
+                    self._enough(cert)
                     or len(done) + len(aside) == len(order))}
+
+    def _enough(self, certified: int) -> bool:
+        n = self.P["target_certified"]
+        return n is not None and certified >= n
 
     def run_id(self, name: str, targets=None) -> str:
         t = targets or _read_json(self.targets_path, {})
@@ -685,13 +738,13 @@ class Experiment:
 
     def run(self, max_new_runs: int | None = None) -> dict:
         """Run the frozen list in order, several papers side by side, until
-        the certified target is met or the list ends. Every run that was
+        the list ends (or a certified target, if one is set, is met). Every run that was
         started is finished and counted, whatever its outcome."""
         if not self.frozen():
             raise StageBlocked("The cohort is not frozen yet.")
         for k in _read_json(self.targets_path, {})["order"]:
             self.paper_truth(k)                  # every hash, before spending
-        P, t = self.P, _read_json(self.targets_path, {})
+        t = _read_json(self.targets_path, {})
         active: dict[str, object] = {}
         retry_at: dict[str, float] = {}
         hold_until, bad_streak, started = 0.0, 0, 0
@@ -724,7 +777,7 @@ class Experiment:
                 st, ix = self.status(), self._index()
                 todo = [k for k in t["order"] if k not in ix["runs"]
                         and k not in ix["set_aside"] and k not in active]
-                stop = st["certified"] >= P["target_certified"] or not todo \
+                stop = self._enough(st["certified"]) or not todo \
                     or (max_new_runs is not None and started >= max_new_runs)
                 if stop and not active:
                     break
@@ -847,23 +900,25 @@ class Experiment:
         self.note.say(
             f"finished ({word}, {res['n_records']:,} citing works, "
             f"{res['minutes']:.0f} min): {t['targets'][name]['title'][:50]}  |  "
-            f"{st['run']} papers run, {st['certified']} of {st['target']} "
+            f"{st['run']} of {st['listed']} papers run, {st['certified']} "
             f"certified{self._eta(st, t0, run0)}")
 
     def _eta(self, st, t0, run0) -> str:
         n = st["run"] - run0
-        if n < 3 or not st["certified"]:
+        if n < 3:
             return ""
         per = (time.time() - t0) / n
-        need = min((st["target"] - st["certified"]) * st["run"]
-                   / st["certified"], st["listed"] - st["run"])
+        need = st["listed"] - st["run"] - st["set_aside"]
+        if st["target"] is not None and st["certified"]:
+            need = min(need, (st["target"] - st["certified"]) * st["run"]
+                       / st["certified"])
         h = max(need, 0) * per / 3600
         return f", about {h / 24:.1f} days left" if h > 36 \
             else f", about {h:.0f} h left"
 
     def _digest(self, st, t0, run0) -> None:
-        self.note.tell(f"Still running: {st['run']} of up to {st['listed']} "
-                       f"papers done, {st['certified']} of {st['target']} "
+        self.note.tell(f"Still running: {st['run']} of {st['listed']} "
+                       f"papers done, {st['certified']} "
                        f"certified{self._eta(st, t0, run0)}.",
                        key=f"digest:{time.time():.0f}")
 
@@ -917,8 +972,8 @@ class Experiment:
         st = self.status()
         if not st["complete"] and not allow_interim:
             self.note.say(f"RESULTS LOCKED until the cohort is complete: "
-                          f"{st['run']} papers run, {st['certified']} of "
-                          f"{st['target']} certified.")
+                          f"{st['run']} of {st['listed']} papers run, "
+                          f"{st['certified']} certified.")
             return None
         P, ix = self.P, self._index()
         t = _read_json(self.targets_path, {})
@@ -943,6 +998,7 @@ class Experiment:
         summary = {
             "protocol": P, "status": st, "interim": not st["complete"],
             "simulated": bool(os.environ.get("WEBAGG_EXP2D_FAKES")),
+            "extensions": t.get("extensions", []),
             "ledgers_missing": missing, "set_aside": ix["set_aside"],
             "infrastructure_failures": len(ix["failures"]),
             "theorem": theorem_table(runs),
