@@ -334,8 +334,8 @@ class Experiment:
         pilots = self._pilot_targets()
         dois = [c["doi"] for c in cands] + [v["doi"] for v in pilots.values()]
         work = self.dir / "oracle"               # small results, kept
-        index_zip = self.patiently("Downloading the OMID index",
-                                   self._get_omid_index)
+        index_zips = self.patiently("Downloading the OMID index",
+                                    self._get_omid_index)
 
         # pass 1: our DOIs -> OMIDs
         key = hashlib.sha256("\n".join(sorted(dois)).encode()).hexdigest()[:16]
@@ -344,7 +344,7 @@ class Experiment:
             self.note.say("looking up the papers in the OMID index "
                           "(a few minutes)")
             omids = {"key": key,
-                     "omids": oc_dump.omids_for_dois(index_zip, dois)}
+                     "omids": oc_dump.omids_for_dois(index_zips, dois)}
             _write_json(work / "omids.json", omids)
         omids = omids["omids"]
 
@@ -361,7 +361,7 @@ class Experiment:
             need = {o for rows in cited.values() for o in rows}
             self.note.say(f"naming {len(need):,} citing works "
                           "(a few minutes)")
-            dois_of = oc_dump.dois_for_omids(index_zip, need)
+            dois_of = oc_dump.dois_for_omids(index_zips, need)
             fin._write_keys(names.with_suffix(".tmp"),
                             ("\t".join([o, *d]) for o, d in dois_of.items()))
             os.replace(names.with_suffix(".tmp"), names)
@@ -377,15 +377,15 @@ class Experiment:
         self._crosscheck(pilots, works_for, work)
         self._freeze(cands, works_for)
         if not self._keep_dump():
-            self._delete_dump(index_zip, work)
+            self._delete_dump(index_zips, work)
             self.note.say("the downloaded dump was deleted to save space "
                           "(the frozen truth files stay)")
         return _read_json(self.targets_path, {})
 
-    def _delete_dump(self, index_zip: Path, work: Path) -> None:
+    def _delete_dump(self, index_zips: list[Path], work: Path) -> None:
         """Delete exactly the files this program downloaded, by name. The
         folder may be the user's own and hold other things."""
-        ours = [index_zip] + [self.dump_dir / f["name"] for f in
+        ours = index_zips + [self.dump_dir / f["name"] for f in
                               _read_json(work / "dump_files.json", [])]
         for f in ours:
             for g in (f, f.with_name(f.name + ".part")):
@@ -406,30 +406,37 @@ class Experiment:
             self.keep_dump = bool(got["keep"])
         return self.keep_dump
 
-    def _get_omid_index(self) -> Path:
-        """Figshare first; after an hour without luck, the previous release
-        from Zenodo (which one was used is written down)."""
+    def _get_omid_index(self) -> list[Path]:
+        """Every file of the index. Figshare first; after an hour without
+        luck, the previous release from Zenodo (which one was used is
+        written down)."""
         used = self.dump_dir / "omid_index.json"
         got = _read_json(used, None)
-        if got and (self.dump_dir / got["file"]).exists():
-            return self.dump_dir / got["file"]
+        if got and all((self.dump_dir / f).exists() for f in got["files"]):
+            return [self.dump_dir / f for f in got["files"]]
         last = None
         for src, hours in ((oc_dump.OMID_INDEX, 1.0),
                            (oc_dump.OMID_INDEX_ZENODO, 6.0)):
             try:
-                spec = src.get("file") or max(
-                    self.sv.figshare_files(src["article"], src["version"]),
-                    key=lambda f: f["size"])
-                self.note.say(f"OMID index: {spec['size'] / 1e9:.1f} GB from "
-                              f"{src['name']}")
-                path = self._download(spec, "OMID index", give_up_h=hours)
+                specs = [src["file"]] if "file" in src else [
+                    f for f in self.sv.figshare_files(src["article"],
+                                                      src["version"])
+                    if f["name"].lower().endswith(".zip")]
+                if not specs:
+                    raise oc_dump.DumpUnavailable("no zip file in the release")
+                self.note.say(f"OMID index: {len(specs)} file(s), "
+                              f"{sum(f['size'] for f in specs) / 1e9:.1f} GB "
+                              f"from {src['name']}")
+                paths = [self._download(f, f"OMID index {f['name']}",
+                                        give_up_h=hours) for f in specs]
             except oc_dump.DumpUnavailable as e:
                 last = e
                 self.note.say(f"{src['name']}: {e}")
                 continue
-            _write_json(used, {"file": path.name, "source": src["name"],
-                               "doi": src["doi"], "md5": spec["md5"]})
-            return path
+            _write_json(used, {"files": [p.name for p in paths],
+                               "source": src["name"], "doi": src["doi"],
+                               "md5": [f["md5"] for f in specs]})
+            return paths
         raise last
 
     def _download(self, spec, label, give_up_h=72.0) -> Path:

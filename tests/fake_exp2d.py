@@ -177,15 +177,18 @@ def build_dump(world: World, extra_papers=()) -> dict[str, bytes]:
             z.writestr("2026_a.csv", table(part[:h]))
             z.writestr("2026_b.csv", table(part[h:]))
         files[f"{i}_0.zip"] = buf.getvalue()
-    s = io.StringIO()
-    w = csv.writer(s)                            # NO header, like meta_br.csv
-    for key in sorted(pid):
-        w.writerow([key, "; ".join(f"omid:br/{o}" for o in sorted(pid[key]))])
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("meta_br.csv", s.getvalue())
-        z.writestr("meta_ra.csv", "orcid:0000,omid:ra/0612\r\n")
-    files["omid.zip"] = buf.getvalue()
+    # the index comes as SEVERAL files: here its table is even split in two
+    keys = sorted(pid)
+    for name, part in (("omid.zip", keys[::2]), ("omid_2.zip", keys[1::2])):
+        s, buf = io.StringIO(), io.BytesIO()
+        w = csv.writer(s)                        # NO header, like meta_br.csv
+        for key in part:
+            w.writerow([key, "; ".join(f"omid:br/{o}"
+                                       for o in sorted(pid[key]))])
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("meta_ra.csv", "orcid:0000,omid:ra/0612\r\n")
+            z.writestr("meta_br.csv", s.getvalue())
+        files[name] = buf.getvalue()
     files["rows"] = len(rows)
     return files
 
@@ -235,7 +238,7 @@ class FakeFigshare:
         if "/articles/" in url:
             omid = f"/{24427156}/" in url
             recs = [self._record(i, n) for i, n in enumerate(self.names)
-                    if (n == "omid.zip") == omid]
+                    if n.startswith("omid") == omid]
             if url.endswith("/files"):
                 return _Resp(200, js=recs if params["page"] == 1 else [])
             # like the real API: the article record lists only some files

@@ -9,7 +9,7 @@ internal ids (OMIDs), not DOIs:
 
   * CITATIONS   ~94 zip files, ~36 GB, ~2.56 billion rows:
                 oci, citing OMID, cited OMID, creation date, ...
-  * OMID index  one zip, ~3.5 GB. Its member meta_br.csv has no header and
+  * OMID index  ~3.8 GB of zip. Its table meta_br.csv has no header and
                 two columns: an id ("doi:10.1/x") and its OMID(s), with
                 several OMIDs separated by "; ".
 
@@ -381,36 +381,39 @@ def read_hits(paths) -> dict[str, dict[str, str]]:
 # ============================================================================
 # Passes 1 and 3: the OMID index
 # ============================================================================
-def _index_member(z: zipfile.ZipFile):
-    csvs = [i for i in z.infolist() if i.filename.lower().endswith(".csv")
-            and "_ra" not in i.filename.lower()]
-    br = [i for i in csvs if "br" in Path(i.filename).stem.lower()] or csvs
-    if not br:
-        raise DumpError("the OMID index holds no table of bibliographic "
-                        f"resources: {z.namelist()[:5]}")
-    return br[0]
-
-
-def _doi_lines(index_zip: Path, on_progress=None):
+def _doi_lines(index_zips, on_progress=None):
     """Stream the 'doi:' rows of the OMID index in blocks of raw lines
-    (other id types — openalex, pmid, issn — are dropped here)."""
-    with zipfile.ZipFile(index_zip) as z:
-        info = _index_member(z)
-        done, tail = 0, b""
-        with z.open(info) as f:
-            while True:
-                chunk = f.read(CHUNK)
-                block = tail + chunk
-                if chunk:
-                    cut = block.rfind(b"\n") + 1
-                    block, tail = block[:cut], block[cut:]
-                yield [ln for ln in block.split(b"\n")
-                       if ln[:4] == b"doi:" or ln[:5] == b'"doi:']
-                done += len(chunk)
-                if on_progress:
-                    on_progress(done, info.file_size)
-                if not chunk:
-                    return
+    (other id types — openalex, pmid, orcid — are dropped here). Reads
+    EVERY table of every file given, so it does not matter how a release
+    spreads or names them. No DOI row at all is an error, not an answer."""
+    if isinstance(index_zips, (str, Path)):
+        index_zips = [index_zips]
+    found = False
+    for path in index_zips:
+        with zipfile.ZipFile(path) as z:
+            for info in z.infolist():
+                if not info.filename.lower().endswith(".csv"):
+                    continue
+                done, tail = 0, b""
+                with z.open(info) as f:
+                    while True:
+                        chunk = f.read(CHUNK)
+                        block = tail + chunk
+                        if chunk:
+                            cut = block.rfind(b"\n") + 1
+                            block, tail = block[:cut], block[cut:]
+                        lines = [ln for ln in block.split(b"\n")
+                                 if ln[:4] == b"doi:" or ln[:5] == b'"doi:']
+                        found = found or bool(lines)
+                        yield lines
+                        done += len(chunk)
+                        if on_progress:
+                            on_progress(done, info.file_size)
+                        if not chunk:
+                            break
+    if not found:
+        raise DumpError("the OMID index holds no DOI: "
+                        f"{[Path(p).name for p in index_zips]}")
 
 
 def _split_line(ln: bytes) -> tuple[str, str]:
@@ -423,13 +426,13 @@ def _split_line(ln: bytes) -> tuple[str, str]:
     return key[4:].decode("utf-8", "replace"), val.decode("ascii", "replace")
 
 
-def omids_for_dois(index_zip: Path, dois, on_progress=None) -> dict[str, list[str]]:
+def omids_for_dois(index_zips, dois, on_progress=None) -> dict[str, list[str]]:
     """Pass 1: our papers' DOIs -> their OMIDs (a paper can have several;
     its citations are then spread over them and are merged later)."""
     want = {canonical_doi(d): d for d in dois}
     fast = {b"doi:" + d.encode() for d in want if d}
     out: dict[str, set] = {d: set() for d in dois}
-    for lines in _doi_lines(index_zip, on_progress):
+    for lines in _doi_lines(index_zips, on_progress):
         for ln in lines:
             if ln[:1] != b'"' and ln.partition(b",")[0].lower() not in fast:
                 continue
@@ -440,12 +443,12 @@ def omids_for_dois(index_zip: Path, dois, on_progress=None) -> dict[str, list[st
     return {d: sorted(v) for d, v in out.items()}
 
 
-def dois_for_omids(index_zip: Path, omids: set[str], on_progress=None
+def dois_for_omids(index_zips, omids: set[str], on_progress=None
                    ) -> dict[str, list[str]]:
     """Pass 3: citing OMIDs -> their canonical DOIs."""
     want = {f"omid:br/{o}".encode() for o in omids}
     out: dict[str, list[str]] = {}
-    for lines in _doi_lines(index_zip, on_progress):
+    for lines in _doi_lines(index_zips, on_progress):
         for ln in lines:
             cell = ln.rpartition(b",")[2].rstrip(b"\r").strip(b'"')
             if b";" not in cell:

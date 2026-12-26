@@ -129,7 +129,7 @@ scripts/
   grade_exp2c.py         exact grading vs the frozen key
   pilot_diagnose.py      explain a run's discovery rate from its ledger
   final_exp2c.py         the FINAL evaluation: selection, runs, analysis, figures
-tests/                   197 tests (see TESTING.md) — the gate
+tests/                   198 tests (see TESTING.md) — the gate
 ```
 
 ## Setup (PyCharm / Windows)

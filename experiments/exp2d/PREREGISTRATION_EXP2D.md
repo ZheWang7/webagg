@@ -3,8 +3,9 @@
 **Status.** Written 2026-12-25, before any candidate was selected, any part
 of the dump was downloaded and any run of this cohort was made. The change
 of the oracle's source to the bulk dump was agreed with the supervisor
-(Nick Koudas) in the week of 2026-12-14, as reported by Zhe Wang. The
-supervisor has not yet read this document. If anything is changed after the
+(Nick Koudas) in the week of 2026-12-14, as reported by Zhe Wang. He
+reviewed this document and agreed to it before the first run (reported by
+Zhe Wang on 2026-12-26). If anything is changed after the
 cohort is frozen, it is added below as a dated addendum.
 
 It replaces the plan to finish the Exp 2-C extension (tranche 2). Runs

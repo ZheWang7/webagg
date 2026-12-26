@@ -95,6 +95,12 @@ def test_omid_index_both_ways(tmp_path, monkeypatch):
             "0614": ["10.1234/journal", "10.1234/pre"]}
 
 
+def test_an_index_without_any_doi_is_an_error_not_an_answer(tmp_path):
+    z = _zip(tmp_path / "ra.zip", {"meta_ra.csv": "orcid:1,omid:ra/0611\r\n"})
+    with pytest.raises(d.DumpError, match="holds no DOI"):
+        d.omids_for_dois(z, ["10.1234/abc"])
+
+
 # ---- truth ------------------------------------------------------------------------
 def test_truth_rules_match_the_api_driver():
     rows = {"1": "2015", "2": "2023-12-31", "3": "2024-01", "4": "",
@@ -120,7 +126,8 @@ def test_the_whole_reader_recovers_the_known_truth(tmp_path):
     for n, b in files.items():
         if n != "rows":
             (tmp_path / n).write_bytes(b)
-    m = d.omids_for_dois(tmp_path / "omid.zip", [p["doi"] for p in w.papers])
+    index = [tmp_path / "omid.zip", tmp_path / "omid_2.zip"]
+    m = d.omids_for_dois(index, [p["doi"] for p in w.papers])
     assert all(sorted(p["omids"]) == m[p["doi"]] for p in w.papers)
     hits = []
     n_rows = 0
@@ -132,7 +139,7 @@ def test_the_whole_reader_recovers_the_known_truth(tmp_path):
         n_rows += st["rows"]
     assert n_rows == files["rows"]
     cited = d.read_hits(hits)
-    back = d.dois_for_omids(tmp_path / "omid.zip",
+    back = d.dois_for_omids(index,
                             {o for r in cited.values() for o in r})
     for p in w.papers:
         rows = {k: v for o in p["omids"] for k, v in cited[o].items()}
