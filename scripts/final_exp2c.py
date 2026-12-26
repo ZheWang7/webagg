@@ -39,6 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from webaggs import config, design              # noqa: E402
 from webaggs.canon import canonical_doi, normalize_name  # noqa: E402
+from webaggs.files import firmly, swap           # noqa: E402
 from webaggs.indexes import Target, make_indexes  # noqa: E402
 from webaggs.replay import (recall_at_step, recall_trajectory,  # noqa: E402
                             replay_stop)
@@ -152,7 +153,7 @@ def _write_keys(path: Path, keys) -> None:
     same list always gives the same bytes (and the same hash)."""
     path.parent.mkdir(parents=True, exist_ok=True)
     body = ("\n".join(sorted(keys)) + "\n").encode("utf-8")
-    with open(path, "wb") as raw:
+    with firmly(open, path, "wb") as raw:
         with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as f:
             f.write(body)
 
@@ -191,24 +192,26 @@ def verify_freeze(P) -> int:
 
 
 def _read_json(path: Path, default):
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() \
-        else default
+    return json.loads(firmly(path.read_text, encoding="utf-8")) \
+        if path.exists() else default
 
 
-def _write_json(path: Path, obj) -> None:
-    """Write-then-rename, so an interrupt can never leave a half file."""
+def _write_json(path: Path, obj, *, seconds: float | None = None) -> None:
+    """Write-then-rename, so an interrupt can never leave a half file.
+    `seconds`: how long to wait for a file another program has open."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(obj, indent=1), encoding="utf-8")
-    os.replace(tmp, path)
+    firmly(tmp.write_text, json.dumps(obj, indent=1), encoding="utf-8",
+           seconds=seconds)
+    swap(tmp, path, seconds=seconds)
 
 
 def _write_csv(path: Path, rows: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     if not rows:
-        path.write_text("", encoding="utf-8")
+        firmly(path.write_text, "", encoding="utf-8")
         return
-    with open(path, "w", newline="", encoding="utf-8") as f:
+    with firmly(open, path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)

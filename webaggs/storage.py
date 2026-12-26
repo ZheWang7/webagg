@@ -11,6 +11,8 @@ import json
 import sqlite3
 from pathlib import Path
 
+from .files import firmly
+
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS sources (
     source_id TEXT PRIMARY KEY, url TEXT, domain TEXT, fetch_time TEXT,
@@ -54,7 +56,7 @@ def fresh_ledger(runs_dir: Path, run_id: str) -> "Ledger":
         while (runs_dir / f"{run_id}.crashed-{n}.sqlite").exists():
             n += 1
         crashed = runs_dir / f"{run_id}.crashed-{n}.sqlite"
-        path.rename(crashed)
+        firmly(path.rename, crashed)
         print(f"[warn] unfinished ledger for {run_id} moved to {crashed.name}; "
               "starting a clean run (the partial spend is a loss, the record "
               "stays clean).")

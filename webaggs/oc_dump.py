@@ -40,6 +40,7 @@ from pathlib import Path
 import requests
 
 from .canon import canonical_doi
+from .files import remove, swap
 
 _UA = {"User-Agent": "webagg research client (truth build from the "
                      "OpenCitations dump)"}
@@ -181,19 +182,19 @@ def download(spec: dict, dest: Path, *, client=requests, sleep=time.sleep,
     if dest.exists():
         if _verified(dest, spec):
             return dest
-        dest.unlink()                            # wrong or damaged: refetch
+        remove(dest)                             # wrong or damaged: refetch
     part = dest.with_name(dest.name + ".part")
     last_gain, pause, url_i, bad_md5 = clock(), 10.0, 0, 0
     while True:
         have = part.stat().st_size if part.exists() else 0
         if have > spec["size"]:
-            part.unlink()
+            remove(part)
             have = 0
         if have == spec["size"]:
             if _verified(part, spec):
-                os.replace(part, dest)
+                swap(part, dest)
                 return dest
-            part.unlink()                        # right size, wrong bytes
+            remove(part)                        # right size, wrong bytes
             have, bad_md5 = 0, bad_md5 + 1
             if bad_md5 >= 3:
                 raise DumpError(f"{dest.name}: three complete downloads did "
@@ -284,9 +285,9 @@ def scan_zip(path: str, omids: list[str], out_path: str) -> dict:
     with gzip.open(tmp, "wt", encoding="ascii", compresslevel=4) as out:
         _scan_archive(Path(path), want, out, stats, depth=0)
     if not stats["members"]:
-        tmp.unlink()
+        remove(tmp)
         raise DumpError(f"{Path(path).name} holds no CSV file")
-    os.replace(tmp, out_path)
+    swap(tmp, out_path)
     return stats
 
 
@@ -308,7 +309,7 @@ def _scan_archive(path: Path, want, out, stats, depth: int) -> None:
                         shutil.copyfileobj(f, t, CHUNK)
                     _scan_archive(Path(name), want, out, stats, depth + 1)
                 finally:
-                    os.unlink(name)
+                    remove(name)
             else:
                 stats["skipped"].append(info.filename)
 

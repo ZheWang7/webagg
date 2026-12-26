@@ -52,6 +52,7 @@ from final_exp2c import (StageBlocked, _read_json, _write_csv,  # noqa: E402
                          _write_json, cp_upper)
 from webaggs import config, oc_dump              # noqa: E402
 from webaggs.canon import canonical_doi, normalize_name  # noqa: E402
+from webaggs.files import firmly, remove, swap   # noqa: E402
 from webaggs.indexes import Target, make_indexes  # noqa: E402
 from webaggs.replay import replay_stop           # noqa: E402
 from webaggs.storage import Ledger, fresh_ledger  # noqa: E402
@@ -382,7 +383,7 @@ class Experiment:
             dois_of = oc_dump.dois_for_omids(index_zips, need)
             fin._write_keys(names.with_suffix(".tmp"),
                             ("\t".join([o, *d]) for o, d in dois_of.items()))
-            os.replace(names.with_suffix(".tmp"), names)
+            swap(names.with_suffix(".tmp"), names)
 
         def works_for(doi):
             rows: dict[str, str] = {}
@@ -407,7 +408,7 @@ class Experiment:
                               _read_json(work / "dump_files.json", [])]
         for f in ours:
             for g in (f, f.with_name(f.name + ".part")):
-                g.unlink(missing_ok=True)
+                remove(g, missing_ok=True)
 
     def _pilot_targets(self) -> dict:
         t = _read_json(config.DATA_DIR / "truth" / self.P["prior_cohorts"][0]
@@ -516,7 +517,7 @@ class Experiment:
                     _write_json(done_path, done)
                     done_bytes += f["size"]
                     if not keep:
-                        (self.dump_dir / f["name"]).unlink(missing_ok=True)
+                        remove(self.dump_dir / f["name"], missing_ok=True)
                     rows = sum(d["rows"] for d in done.values())
                     rate = (done_bytes - start_bytes) / max(time.time() - t0, 1)
                     left = (total - done_bytes) / max(rate, 1) / 3600
@@ -638,7 +639,7 @@ class Experiment:
         used = {c["file"] for c in order}
         for f in papers.glob("*.txt.gz"):        # only the cohort is published
             if f"papers/{f.name}" not in used:
-                f.unlink()
+                remove(f)
         _write_csv(self.truth_dir / "selection_report.csv", report)
         _write_json(self.truth_dir / "manifest.json", {
             "cohort": P["cohort"],
@@ -855,7 +856,7 @@ class Experiment:
                 "run_id", "stop_reason", "certificate", "n_records",
                 "page_size", "minutes", "search_errors", "llm_errors")}
             _write_json(self.index_path, ix)
-        self._result_path(name, t).unlink(missing_ok=True)
+        remove(self._result_path(name, t), missing_ok=True)
         return res
 
     def _worker_log(self, name, t=None) -> Path:
@@ -960,7 +961,7 @@ class Experiment:
                    "why": f"{type(e).__name__}: {_no_keys(str(e))}"}
         finally:
             ledger.close()
-        write_firmly(self._result_path(name, t), res)
+        _write_json(self._result_path(name, t), res)
         return res
 
     # ==================================================================
@@ -1068,6 +1069,14 @@ class Experiment:
             except KeyboardInterrupt:
                 self.note.say("stopped by you. Everything finished is saved; "
                               "run again to continue.")
+                raise
+            except PermissionError as e:         # waited minutes for it
+                name = Path(e.filename2 or e.filename or "?").name
+                self.note.tell(f"The file {name} has been locked by another "
+                               "program for minutes. Close whatever shows it "
+                               "(Excel, a PDF viewer), then press Run All "
+                               "again. Everything finished is saved.",
+                               level="alert")
                 raise
             except Exception as e:
                 self.note.tell("The experiment stopped on an unexpected error "
@@ -1226,20 +1235,9 @@ def next_usage_reset(now: float | None = None) -> float:
     return (now // 86400 + 1) * 86400 + 600
 
 
-def write_firmly(path: Path, obj) -> None:
-    """Windows refuses to replace a file that somebody is reading at that
-    moment; a finished run's result must not be lost to that."""
-    for i in range(50):
-        try:
-            return _write_json(path, obj)
-        except PermissionError:
-            time.sleep(0.2)
-    _write_json(path, obj)
-
-
 def _read_json_quiet(path) -> dict:
     try:
-        return _read_json(path, {})
+        return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):                # being replaced right now
         return {}
 
@@ -1309,7 +1307,7 @@ class Pulse:
             try:
                 _write_json(self.path, {"state": state, "why": why, "at": now,
                                         "pages": self.pages,
-                                        "pid": os.getpid()})
+                                        "pid": os.getpid()}, seconds=0.0)
             except OSError:                      # being read right now
                 pass                             # (Windows): next time
 
@@ -1489,8 +1487,8 @@ class Worker:
     def __init__(self, exp: Experiment, name: str):
         log = exp._worker_log(name)
         log.parent.mkdir(parents=True, exist_ok=True)
-        exp._result_path(name).unlink(missing_ok=True)
-        self.log = open(log, "w", encoding="utf-8")
+        remove(exp._result_path(name), missing_ok=True)
+        self.log = firmly(open, log, "w", encoding="utf-8")
         flags = {"creationflags": 0x08000000} if sys.platform == "win32" else {}
         self.p = subprocess.Popen(
             [sys.executable, "-u", str(HERE), "worker", name],

@@ -530,3 +530,71 @@ def test_the_machine_check_finds_problems(world, monkeypatch):
     text = "\n".join(out)
     assert "FIX   Disk" in text and "SERPER_API_KEY is missing" in text
     assert os.environ["OPENAI_API_KEY"] == "test-key"
+
+
+# ---- files another program has open (Windows, 2026-12-26) -----------------
+def _busy(real, every=3):
+    """Every third call is refused twice, as while a scanner reads the file."""
+    state = {"n": 0, "refuse": 0, "refused": 0}
+
+    def op(*a, **k):
+        if state["refuse"]:
+            state["refuse"] -= 1
+            state["refused"] += 1
+            raise PermissionError(13, "access denied", str(a[0]), 5)
+        state["n"] += 1
+        if state["n"] % every == 0:
+            state["refuse"] = 2
+        return real(*a, **k)
+    return op, state
+
+
+def test_briefly_locked_files_do_not_stop_the_experiment(world, monkeypatch):
+    from webaggs import files
+    monkeypatch.setattr(files.time, "sleep", lambda s: None)
+    swap_op, swaps = _busy(os.replace)
+    del_op, dels = _busy(Path.unlink, every=2)
+    monkeypatch.setattr(files.os, "replace", swap_op)
+    monkeypatch.setattr(Path, "unlink", lambda self, **k: del_op(self, **k))
+    e = world(papers=12, cohort_size=4, screen_per_stratum=3, keep=False)
+    st = e.everything()
+    assert st["complete"] and st["run"] == 4
+    assert swaps["refused"] > 10 and dels["refused"] > 2
+    assert e.analyze() is not None
+
+
+def test_a_file_that_stays_locked_is_named_to_the_user(world, monkeypatch):
+    from webaggs import files
+    slept = []
+    monkeypatch.setattr(files.time, "sleep", slept.append)
+
+    def locked(a, b):
+        raise PermissionError(13, "access denied", str(a), 5, str(b))
+    monkeypatch.setattr(files.os, "replace", locked)
+    e = world(papers=12, cohort_size=3)
+    with pytest.raises(PermissionError):
+        e.everything()
+    assert 170 <= sum(slept) <= 190               # three minutes of patience
+    log = "\n".join(e.said)
+    assert "locked by another program" in log and ".json" in log
+
+
+def test_an_interrupted_screening_goes_on_where_it_was(world, monkeypatch):
+    """The papers already looked up are not asked for again."""
+    e = world(papers=12, cohort_size=4, screen_per_stratum=3)
+    real, asked = e._screen, []
+
+    def screen(c, *a):
+        if len(asked) == 3:
+            raise PermissionError(13, "access denied")
+        asked.append(c["doi"])
+        return real(c, *a)
+    monkeypatch.setattr(e, "_screen", screen)
+    with pytest.raises(PermissionError):
+        e.candidates()
+    e = world(papers=12, cohort_size=4, screen_per_stratum=3)
+    real2, again = e._screen, []
+    monkeypatch.setattr(e, "_screen",
+                        lambda c, *a: again.append(c["doi"]) or real2(c, *a))
+    e.candidates()
+    assert len(asked) == 3 and not set(asked) & set(again)

@@ -19,6 +19,7 @@ import math
 from pathlib import Path
 
 from exp2d import cp_upper, short_field
+from webaggs.files import firmly
 
 BLUE, ORANGE, RED = "#2a78d6", "#d9541e", "#b3261e"
 INK, MUTED, GRID, PALE = "#111111", "#5c5b57", "#e6e5e1", "#f7e3e0"
@@ -50,7 +51,8 @@ def save(fig, A, folder: Path, stem: str) -> None:
     """PDF for the paper, PNG for everything else."""
     folder.mkdir(parents=True, exist_ok=True)
     for ext in ("pdf", "png"):
-        fig.savefig(folder / f"{stem}.{ext}", dpi=300, bbox_inches="tight")
+        firmly(fig.savefig, folder / f"{stem}.{ext}", dpi=300,
+               bbox_inches="tight", seconds=20.0)
 
 
 def _stamp(fig, A) -> None:
