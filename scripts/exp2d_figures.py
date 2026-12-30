@@ -55,6 +55,34 @@ def save(fig, A, folder: Path, stem: str) -> None:
                bbox_inches="tight", seconds=20.0)
 
 
+def load(folder: Path) -> dict:
+    """What Experiment.analyze() returned, read back from its saved tables:
+    a figure can be redrawn without grading the runs again."""
+    import csv
+    import json
+
+    def rows(name):
+        with open(folder / name, encoding="utf-8", newline="") as f:
+            return [{k: _value(k, v) for k, v in r.items()}
+                    for r in csv.DictReader(f)]
+    summary = json.loads((folder / "summary.json").read_text("utf-8"))
+    P, stops = summary["protocol"], {}
+    for s in rows("stops.csv"):
+        stops.setdefault((s.pop("cohort"), s.pop("doi")), []).append(s)
+    runs = [{**r, "stops": stops[r["cohort"], r["doi"]]}
+            for r in rows("runs.csv")]
+    return {"P": P, "summary": summary, "steps": rows("steps.csv"),
+            "runs": [r for r in runs if r["cohort"] == P["cohort"]],
+            "prior": [r for r in runs if r["cohort"] != P["cohort"]]}
+
+
+def _value(key: str, v: str):
+    if key in ("title", "doi", "field", "cohort", "live_stop") or v == "":
+        return v
+    x = float(v)
+    return int(x) if x.is_integer() and "." not in v else x
+
+
 def _stamp(fig, A) -> None:
     """Results that are not the final ones say so on the figure itself."""
     s = A["summary"]
@@ -130,10 +158,16 @@ def panel_all_runs(ax, A) -> None:
         s = by[r["run"]]
         x = [100 * p["step"] / s[-1]["step"] for p in s]
         ax.plot(x, [p["claimed"] for p in s], color=BLUE, lw=0.7, alpha=a)
-        ax.plot(x, [p["unseen"] for p in s], color=ORANGE, lw=0.7, alpha=a)
-        for p, v in zip(s, x):                   # a crossing would be marked
-            if p["claimed"] < p["unseen"]:
-                ax.plot([v], [p["unseen"]], "x", color=RED, ms=4, zorder=6)
+        unseen = [p["unseen"] for p in s]
+        below = [p["claimed"] < p["unseen"] for p in s]
+        if not any(below):
+            ax.plot(x, unseen, color=ORANGE, lw=0.7, alpha=a)
+            continue
+        # a failed run keeps its place among the true shares, but can be
+        # followed: a thin line that turns red where the bound is below it
+        ax.plot(x, unseen, color=ORANGE, lw=0.8, alpha=0.75, zorder=4)
+        ax.plot(x, [u if b else math.nan for u, b in zip(unseen, below)],
+                color=RED, lw=1.3, solid_capstyle="butt", zorder=6)
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 1.06)
     ax.text(61, 1.015, "claimed bounds", color=BLUE, fontsize=8, ha="left",
@@ -141,7 +175,7 @@ def panel_all_runs(ax, A) -> None:
     ax.text(2.5, 0.10, "true missing shares", color="#a63c10", fontsize=8,
             va="center")
     t = A["summary"]["theorem"]
-    ax.text(39, 0.80, f"bound below the truth\nin {t['runs_crossed']} of "
+    ax.text(55, 0.60, f"bound below\nthe truth in\n{t['runs_crossed']} of "
             f"{t['runs']} runs", ha="center", va="center", fontsize=8,
             fontweight="bold",
             color=RED if t["runs_crossed"] else INK)

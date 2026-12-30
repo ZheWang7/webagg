@@ -392,8 +392,8 @@ def test_figures_draw_success_and_failure(tmp_path):
         fig = figs.fig_main(A)
         figs.save(fig, A, tmp_path, "m")
         figs.save(figs.fig_support(A), A, tmp_path, "s")
-        crosses = sum(ln.get_marker() == "x" for ln in fig.axes[1].lines)
-        assert bool(crosses) == bool(A["summary"]["theorem"]["runs_crossed"])
+        red = sum(ln.get_color() == figs.RED for ln in fig.axes[1].lines)
+        assert red == A["summary"]["theorem"]["runs_crossed"]
         assert any("SIMULATED" in t.get_text() for t in fig.texts)
     for ext in ("pdf", "png"):
         assert (tmp_path / f"m.{ext}").stat().st_size > 5000
@@ -598,3 +598,23 @@ def test_an_interrupted_screening_goes_on_where_it_was(world, monkeypatch):
                         lambda c, *a: again.append(c["doi"]) or real2(c, *a))
     e.candidates()
     assert len(asked) == 3 and not set(asked) & set(again)
+
+
+def test_figures_redraw_from_the_saved_tables(world):
+    """load() gives the figures what analyze() gave them, and a failed run
+    is drawn as a thin line, not as a row of markers (a heavy bar)."""
+    e = world(papers=12, cohort_size=3)
+    e.everything()
+    A = e.analyze()
+    B = figs.load(e.out_dir)
+    assert B["steps"] == A["steps"]
+    for a, b in zip(A["runs"], B["runs"], strict=True):
+        assert all(b[k] == a[k] for k in ("title", "field", "recall",
+                                          "bound_end", "crossed", "stops"))
+    for s in B["steps"][-5:]:                     # make the last run fail
+        s["unseen"] = s["claimed"] + 0.05
+    figs.style()
+    fig = figs.fig_single(B, figs.panel_all_runs)
+    red = [x for x in fig.axes[0].lines if x.get_color() == figs.RED]
+    assert len(red) == 1 and red[0].get_linewidth() < 2
+    assert red[0].get_marker() in ("None", "", None)
