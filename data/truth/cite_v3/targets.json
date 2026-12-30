@@ -1,0 +1,3487 @@
+{
+ "cutoff": "2023-12-31",
+ "protocol": {
+  "cohort": "cite_v3",
+  "prior_cohorts": [
+   "cite_v1",
+   "cite_v2"
+  ],
+  "eps": 0.6,
+  "arms": [
+   0.9,
+   0.8,
+   0.7,
+   0.6
+  ],
+  "tau_max": 1150,
+  "delta_m": 0.05,
+  "cutoff": "2023-12-31",
+  "indexes": [
+   "openalex",
+   "europepmc"
+  ],
+  "reserve": 60,
+  "page_min": 2,
+  "page_max": 100,
+  "strata": [
+   [
+    3000,
+    6000
+   ],
+   [
+    6000,
+    12000
+   ],
+   [
+    12000,
+    24000
+   ],
+   [
+    24000,
+    64000
+   ]
+  ],
+  "year_max": 2021,
+  "elig_margin": 0.1,
+  "min_truth": 200,
+  "budget_usd": 25.0,
+  "seed": 20261225,
+  "cohort_size": 200,
+  "target_certified": null,
+  "screen_per_stratum": 110,
+  "exclude_dois": [
+   "10.1038/s41586-021-03819-2"
+  ],
+  "crosscheck_min": 0.95,
+  "max_attempts": 5
+ },
+ "extensions": [],
+ "oracle": "OpenCitations bulk dump",
+ "oracle_source": {
+  "source": "OpenCitations Index, citation data (CSV), July 2026",
+  "doi": "10.6084/m9.figshare.24356626.v8",
+  "files": 94,
+  "bytes": 38267475948,
+  "rows": 2556381540,
+  "rows_published": 2559460009,
+  "rows_kept": 4219785
+ },
+ "omid_index": {
+  "files": [
+   "meta_br_202609.zip",
+   "meta_ra_202609.zip"
+  ],
+  "source": "OpenCitations OMID index, July 2026",
+  "doi": "10.6084/m9.figshare.24427156.v4",
+  "md5": [
+   "64b77ff5d8db3738ae97b63ab3f36ec4",
+   "5701c6329da083b8f0ddc8c7f89fe01f"
+  ]
+ },
+ "order": [
+  "global analysis of protein expression in yeast",
+  "the strengthening the reporting of observational studies in epidemiology strobe statement guidelines for reporting observational studies",
+  "a 12 item short form health survey construction of scales and preliminary tests of reliability and validity",
+  "global cancer statistics 2012",
+  "spirit 2013 statement defining standard protocol items for clinical trials",
+  "development and preliminary testing of the new five level version of eq 5d eq 5d 5l",
+  "floral dip a simplified method for agrobacterium mediated transformation of arabidopsis thaliana",
+  "gene set enrichment analysis a knowledge based approach for interpreting genome wide expression profiles",
+  "balance diagnostics for comparing the distribution of baseline covariates between treatment groups in propensity score matched samples",
+  "gsva gene set variation analysis for microarray and rna seq data",
+  "limma powers differential expression analyses for rna sequencing and microarray studies",
+  "the assessment and analysis of handedness the edinburgh inventory",
+  "methodological index for non randomized studies minors development and validation of a new instrument",
+  "recommendations for chamber quantification a report from the american society of echocardiography s guidelines and standards committee and the chamber quantification writing group developed in conjunction with the european association of echocardiography a branch of the european society of cardiology",
+  "euroqol a new facility for the measurement of health related quality of life",
+  "measuring inconsistency in meta analyses",
+  "an advanced culture method for generating large quantities of highly pure dendritic cells from mouse bone marrow",
+  "proc an open source package for r and s to analyze and compare roc curves",
+  "the psychophysics toolbox",
+  "classification of surgical complications a new proposal with evaluation in a cohort of 6336 patients and results of a survey",
+  "cortical surface based analysis ii inflation flattening and a surface based coordinate system",
+  "normalization of real time quantitative reverse transcription pcr data a model based variance estimation approach to identify genes suited for normalization applied to bladder and colon cancer data sets",
+  "blast architecture and applications",
+  "fast and accurate short read alignment with burrows wheeler transform",
+  "twelve years of samtools and bcftools",
+  "a simple statistical parameter for use in evaluation and validation of high throughput screening assays",
+  "the genetics of caenorhabditis elegans",
+  "research electronic data capture redcap a metadata driven methodology and workflow process for providing translational research informatics support",
+  "eq sd a measure of health status from the euroqol group",
+  "prokka rapid prokaryotic genome annotation",
+  "investigation of the freely available easy to use software ezr for medical statistics",
+  "systematic and integrative analysis of large gene lists using david bioinformatics resources",
+  "animal research reporting in vivo experiments the arrive guidelines",
+  "reciprocal developmental pathways for the generation of pathogenic effector th17 and regulatory t cells",
+  "rob 2 a revised tool for assessing risk of bias in randomised trials",
+  "meta analysis in clinical trials",
+  "what s the relative risk a method of correcting the odds ratio in cohort studies of common outcomes",
+  "quantitative analysis of dose effect relationships the combined effects of multiple drugs or enzyme inhibitors",
+  "automated anatomical labeling of activations in spm using a macroscopic anatomical parcellation of the mni mri single subject brain",
+  "the cochrane collaboration s tool for assessing risk of bias in randomised trials",
+  "dose translation from animal to human studies revisited",
+  "adapting a clinical comorbidity index for use with icd 9 cm administrative databases",
+  "model based analysis of chip seq macs",
+  "star ultrafast universal rna seq aligner",
+  "thresholding of statistical maps in functional neuroimaging using the false discovery rate",
+  "the human brain is intrinsically organized into dynamic anticorrelated functional networks",
+  "iq tree a fast and effective stochastic algorithm for estimating maximum likelihood phylogenies",
+  "quantifying heterogeneity in a meta analysis",
+  "restoring function in exhausted cd8 t cells during chronic viral infection",
+  "a map of human genome variation from population scale sequencing",
+  "grade an emerging consensus on rating quality of evidence and strength of recommendations",
+  "bias in meta analysis detected by a simple graphical test",
+  "genome wide insertional mutagenesis of arabidopsis thaliana",
+  "neutrophil extracellular traps kill bacteria",
+  "wgcna an r package for weighted correlation network analysis",
+  "gene ontology tool for the unification of biology",
+  "a simple practice guide for dose conversion between animals and human",
+  "coding algorithms for defining comorbidities in icd 9 cm and icd 10 administrative data",
+  "maxquant enables high peptide identification rates individualized p p b range mass accuracies and proteome wide protein quantification",
+  "homeostasis model assessment insulin resistance and cell function from fasting plasma glucose and insulin concentrations in man",
+  "cyclic gmp amp synthase is a cytosolic dna sensor that activates the type i interferon pathway",
+  "improved prediction of signal peptides signalp 3 0",
+  "operating characteristics of a rank correlation test for publication bias",
+  "ucsf chimera a visualization system for exploratory research and analysis",
+  "strengthening the reporting of observational studies in epidemiology strobe statement guidelines for reporting observational studies",
+  "electrostatics of nanosystems application to microtubules and the ribosome",
+  "cancer statistics 2013",
+  "the sequence alignment map format and samtools",
+  "consort 2010 statement updated guidelines for reporting parallel group randomized trials",
+  "the molecular signatures database hallmark gene set collection",
+  "bioconductor open software development for computational biology and bioinformatics",
+  "fiji an open source platform for biological image analysis",
+  "macrophage activation and polarization nomenclature and experimental guidelines",
+  "improved optimization for the robust and accurate linear registration and motion correction of brain images",
+  "transcript assembly and quantification by rna seq reveals unannotated transcripts and isoform switching during cell differentiation",
+  "a new mathematical model for relative quantification in real time rt pcr",
+  "practical methods for incorporating summary time to event data into meta analysis",
+  "a modified poisson regression approach to prospective studies with binary data",
+  "nmrpipe a multidimensional spectral processing system based on unix pipes",
+  "trimmomatic a flexible trimmer for illumina sequence data",
+  "tissue microarrays for high throughput molecular profiling of tumor specimens",
+  "estimating the mean and variance from the median range and the size of a sample",
+  "molprobity all atom structure validation for macromolecular crystallography",
+  "cytoscape a software environment for integrated models of biomolecular interaction networks",
+  "nmr view a computer program for the visualization and analysis of nmr data",
+  "enzymatic assembly of dna molecules up to several hundred kilobases",
+  "clusterprofiler an r package for comparing biological themes among gene clusters",
+  "coot model building tools for molecular graphics",
+  "the regulation of rabbit skeletal muscle contraction",
+  "universal sample preparation method for proteome analysis",
+  "comparing the areas under two or more correlated receiver operating characteristic curves a nonparametric approach",
+  "fast gapped read alignment with bowtie 2",
+  "modeling valuations for euroqol health states",
+  "robins i a tool for assessing risk of bias in non randomised studies of interventions",
+  "the american rheumatism association 1987 revised criteria for the classification of rheumatoid arthritis",
+  "moderated estimation of fold change and dispersion for rna seq data with deseq2",
+  "gatewaytm vectors for agrobacterium mediated plant transformation",
+  "statistical significance for genomewide studies",
+  "differential expression analysis for sequence count data",
+  "the embl ebi search and sequence analysis tools apis in 2019",
+  "integrating single cell transcriptomic data across different conditions technologies and species",
+  "a new generation of ca2 indicators with greatly improved fluorescence properties",
+  "the danish national patient register",
+  "mass spectrometric sequencing of proteins from silver stained polyacrylamide gels",
+  "bedtools a flexible suite of utilities for comparing genomic features",
+  "drug combination studies and their synergy quantification using the chou talalay method",
+  "the genotype tissue expression gtex project",
+  "the positive and negative syndrome scale panss for schizophrenia",
+  "espript analysis of multiple sequence alignments in postscript",
+  "antiinflammatory therapy with canakinumab for atherosclerotic disease",
+  "an integrated encyclopedia of dna elements in the human genome",
+  "the 16 item quick inventory of depressive symptomatology qids clinician rating qids c and self report qids sr a psychometric evaluation in patients with chronic major depression",
+  "critical evaluation of the newcastle ottawa scale for the assessment of the quality of nonrandomized studies in meta analyses",
+  "full length transcriptome assembly from rna seq data without a reference genome",
+  "andromeda a peptide search engine integrated into the maxquant environment",
+  "quast quality assessment tool for genome assemblies",
+  "cancer statistics in china 2015",
+  "qbase relative quantification framework and software for management and automated analysis of real time quantitative pcr data",
+  "dissociable intrinsic connectivity networks for salience processing and executive control",
+  "a comprehensive set of sequence analysis programs for the vax",
+  "the danish civil registration system",
+  "the redcap consortium building an international community of software platform partners",
+  "rsem accurate transcript quantification from rna seq data with or without a reference genome",
+  "unicycler resolving bacterial genome assemblies from short and long sequencing reads",
+  "unified segmentation",
+  "ultrafast and memory efficient alignment of short dna sequences to the human genome",
+  "the perseus computational platform for comprehensive analysis of prote omics data",
+  "fast robust automated brain extraction",
+  "the european organization for research and treatment of cancer qlq c30 a quality of life instrument for use in international clinical trials in oncology",
+  "succinate is an inflammatory signal that induces il 1 through hif 1",
+  "nivolumab versus docetaxel in advanced nonsquamous non small cell lung cancer",
+  "comparative protein modelling by satisfaction of spatial restraints",
+  "a multi modal parcellation of human cerebral cortex",
+  "fieldtrip open source software for advanced analysis of meg eeg and invasive electrophysiological data",
+  "cancer statistics 2014",
+  "protocol for micro purification enrichment pre fractionation and storage of peptides for proteomics using stagetips",
+  "nonparametric statistical testing of eeg and meg data",
+  "improved methods for building protein models in electron density maps and the location of errors in these models",
+  "decision curve analysis a novel method for evaluating prediction models",
+  "a film detection method for tritium labelled proteins and nucleic acids in polyacrylamide gels",
+  "new response evaluation criteria in solid tumours revised recist guideline version 1 1",
+  "lysine acetylation targets protein complexes and co regulates major cellular functions",
+  "comprehensive integration of single cell data",
+  "phenix a comprehensive python based system for macromolecular structure solution",
+  "measurement of health status ascertaining the minimal clinically important difference",
+  "genome engineering using the crispr cas9 system",
+  "htseq a python framework to work with high throughput sequencing data",
+  "macromolecular structure determination using x rays neutrons and electrons recent developments in phenix",
+  "predicting the effects of coding non synonymous variants on protein function using the sift algorithm",
+  "fast scalable generation of high quality protein multiple sequence alignments using clustal omega",
+  "a transcriptome database for astrocytes neurons and oligodendrocytes a new resource for understanding brain development and function",
+  "comprehensive genomic characterization defines human glioblastoma genes and core pathways",
+  "cancer statistics 2012",
+  "the ccpn data model for nmr spectroscopy development of a software pipeline",
+  "phosphorylation and regulation of akt pkb by the rictor mtor complex",
+  "relationship between the inhibition constant ki and the concentration of inhibitor which causes 50 per cent inhibition i50 of an enzymatic reaction",
+  "the minimal preprocessing pipelines for the human connectome project",
+  "an automated labeling system for subdividing the human cerebral cortex on mri scans into gyral based regions of interest",
+  "new guidelines to evaluate the response to treatment in solid tumors",
+  "a new spm toolbox for combining probabilistic cytoarchitectonic maps and functional imaging data",
+  "kegg new perspectives on genomes pathways diseases and drugs",
+  "analyzing real time pcr data by the comparative ct method",
+  "external review and validation of the swedish national inpatient register",
+  "functional connectivity in the motor cortex of resting human brain using echo planar mri",
+  "a more accurate method to estimate glomerular filtration rate from serum creatinine a new prediction equation",
+  "functional profiling of the saccharomyces cerevisiae genome",
+  "schedule for affective disorders and schizophrenia for school age children present and lifetime version k sads pl initial reliability and validity data",
+  "understanding the warburg effect the metabolic requirements of cell proliferation",
+  "screening gt recombinant clones by hybridization to single plaques in situ",
+  "differential gene and transcript expression analysis of rna seq experiments with tophat and cufflinks",
+  "the cbio cancer genomics portal an open platform for exploring multidimensional cancer genomics data",
+  "transparent reporting of a multivariable prediction model for individual prognosis or diagnosis tripod explanation and elaboration",
+  "a program for annotating and predicting the effects of single nucleotide polymorphisms snpeff",
+  "standardisation of spirometry",
+  "the pfam protein families database in 2019",
+  "near optimal probabilistic rna seq quantification",
+  "haploview analysis and visualization of ld and haplotype maps",
+  "a statistical model for identifying proteins by tandem mass spectrometry",
+  "whole brain segmentation automated labeling of neuroanatomical structures in the human brain",
+  "cancer statistics 2021",
+  "assessing the performance of prediction models a framework for traditional and novel measures",
+  "the capsaicin receptor a heat activated ion channel in the pain pathway",
+  "a method and server for predicting damaging missense mutations",
+  "threshold free cluster enhancement addressing problems of smoothing threshold dependence and localisation in cluster inference",
+  "quadas 2 a revised tool for the quality assessment of diagnostic accuracy studies",
+  "the ccp4 suite programs for protein crystallography",
+  "the scare 2020 guideline updating consensus surgical case report scare guidelines",
+  "cortical surface based analysis i segmentation and surface reconstruction",
+  "a new equation to estimate glomerular filtration rate",
+  "estimating the sample mean and standard deviation from the sample size median range and or interquartile range",
+  "the organization of the human cerebral cortex estimated by intrinsic functional connectivity",
+  "bioinformatics enrichment tools paths toward the comprehensive functional analysis of large gene lists",
+  "a reproducible evaluation of ants similarity metric performance in brain image registration",
+  "circulating micrornas as stable blood based markers for cancer detection",
+  "crystallography nmr system a new software suite for macromolecular structure determination",
+  "nonhybrid finished microbial genome assemblies from long read smrt sequencing data",
+  "a global optimisation method for robust affine registration of brain images",
+  "refinement of macromolecular structures by the maximum likelihood method",
+  "empirical statistical model to estimate the accuracy of peptide identifications made by ms ms and database search",
+  "spurious but systematic correlations in functional connectivity mri networks arise from subject motion"
+ ],
+ "targets": {
+  "global analysis of protein expression in yeast": {
+   "title": "Global analysis of protein expression in yeast",
+   "doi": "10.1038/nature02046",
+   "pmid": "14562106"
+  },
+  "the strengthening the reporting of observational studies in epidemiology strobe statement guidelines for reporting observational studies": {
+   "title": "The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies",
+   "doi": "10.1016/s0140-6736(07)61602-x",
+   "pmid": "18064739"
+  },
+  "a 12 item short form health survey construction of scales and preliminary tests of reliability and validity": {
+   "title": "A 12-Item Short-Form Health Survey: Construction of Scales and Preliminary Tests of Reliability and Validity",
+   "doi": "10.1097/00005650-199603000-00003",
+   "pmid": "8628042"
+  },
+  "global cancer statistics 2012": {
+   "title": "Global cancer statistics, 2012",
+   "doi": "10.3322/caac.21262",
+   "pmid": "25651787"
+  },
+  "spirit 2013 statement defining standard protocol items for clinical trials": {
+   "title": "SPIRIT 2013 Statement: Defining Standard Protocol Items for Clinical Trials",
+   "doi": "10.7326/0003-4819-158-3-201302050-00583",
+   "pmid": "23295957"
+  },
+  "development and preliminary testing of the new five level version of eq 5d eq 5d 5l": {
+   "title": "Development and preliminary testing of the new five-level version of EQ-5D (EQ-5D-5L)",
+   "doi": "10.1007/s11136-011-9903-x",
+   "pmid": "21479777"
+  },
+  "floral dip a simplified method for agrobacterium mediated transformation of arabidopsis thaliana": {
+   "title": "Floral dip: a simplified method for Agrobacterium \u2010mediated transformation of Arabidopsis thaliana",
+   "doi": "10.1046/j.1365-313x.1998.00343.x",
+   "pmid": "10069079"
+  },
+  "gene set enrichment analysis a knowledge based approach for interpreting genome wide expression profiles": {
+   "title": "Gene set enrichment analysis: A knowledge-based approach for interpreting genome-wide expression profiles",
+   "doi": "10.1073/pnas.0506580102",
+   "pmid": "16199517"
+  },
+  "balance diagnostics for comparing the distribution of baseline covariates between treatment groups in propensity score matched samples": {
+   "title": "Balance diagnostics for comparing the distribution of baseline covariates between treatment groups in propensity\u2010score matched samples",
+   "doi": "10.1002/sim.3697",
+   "pmid": "19757444"
+  },
+  "gsva gene set variation analysis for microarray and rna seq data": {
+   "title": "GSVA: gene set variation analysis for microarray and RNA-Seq data",
+   "doi": "10.1186/1471-2105-14-7",
+   "pmid": "23323831"
+  },
+  "limma powers differential expression analyses for rna sequencing and microarray studies": {
+   "title": "limma powers differential expression analyses for RNA-sequencing and microarray studies",
+   "doi": "10.1093/nar/gkv007",
+   "pmid": "25605792"
+  },
+  "the assessment and analysis of handedness the edinburgh inventory": {
+   "title": "The assessment and analysis of handedness: The Edinburgh inventory",
+   "doi": "10.1016/0028-3932(71)90067-4",
+   "pmid": "5146491"
+  },
+  "methodological index for non randomized studies minors development and validation of a new instrument": {
+   "title": "Methodological index for non\u2010randomized studies (MINORS): development and validation of a new instrument",
+   "doi": "10.1046/j.1445-2197.2003.02748.x",
+   "pmid": "12956787"
+  },
+  "recommendations for chamber quantification a report from the american society of echocardiography s guidelines and standards committee and the chamber quantification writing group developed in conjunction with the european association of echocardiography a branch of the european society of cardiology": {
+   "title": "Recommendations for Chamber Quantification: A Report from the American Society of Echocardiography\u2019s Guidelines and Standards Committee and the Chamber Quantification Writing Group, Developed in Conjunction with the European Association of Echocardiography, a Branch of the European Society of Cardiology",
+   "doi": "10.1016/j.echo.2005.10.005",
+   "pmid": "16376782"
+  },
+  "euroqol a new facility for the measurement of health related quality of life": {
+   "title": "EuroQol - a new facility for the measurement of health-related quality of life",
+   "doi": "10.1016/0168-8510(90)90421-9",
+   "pmid": "10109801"
+  },
+  "measuring inconsistency in meta analyses": {
+   "title": "Measuring inconsistency in meta-analyses",
+   "doi": "10.1136/bmj.327.7414.557",
+   "pmid": "12958120"
+  },
+  "an advanced culture method for generating large quantities of highly pure dendritic cells from mouse bone marrow": {
+   "title": "An advanced culture method for generating large quantities of highly pure dendritic cells from mouse bone marrow",
+   "doi": "10.1016/s0022-1759(98)00204-x",
+   "pmid": "10037236"
+  },
+  "proc an open source package for r and s to analyze and compare roc curves": {
+   "title": "pROC: an open-source package for R and S+ to analyze and compare ROC curves",
+   "doi": "10.1186/1471-2105-12-77",
+   "pmid": "21414208"
+  },
+  "the psychophysics toolbox": {
+   "title": "The Psychophysics Toolbox",
+   "doi": "10.1163/156856897x00357",
+   "pmid": "9176952"
+  },
+  "classification of surgical complications a new proposal with evaluation in a cohort of 6336 patients and results of a survey": {
+   "title": "Classification of Surgical Complications: A New Proposal With Evaluation in a Cohort of 6336 Patients and Results of a Survey",
+   "doi": "10.1097/01.sla.0000133083.54934.ae",
+   "pmid": "15273542"
+  },
+  "cortical surface based analysis ii inflation flattening and a surface based coordinate system": {
+   "title": "Cortical Surface-Based Analysis. II: Inflation, flattening, and a surface-based coordinate system",
+   "doi": "10.1006/nimg.1998.0396",
+   "pmid": "9931269"
+  },
+  "normalization of real time quantitative reverse transcription pcr data a model based variance estimation approach to identify genes suited for normalization applied to bladder and colon cancer data sets": {
+   "title": "Normalization of Real-Time Quantitative Reverse Transcription-PCR Data: A Model-Based Variance Estimation Approach to Identify Genes Suited for Normalization, Applied to Bladder and Colon Cancer Data Sets",
+   "doi": "10.1158/0008-5472.can-04-0496",
+   "pmid": "15289330"
+  },
+  "blast architecture and applications": {
+   "title": "BLAST+: architecture and applications",
+   "doi": "10.1186/1471-2105-10-421",
+   "pmid": "20003500"
+  },
+  "fast and accurate short read alignment with burrows wheeler transform": {
+   "title": "Fast and accurate short read alignment with Burrows\u2013Wheeler transform",
+   "doi": "10.1093/bioinformatics/btp324",
+   "pmid": "19451168"
+  },
+  "twelve years of samtools and bcftools": {
+   "title": "Twelve years of SAMtools and BCFtools",
+   "doi": "10.1093/gigascience/giab008",
+   "pmid": "33590861"
+  },
+  "a simple statistical parameter for use in evaluation and validation of high throughput screening assays": {
+   "title": "A Simple Statistical Parameter for Use in Evaluation and Validation of High Throughput Screening Assays",
+   "doi": "10.1177/108705719900400206",
+   "pmid": "10838414"
+  },
+  "the genetics of caenorhabditis elegans": {
+   "title": "THE GENETICS OF CAENORHABDITIS ELEGANS",
+   "doi": "10.1093/genetics/77.1.71",
+   "pmid": "4366476"
+  },
+  "research electronic data capture redcap a metadata driven methodology and workflow process for providing translational research informatics support": {
+   "title": "Research electronic data capture (REDCap)\u2014A metadata-driven methodology and workflow process for providing translational research informatics support",
+   "doi": "10.1016/j.jbi.2008.08.010",
+   "pmid": "18929686"
+  },
+  "eq sd a measure of health status from the euroqol group": {
+   "title": "EQ-SD: a measure of health status from the EuroQol Group",
+   "doi": "10.3109/07853890109002087",
+   "pmid": "11491192"
+  },
+  "prokka rapid prokaryotic genome annotation": {
+   "title": "Prokka: rapid prokaryotic genome annotation",
+   "doi": "10.1093/bioinformatics/btu153",
+   "pmid": "24642063"
+  },
+  "investigation of the freely available easy to use software ezr for medical statistics": {
+   "title": "Investigation of the freely available easy-to-use software \u2018EZR\u2019 for medical statistics",
+   "doi": "10.1038/bmt.2012.244",
+   "pmid": "23208313"
+  },
+  "systematic and integrative analysis of large gene lists using david bioinformatics resources": {
+   "title": "Systematic and integrative analysis of large gene lists using DAVID bioinformatics resources",
+   "doi": "10.1038/nprot.2008.211",
+   "pmid": "19131956"
+  },
+  "animal research reporting in vivo experiments the arrive guidelines": {
+   "title": "Animal research: Reporting in vivo experiments: The ARRIVE guidelines",
+   "doi": "10.1111/j.1476-5381.2010.00872.x",
+   "pmid": "20649561"
+  },
+  "reciprocal developmental pathways for the generation of pathogenic effector th17 and regulatory t cells": {
+   "title": "Reciprocal developmental pathways for the generation of pathogenic effector TH17 and regulatory T cells",
+   "doi": "10.1038/nature04753",
+   "pmid": "16648838"
+  },
+  "rob 2 a revised tool for assessing risk of bias in randomised trials": {
+   "title": "RoB 2: a revised tool for assessing risk of bias in randomised trials",
+   "doi": "10.1136/bmj.l4898",
+   "pmid": "31462531"
+  },
+  "meta analysis in clinical trials": {
+   "title": "Meta-analysis in clinical trials",
+   "doi": "10.1016/0197-2456(86)90046-2",
+   "pmid": "3802833"
+  },
+  "what s the relative risk a method of correcting the odds ratio in cohort studies of common outcomes": {
+   "title": "What's the Relative Risk? A Method of Correcting the Odds Ratio in Cohort Studies of Common Outcomes",
+   "doi": "10.1001/jama.280.19.1690",
+   "pmid": "9832001"
+  },
+  "quantitative analysis of dose effect relationships the combined effects of multiple drugs or enzyme inhibitors": {
+   "title": "Quantitative analysis of dose-effect relationships: the combined effects of multiple drugs or enzyme inhibitors",
+   "doi": "10.1016/0065-2571(84)90007-4",
+   "pmid": "6382953"
+  },
+  "automated anatomical labeling of activations in spm using a macroscopic anatomical parcellation of the mni mri single subject brain": {
+   "title": "Automated Anatomical Labeling of Activations in SPM Using a Macroscopic Anatomical Parcellation of the MNI MRI Single-Subject Brain",
+   "doi": "10.1006/nimg.2001.0978",
+   "pmid": "11771995"
+  },
+  "the cochrane collaboration s tool for assessing risk of bias in randomised trials": {
+   "title": "The Cochrane Collaboration's tool for assessing risk of bias in randomised trials",
+   "doi": "10.1136/bmj.d5928",
+   "pmid": "22008217"
+  },
+  "dose translation from animal to human studies revisited": {
+   "title": "Dose translation from animal to human studies revisited",
+   "doi": "10.1096/fj.07-9574lsf",
+   "pmid": "17942826"
+  },
+  "adapting a clinical comorbidity index for use with icd 9 cm administrative databases": {
+   "title": "Adapting a clinical comorbidity index for use with ICD-9-CM administrative databases",
+   "doi": "10.1016/0895-4356(92)90133-8",
+   "pmid": "1607900"
+  },
+  "model based analysis of chip seq macs": {
+   "title": "Model-based Analysis of ChIP-Seq (MACS)",
+   "doi": "10.1186/gb-2008-9-9-r137",
+   "pmid": "18798982"
+  },
+  "star ultrafast universal rna seq aligner": {
+   "title": "STAR: ultrafast universal RNA-seq aligner",
+   "doi": "10.1093/bioinformatics/bts635",
+   "pmid": "23104886"
+  },
+  "thresholding of statistical maps in functional neuroimaging using the false discovery rate": {
+   "title": "Thresholding of Statistical Maps in Functional Neuroimaging Using the False Discovery Rate",
+   "doi": "10.1006/nimg.2001.1037",
+   "pmid": "11906227"
+  },
+  "the human brain is intrinsically organized into dynamic anticorrelated functional networks": {
+   "title": "The human brain is intrinsically organized into dynamic, anticorrelated functional networks",
+   "doi": "10.1073/pnas.0504136102",
+   "pmid": "15976020"
+  },
+  "iq tree a fast and effective stochastic algorithm for estimating maximum likelihood phylogenies": {
+   "title": "IQ-TREE: A Fast and Effective Stochastic Algorithm for Estimating Maximum-Likelihood Phylogenies",
+   "doi": "10.1093/molbev/msu300",
+   "pmid": "25371430"
+  },
+  "quantifying heterogeneity in a meta analysis": {
+   "title": "Quantifying heterogeneity in a meta\u2010analysis",
+   "doi": "10.1002/sim.1186",
+   "pmid": "12111919"
+  },
+  "restoring function in exhausted cd8 t cells during chronic viral infection": {
+   "title": "Restoring function in exhausted CD8 T cells during chronic viral infection",
+   "doi": "10.1038/nature04444",
+   "pmid": "16382236"
+  },
+  "a map of human genome variation from population scale sequencing": {
+   "title": "A map of human genome variation from population-scale sequencing",
+   "doi": "10.1038/nature09534",
+   "pmid": "20981092"
+  },
+  "grade an emerging consensus on rating quality of evidence and strength of recommendations": {
+   "title": "GRADE: an emerging consensus on rating quality of evidence and strength of recommendations",
+   "doi": "10.1136/bmj.39489.470347.ad",
+   "pmid": "18436948"
+  },
+  "bias in meta analysis detected by a simple graphical test": {
+   "title": "Bias in meta-analysis detected by a simple, graphical test",
+   "doi": "10.1136/bmj.315.7109.629",
+   "pmid": "9310563"
+  },
+  "genome wide insertional mutagenesis of arabidopsis thaliana": {
+   "title": "Genome-Wide Insertional Mutagenesis of Arabidopsis thaliana",
+   "doi": "10.1126/science.1086391",
+   "pmid": "12893945"
+  },
+  "neutrophil extracellular traps kill bacteria": {
+   "title": "Neutrophil Extracellular Traps Kill Bacteria",
+   "doi": "10.1126/science.1092385",
+   "pmid": "15001782"
+  },
+  "wgcna an r package for weighted correlation network analysis": {
+   "title": "WGCNA: an R package for weighted correlation network analysis",
+   "doi": "10.1186/1471-2105-9-559",
+   "pmid": "19114008"
+  },
+  "gene ontology tool for the unification of biology": {
+   "title": "Gene Ontology: tool for the unification of biology",
+   "doi": "10.1038/75556",
+   "pmid": "10802651"
+  },
+  "a simple practice guide for dose conversion between animals and human": {
+   "title": "A simple practice guide for dose conversion between animals and human",
+   "doi": "10.4103/0976-0105.177703",
+   "pmid": "27057123"
+  },
+  "coding algorithms for defining comorbidities in icd 9 cm and icd 10 administrative data": {
+   "title": "Coding Algorithms for Defining Comorbidities in ICD-9-CM and ICD-10 Administrative Data",
+   "doi": "10.1097/01.mlr.0000182534.19832.83",
+   "pmid": "16224307"
+  },
+  "maxquant enables high peptide identification rates individualized p p b range mass accuracies and proteome wide protein quantification": {
+   "title": "MaxQuant enables high peptide identification rates, individualized p.p.b.-range mass accuracies and proteome-wide protein quantification",
+   "doi": "10.1038/nbt.1511",
+   "pmid": "19029910"
+  },
+  "homeostasis model assessment insulin resistance and cell function from fasting plasma glucose and insulin concentrations in man": {
+   "title": "Homeostasis model assessment: insulin resistance and ?-cell function from fasting plasma glucose and insulin concentrations in man",
+   "doi": "10.1007/bf00280883",
+   "pmid": "3899825"
+  },
+  "cyclic gmp amp synthase is a cytosolic dna sensor that activates the type i interferon pathway": {
+   "title": "Cyclic GMP-AMP Synthase Is a Cytosolic DNA Sensor That Activates the Type I Interferon Pathway",
+   "doi": "10.1126/science.1232458",
+   "pmid": "23258413"
+  },
+  "improved prediction of signal peptides signalp 3 0": {
+   "title": "Improved Prediction of Signal Peptides: SignalP 3.0",
+   "doi": "10.1016/j.jmb.2004.05.028",
+   "pmid": "15223320"
+  },
+  "operating characteristics of a rank correlation test for publication bias": {
+   "title": "Operating Characteristics of a Rank Correlation Test for Publication Bias",
+   "doi": "10.2307/2533446",
+   "pmid": "7786990"
+  },
+  "ucsf chimera a visualization system for exploratory research and analysis": {
+   "title": "UCSF Chimera\u2014A visualization system for exploratory research and analysis",
+   "doi": "10.1002/jcc.20084",
+   "pmid": "15264254"
+  },
+  "strengthening the reporting of observational studies in epidemiology strobe statement guidelines for reporting observational studies": {
+   "title": "Strengthening the reporting of observational studies in epidemiology (STROBE) statement: guidelines for reporting observational studies",
+   "doi": "10.1136/bmj.39335.541782.ad",
+   "pmid": "17947786"
+  },
+  "electrostatics of nanosystems application to microtubules and the ribosome": {
+   "title": "Electrostatics of nanosystems: Application to microtubules and the ribosome",
+   "doi": "10.1073/pnas.181342398",
+   "pmid": "11517324"
+  },
+  "cancer statistics 2013": {
+   "title": "Cancer statistics, 2013",
+   "doi": "10.3322/caac.21166",
+   "pmid": "23335087"
+  },
+  "the sequence alignment map format and samtools": {
+   "title": "The Sequence Alignment/Map format and SAMtools",
+   "doi": "10.1093/bioinformatics/btp352",
+   "pmid": "19505943"
+  },
+  "consort 2010 statement updated guidelines for reporting parallel group randomized trials": {
+   "title": "CONSORT 2010 Statement: Updated Guidelines for Reporting Parallel Group Randomized Trials",
+   "doi": "10.7326/0003-4819-152-11-201006010-00232",
+   "pmid": "20335313"
+  },
+  "the molecular signatures database hallmark gene set collection": {
+   "title": "The Molecular Signatures Database Hallmark Gene Set Collection",
+   "doi": "10.1016/j.cels.2015.12.004",
+   "pmid": "26771021"
+  },
+  "bioconductor open software development for computational biology and bioinformatics": {
+   "title": "Bioconductor: open software development for computational biology and bioinformatics",
+   "doi": "10.1186/gb-2004-5-10-r80",
+   "pmid": "15461798"
+  },
+  "fiji an open source platform for biological image analysis": {
+   "title": "Fiji: an open-source platform for biological-image analysis",
+   "doi": "10.1038/nmeth.2019",
+   "pmid": "22743772"
+  },
+  "macrophage activation and polarization nomenclature and experimental guidelines": {
+   "title": "Macrophage Activation and Polarization: Nomenclature and Experimental Guidelines",
+   "doi": "10.1016/j.immuni.2014.06.008",
+   "pmid": "25035950"
+  },
+  "improved optimization for the robust and accurate linear registration and motion correction of brain images": {
+   "title": "Improved Optimization for the Robust and Accurate Linear Registration and Motion Correction of Brain Images",
+   "doi": "10.1006/nimg.2002.1132",
+   "pmid": "12377157"
+  },
+  "transcript assembly and quantification by rna seq reveals unannotated transcripts and isoform switching during cell differentiation": {
+   "title": "Transcript assembly and quantification by RNA-Seq reveals unannotated transcripts and isoform switching during cell differentiation",
+   "doi": "10.1038/nbt.1621",
+   "pmid": "20436464"
+  },
+  "a new mathematical model for relative quantification in real time rt pcr": {
+   "title": "A new mathematical model for relative quantification in real-time RT-PCR",
+   "doi": "10.1093/nar/29.9.e45",
+   "pmid": "11328886"
+  },
+  "practical methods for incorporating summary time to event data into meta analysis": {
+   "title": "Practical methods for incorporating summary time-to-event data into meta-analysis",
+   "doi": "10.1186/1745-6215-8-16",
+   "pmid": "17555582"
+  },
+  "a modified poisson regression approach to prospective studies with binary data": {
+   "title": "A Modified Poisson Regression Approach to Prospective Studies with Binary Data",
+   "doi": "10.1093/aje/kwh090",
+   "pmid": "15033648"
+  },
+  "nmrpipe a multidimensional spectral processing system based on unix pipes": {
+   "title": "NMRPipe: A multidimensional spectral processing system based on UNIX pipes",
+   "doi": "10.1007/bf00197809",
+   "pmid": "8520220"
+  },
+  "trimmomatic a flexible trimmer for illumina sequence data": {
+   "title": "Trimmomatic: a flexible trimmer for Illumina sequence data",
+   "doi": "10.1093/bioinformatics/btu170",
+   "pmid": "24695404"
+  },
+  "tissue microarrays for high throughput molecular profiling of tumor specimens": {
+   "title": "Tissue microarrays for high-throughput molecular profiling of tumor specimens",
+   "doi": "10.1038/nm0798-844",
+   "pmid": "9662379"
+  },
+  "estimating the mean and variance from the median range and the size of a sample": {
+   "title": "Estimating the mean and variance from the median, range, and the size of a sample",
+   "doi": "10.1186/1471-2288-5-13",
+   "pmid": "15840177"
+  },
+  "molprobity all atom structure validation for macromolecular crystallography": {
+   "title": "MolProbity: all-atom structure validation for macromolecular crystallography",
+   "doi": "10.1107/s0907444909042073",
+   "pmid": "20057044"
+  },
+  "cytoscape a software environment for integrated models of biomolecular interaction networks": {
+   "title": "Cytoscape: A Software Environment for Integrated Models of Biomolecular Interaction Networks",
+   "doi": "10.1101/gr.1239303",
+   "pmid": "14597658"
+  },
+  "nmr view a computer program for the visualization and analysis of nmr data": {
+   "title": "NMR View: A computer program for the visualization and analysis of NMR data",
+   "doi": "10.1007/bf00404272",
+   "pmid": "22911360"
+  },
+  "enzymatic assembly of dna molecules up to several hundred kilobases": {
+   "title": "Enzymatic assembly of DNA molecules up to several hundred kilobases",
+   "doi": "10.1038/nmeth.1318",
+   "pmid": "19363495"
+  },
+  "clusterprofiler an r package for comparing biological themes among gene clusters": {
+   "title": "clusterProfiler: an R Package for Comparing Biological Themes Among Gene Clusters",
+   "doi": "10.1089/omi.2011.0118",
+   "pmid": "22455463"
+  },
+  "coot model building tools for molecular graphics": {
+   "title": "Coot: model-building tools for molecular graphics",
+   "doi": "10.1107/s0907444904019158",
+   "pmid": "15572765"
+  },
+  "the regulation of rabbit skeletal muscle contraction": {
+   "title": "The Regulation of Rabbit Skeletal Muscle Contraction",
+   "doi": "10.1016/s0021-9258(18)62016-2",
+   "pmid": "4254541"
+  },
+  "universal sample preparation method for proteome analysis": {
+   "title": "Universal sample preparation method for proteome analysis",
+   "doi": "10.1038/nmeth.1322",
+   "pmid": "19377485"
+  },
+  "comparing the areas under two or more correlated receiver operating characteristic curves a nonparametric approach": {
+   "title": "Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach",
+   "doi": "10.2307/2531595",
+   "pmid": "3203132"
+  },
+  "fast gapped read alignment with bowtie 2": {
+   "title": "Fast gapped-read alignment with Bowtie 2",
+   "doi": "10.1038/nmeth.1923",
+   "pmid": "22388286"
+  },
+  "modeling valuations for euroqol health states": {
+   "title": "Modeling Valuations for EuroQol Health States",
+   "doi": "10.1097/00005650-199711000-00002",
+   "pmid": "9366889"
+  },
+  "robins i a tool for assessing risk of bias in non randomised studies of interventions": {
+   "title": "ROBINS-I: a tool for assessing risk of bias in non-randomised studies of interventions",
+   "doi": "10.1136/bmj.i4919",
+   "pmid": "27733354"
+  },
+  "the american rheumatism association 1987 revised criteria for the classification of rheumatoid arthritis": {
+   "title": "The american rheumatism association 1987 revised criteria for the classification of rheumatoid arthritis",
+   "doi": "10.1002/art.1780310302",
+   "pmid": "3358796"
+  },
+  "moderated estimation of fold change and dispersion for rna seq data with deseq2": {
+   "title": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2",
+   "doi": "10.1186/s13059-014-0550-8",
+   "pmid": "25516281"
+  },
+  "gatewaytm vectors for agrobacterium mediated plant transformation": {
+   "title": "GATEWAY\u2122 vectors for Agrobacterium-mediated plant transformation",
+   "doi": "10.1016/s1360-1385(02)02251-3",
+   "pmid": "11992820"
+  },
+  "statistical significance for genomewide studies": {
+   "title": "Statistical significance for genomewide studies",
+   "doi": "10.1073/pnas.1530509100",
+   "pmid": "12883005"
+  },
+  "differential expression analysis for sequence count data": {
+   "title": "Differential expression analysis for sequence count data",
+   "doi": "10.1186/gb-2010-11-10-r106",
+   "pmid": "20979621"
+  },
+  "the embl ebi search and sequence analysis tools apis in 2019": {
+   "title": "The EMBL-EBI search and sequence analysis tools APIs in 2019",
+   "doi": "10.1093/nar/gkz268",
+   "pmid": "30976793"
+  },
+  "integrating single cell transcriptomic data across different conditions technologies and species": {
+   "title": "Integrating single-cell transcriptomic data across different conditions, technologies, and species",
+   "doi": "10.1038/nbt.4096",
+   "pmid": "29608179"
+  },
+  "a new generation of ca2 indicators with greatly improved fluorescence properties": {
+   "title": "A new generation of Ca2+ indicators with greatly improved fluorescence properties.",
+   "doi": "10.1016/s0021-9258(19)83641-4",
+   "pmid": "3838314"
+  },
+  "the danish national patient register": {
+   "title": "The Danish National Patient Register",
+   "doi": "10.1177/1403494811401482",
+   "pmid": "21775347"
+  },
+  "mass spectrometric sequencing of proteins from silver stained polyacrylamide gels": {
+   "title": "Mass Spectrometric Sequencing of Proteins from Silver-Stained Polyacrylamide Gels",
+   "doi": "10.1021/ac950914h",
+   "pmid": "8779443"
+  },
+  "bedtools a flexible suite of utilities for comparing genomic features": {
+   "title": "BEDTools: a flexible suite of utilities for comparing genomic features",
+   "doi": "10.1093/bioinformatics/btq033",
+   "pmid": "20110278"
+  },
+  "drug combination studies and their synergy quantification using the chou talalay method": {
+   "title": "Drug Combination Studies and Their Synergy Quantification Using the Chou-Talalay Method",
+   "doi": "10.1158/0008-5472.can-09-1947",
+   "pmid": "20068163"
+  },
+  "the genotype tissue expression gtex project": {
+   "title": "The Genotype-Tissue Expression (GTEx) project",
+   "doi": "10.1038/ng.2653",
+   "pmid": "23715323"
+  },
+  "the positive and negative syndrome scale panss for schizophrenia": {
+   "title": "The Positive and Negative Syndrome Scale (PANSS) for Schizophrenia",
+   "doi": "10.1093/schbul/13.2.261",
+   "pmid": "3616518"
+  },
+  "espript analysis of multiple sequence alignments in postscript": {
+   "title": "ESPript: analysis of multiple sequence alignments in PostScript.",
+   "doi": "10.1093/bioinformatics/15.4.305",
+   "pmid": "10320398"
+  },
+  "antiinflammatory therapy with canakinumab for atherosclerotic disease": {
+   "title": "Antiinflammatory Therapy with Canakinumab for Atherosclerotic Disease",
+   "doi": "10.1056/nejmoa1707914",
+   "pmid": "28845751"
+  },
+  "an integrated encyclopedia of dna elements in the human genome": {
+   "title": "An integrated encyclopedia of DNA elements in the human genome",
+   "doi": "10.1038/nature11247",
+   "pmid": "22955616"
+  },
+  "the 16 item quick inventory of depressive symptomatology qids clinician rating qids c and self report qids sr a psychometric evaluation in patients with chronic major depression": {
+   "title": "The 16-Item quick inventory of depressive symptomatology (QIDS), clinician rating (QIDS-C), and self-report (QIDS-SR): a psychometric evaluation in patients with chronic major depression",
+   "doi": "10.1016/s0006-3223(02)01866-8",
+   "pmid": "12946886"
+  },
+  "critical evaluation of the newcastle ottawa scale for the assessment of the quality of nonrandomized studies in meta analyses": {
+   "title": "Critical evaluation of the Newcastle-Ottawa scale for the assessment of the quality of nonrandomized studies in meta-analyses",
+   "doi": "10.1007/s10654-010-9491-z",
+   "pmid": "20652370"
+  },
+  "full length transcriptome assembly from rna seq data without a reference genome": {
+   "title": "Full-length transcriptome assembly from RNA-Seq data without a reference genome",
+   "doi": "10.1038/nbt.1883",
+   "pmid": "21572440"
+  },
+  "andromeda a peptide search engine integrated into the maxquant environment": {
+   "title": "Andromeda: A Peptide Search Engine Integrated into the MaxQuant Environment",
+   "doi": "10.1021/pr101065j",
+   "pmid": "21254760"
+  },
+  "quast quality assessment tool for genome assemblies": {
+   "title": "QUAST: quality assessment tool for genome assemblies",
+   "doi": "10.1093/bioinformatics/btt086",
+   "pmid": "23422339"
+  },
+  "cancer statistics in china 2015": {
+   "title": "Cancer statistics in China, 2015",
+   "doi": "10.3322/caac.21338",
+   "pmid": "26808342"
+  },
+  "qbase relative quantification framework and software for management and automated analysis of real time quantitative pcr data": {
+   "title": "qBase relative quantification framework and software for management and automated analysis of real-time quantitative PCR data",
+   "doi": "10.1186/gb-2007-8-2-r19",
+   "pmid": "17291332"
+  },
+  "dissociable intrinsic connectivity networks for salience processing and executive control": {
+   "title": "Dissociable Intrinsic Connectivity Networks for Salience Processing and Executive Control",
+   "doi": "10.1523/jneurosci.5587-06.2007",
+   "pmid": "17329432"
+  },
+  "a comprehensive set of sequence analysis programs for the vax": {
+   "title": "A comprehensive set of sequence analysis programs for the VAX",
+   "doi": "10.1093/nar/12.1part1.387",
+   "pmid": "6546423"
+  },
+  "the danish civil registration system": {
+   "title": "The Danish Civil Registration System",
+   "doi": "10.1177/1403494810387965",
+   "pmid": "21775345"
+  },
+  "the redcap consortium building an international community of software platform partners": {
+   "title": "The REDCap consortium: Building an international community of software platform partners",
+   "doi": "10.1016/j.jbi.2019.103208",
+   "pmid": "31078660"
+  },
+  "rsem accurate transcript quantification from rna seq data with or without a reference genome": {
+   "title": "RSEM: accurate transcript quantification from RNA-Seq data with or without a reference genome",
+   "doi": "10.1186/1471-2105-12-323",
+   "pmid": "21816040"
+  },
+  "unicycler resolving bacterial genome assemblies from short and long sequencing reads": {
+   "title": "Unicycler: Resolving bacterial genome assemblies from short and long sequencing reads",
+   "doi": "10.1371/journal.pcbi.1005595",
+   "pmid": "28594827"
+  },
+  "unified segmentation": {
+   "title": "Unified segmentation",
+   "doi": "10.1016/j.neuroimage.2005.02.018",
+   "pmid": "15955494"
+  },
+  "ultrafast and memory efficient alignment of short dna sequences to the human genome": {
+   "title": "Ultrafast and memory-efficient alignment of short DNA sequences to the human genome",
+   "doi": "10.1186/gb-2009-10-3-r25",
+   "pmid": "19261174"
+  },
+  "the perseus computational platform for comprehensive analysis of prote omics data": {
+   "title": "The Perseus computational platform for comprehensive analysis of (prote)omics data",
+   "doi": "10.1038/nmeth.3901",
+   "pmid": "27348712"
+  },
+  "fast robust automated brain extraction": {
+   "title": "Fast robust automated brain extraction",
+   "doi": "10.1002/hbm.10062",
+   "pmid": "12391568"
+  },
+  "the european organization for research and treatment of cancer qlq c30 a quality of life instrument for use in international clinical trials in oncology": {
+   "title": "The European Organization for Research and Treatment of Cancer QLQ-C30: A Quality-of-Life Instrument for Use in International Clinical Trials in Oncology",
+   "doi": "10.1093/jnci/85.5.365",
+   "pmid": "8433390"
+  },
+  "succinate is an inflammatory signal that induces il 1 through hif 1": {
+   "title": "Succinate is an inflammatory signal that induces IL-1\u03b2 through HIF-1\u03b1",
+   "doi": "10.1038/nature11986",
+   "pmid": "23535595"
+  },
+  "nivolumab versus docetaxel in advanced nonsquamous non small cell lung cancer": {
+   "title": "Nivolumab versus Docetaxel in Advanced Nonsquamous Non\u2013Small-Cell Lung Cancer",
+   "doi": "10.1056/nejmoa1507643",
+   "pmid": "26412456"
+  },
+  "comparative protein modelling by satisfaction of spatial restraints": {
+   "title": "Comparative Protein Modelling by Satisfaction of Spatial Restraints",
+   "doi": "10.1006/jmbi.1993.1626",
+   "pmid": "8254673"
+  },
+  "a multi modal parcellation of human cerebral cortex": {
+   "title": "A multi-modal parcellation of human cerebral cortex",
+   "doi": "10.1038/nature18933",
+   "pmid": "27437579"
+  },
+  "fieldtrip open source software for advanced analysis of meg eeg and invasive electrophysiological data": {
+   "title": "FieldTrip: Open Source Software for Advanced Analysis of MEG, EEG, and Invasive Electrophysiological Data",
+   "doi": "10.1155/2011/156869",
+   "pmid": "21253357"
+  },
+  "cancer statistics 2014": {
+   "title": "Cancer statistics, 2014",
+   "doi": "10.3322/caac.21208",
+   "pmid": "24399786"
+  },
+  "protocol for micro purification enrichment pre fractionation and storage of peptides for proteomics using stagetips": {
+   "title": "Protocol for micro-purification, enrichment, pre-fractionation and storage of peptides for proteomics using StageTips",
+   "doi": "10.1038/nprot.2007.261",
+   "pmid": "17703201"
+  },
+  "nonparametric statistical testing of eeg and meg data": {
+   "title": "Nonparametric statistical testing of EEG- and MEG-data",
+   "doi": "10.1016/j.jneumeth.2007.03.024",
+   "pmid": "17517438"
+  },
+  "improved methods for building protein models in electron density maps and the location of errors in these models": {
+   "title": "Improved methods for building protein models in electron density maps and the location of errors in these models",
+   "doi": "10.1107/s0108767390010224",
+   "pmid": "2025413"
+  },
+  "decision curve analysis a novel method for evaluating prediction models": {
+   "title": "Decision Curve Analysis: A Novel Method for Evaluating Prediction Models",
+   "doi": "10.1177/0272989x06295361",
+   "pmid": "17099194"
+  },
+  "a film detection method for tritium labelled proteins and nucleic acids in polyacrylamide gels": {
+   "title": "A Film Detection Method for Tritium\u2010Labelled Proteins and Nucleic Acids in Polyacrylamide Gels",
+   "doi": "10.1111/j.1432-1033.1974.tb03599.x",
+   "pmid": "4850204"
+  },
+  "new response evaluation criteria in solid tumours revised recist guideline version 1 1": {
+   "title": "New response evaluation criteria in solid tumours: Revised RECIST guideline (version 1.1)",
+   "doi": "10.1016/j.ejca.2008.10.026",
+   "pmid": "19097774"
+  },
+  "lysine acetylation targets protein complexes and co regulates major cellular functions": {
+   "title": "Lysine Acetylation Targets Protein Complexes and Co-Regulates Major Cellular Functions",
+   "doi": "10.1126/science.1175371",
+   "pmid": "19608861"
+  },
+  "comprehensive integration of single cell data": {
+   "title": "Comprehensive Integration of Single-Cell Data",
+   "doi": "10.1016/j.cell.2019.05.031",
+   "pmid": "31178118"
+  },
+  "phenix a comprehensive python based system for macromolecular structure solution": {
+   "title": "PHENIX: a comprehensive Python-based system for macromolecular structure solution",
+   "doi": "10.1107/s0907444909052925",
+   "pmid": "20124702"
+  },
+  "measurement of health status ascertaining the minimal clinically important difference": {
+   "title": "Measurement of health status. Ascertaining the minimal clinically important difference",
+   "doi": "10.1016/0197-2456(89)90005-6",
+   "pmid": "2691207"
+  },
+  "genome engineering using the crispr cas9 system": {
+   "title": "Genome engineering using the CRISPR-Cas9 system",
+   "doi": "10.1038/nprot.2013.143",
+   "pmid": "24157548"
+  },
+  "htseq a python framework to work with high throughput sequencing data": {
+   "title": "HTSeq\u2014a Python framework to work with high-throughput sequencing data",
+   "doi": "10.1093/bioinformatics/btu638",
+   "pmid": "25260700"
+  },
+  "macromolecular structure determination using x rays neutrons and electrons recent developments in phenix": {
+   "title": "Macromolecular structure determination using X-rays, neutrons and electrons: recent developments in Phenix",
+   "doi": "10.1107/s2059798319011471",
+   "pmid": "31588918"
+  },
+  "predicting the effects of coding non synonymous variants on protein function using the sift algorithm": {
+   "title": "Predicting the effects of coding non-synonymous variants on protein function using the SIFT algorithm",
+   "doi": "10.1038/nprot.2009.86",
+   "pmid": "19561590"
+  },
+  "fast scalable generation of high quality protein multiple sequence alignments using clustal omega": {
+   "title": "Fast, scalable generation of high\u2010quality protein multiple sequence alignments using Clustal Omega",
+   "doi": "10.1038/msb.2011.75",
+   "pmid": "21988835"
+  },
+  "a transcriptome database for astrocytes neurons and oligodendrocytes a new resource for understanding brain development and function": {
+   "title": "A Transcriptome Database for Astrocytes, Neurons, and Oligodendrocytes: A New Resource for Understanding Brain Development and Function",
+   "doi": "10.1523/jneurosci.4178-07.2008",
+   "pmid": "18171944"
+  },
+  "comprehensive genomic characterization defines human glioblastoma genes and core pathways": {
+   "title": "Comprehensive genomic characterization defines human glioblastoma genes and core pathways",
+   "doi": "10.1038/nature07385",
+   "pmid": "18772890"
+  },
+  "cancer statistics 2012": {
+   "title": "Cancer statistics, 2012",
+   "doi": "10.3322/caac.20138",
+   "pmid": "22237781"
+  },
+  "the ccpn data model for nmr spectroscopy development of a software pipeline": {
+   "title": "The CCPN data model for NMR spectroscopy: Development of a software pipeline",
+   "doi": "10.1002/prot.20449",
+   "pmid": "15815974"
+  },
+  "phosphorylation and regulation of akt pkb by the rictor mtor complex": {
+   "title": "Phosphorylation and Regulation of Akt/PKB by the Rictor-mTOR Complex",
+   "doi": "10.1126/science.1106148",
+   "pmid": "15718470"
+  },
+  "relationship between the inhibition constant ki and the concentration of inhibitor which causes 50 per cent inhibition i50 of an enzymatic reaction": {
+   "title": "Relationship between the inhibition constant (KI) and the concentration of inhibitor which causes 50 per cent inhibition (I50) of an enzymatic reaction",
+   "doi": "10.1016/0006-2952(73)90196-2",
+   "pmid": "4202581"
+  },
+  "the minimal preprocessing pipelines for the human connectome project": {
+   "title": "The minimal preprocessing pipelines for the Human Connectome Project",
+   "doi": "10.1016/j.neuroimage.2013.04.127",
+   "pmid": "23668970"
+  },
+  "an automated labeling system for subdividing the human cerebral cortex on mri scans into gyral based regions of interest": {
+   "title": "An automated labeling system for subdividing the human cerebral cortex on MRI scans into gyral based regions of interest",
+   "doi": "10.1016/j.neuroimage.2006.01.021",
+   "pmid": "16530430"
+  },
+  "new guidelines to evaluate the response to treatment in solid tumors": {
+   "title": "New Guidelines to Evaluate the Response to Treatment in Solid Tumors",
+   "doi": "10.1093/jnci/92.3.205",
+   "pmid": "10655437"
+  },
+  "a new spm toolbox for combining probabilistic cytoarchitectonic maps and functional imaging data": {
+   "title": "A new SPM toolbox for combining probabilistic cytoarchitectonic maps and functional imaging data",
+   "doi": "10.1016/j.neuroimage.2004.12.034",
+   "pmid": "15850749"
+  },
+  "kegg new perspectives on genomes pathways diseases and drugs": {
+   "title": "KEGG: new perspectives on genomes, pathways, diseases and drugs",
+   "doi": "10.1093/nar/gkw1092",
+   "pmid": "27899662"
+  },
+  "analyzing real time pcr data by the comparative ct method": {
+   "title": "Analyzing real-time PCR data by the comparative CT method",
+   "doi": "10.1038/nprot.2008.73",
+   "pmid": "18546601"
+  },
+  "external review and validation of the swedish national inpatient register": {
+   "title": "External review and validation of the Swedish national inpatient register",
+   "doi": "10.1186/1471-2458-11-450",
+   "pmid": "21658213"
+  },
+  "functional connectivity in the motor cortex of resting human brain using echo planar mri": {
+   "title": "Functional connectivity in the motor cortex of resting human brain using echo\u2010planar mri",
+   "doi": "10.1002/mrm.1910340409",
+   "pmid": "8524021"
+  },
+  "a more accurate method to estimate glomerular filtration rate from serum creatinine a new prediction equation": {
+   "title": "A More Accurate Method To Estimate Glomerular Filtration Rate from Serum Creatinine: A New Prediction Equation",
+   "doi": "10.7326/0003-4819-130-6-199903160-00002",
+   "pmid": "10075613"
+  },
+  "functional profiling of the saccharomyces cerevisiae genome": {
+   "title": "Functional profiling of the Saccharomyces cerevisiae genome",
+   "doi": "10.1038/nature00935",
+   "pmid": "12140549"
+  },
+  "schedule for affective disorders and schizophrenia for school age children present and lifetime version k sads pl initial reliability and validity data": {
+   "title": "Schedule for Affective Disorders and Schizophrenia for School-Age Children-Present and Lifetime Version (K-SADS-PL): Initial Reliability and Validity Data",
+   "doi": "10.1097/00004583-199707000-00021",
+   "pmid": "9204677"
+  },
+  "understanding the warburg effect the metabolic requirements of cell proliferation": {
+   "title": "Understanding the Warburg Effect: The Metabolic Requirements of Cell Proliferation",
+   "doi": "10.1126/science.1160809",
+   "pmid": "19460998"
+  },
+  "screening gt recombinant clones by hybridization to single plaques in situ": {
+   "title": "Screening \u03bbgt Recombinant Clones by Hybridization to Single Plaques in Situ",
+   "doi": "10.1126/science.322279",
+   "pmid": "322279"
+  },
+  "differential gene and transcript expression analysis of rna seq experiments with tophat and cufflinks": {
+   "title": "Differential gene and transcript expression analysis of RNA-seq experiments with TopHat and Cufflinks",
+   "doi": "10.1038/nprot.2012.016",
+   "pmid": "22383036"
+  },
+  "the cbio cancer genomics portal an open platform for exploring multidimensional cancer genomics data": {
+   "title": "The cBio Cancer Genomics Portal: An Open Platform for Exploring Multidimensional Cancer Genomics Data",
+   "doi": "10.1158/2159-8290.cd-12-0095",
+   "pmid": "22588877"
+  },
+  "transparent reporting of a multivariable prediction model for individual prognosis or diagnosis tripod explanation and elaboration": {
+   "title": "Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis (TRIPOD): Explanation and Elaboration",
+   "doi": "10.7326/m14-0698",
+   "pmid": "25560730"
+  },
+  "a program for annotating and predicting the effects of single nucleotide polymorphisms snpeff": {
+   "title": "A program for annotating and predicting the effects of single nucleotide polymorphisms, SnpEff",
+   "doi": "10.4161/fly.19695",
+   "pmid": "22728672"
+  },
+  "standardisation of spirometry": {
+   "title": "Standardisation of spirometry",
+   "doi": "10.1183/09031936.05.00034805",
+   "pmid": "16055882"
+  },
+  "the pfam protein families database in 2019": {
+   "title": "The Pfam protein families database in 2019",
+   "doi": "10.1093/nar/gky995",
+   "pmid": "30357350"
+  },
+  "near optimal probabilistic rna seq quantification": {
+   "title": "Near-optimal probabilistic RNA-seq quantification",
+   "doi": "10.1038/nbt.3519",
+   "pmid": "27043002"
+  },
+  "haploview analysis and visualization of ld and haplotype maps": {
+   "title": "Haploview: analysis and visualization of LD and haplotype maps",
+   "doi": "10.1093/bioinformatics/bth457",
+   "pmid": "15297300"
+  },
+  "a statistical model for identifying proteins by tandem mass spectrometry": {
+   "title": "A Statistical Model for Identifying Proteins by Tandem Mass Spectrometry",
+   "doi": "10.1021/ac0341261",
+   "pmid": "14632076"
+  },
+  "whole brain segmentation automated labeling of neuroanatomical structures in the human brain": {
+   "title": "Whole Brain Segmentation: Automated labeling of neuroanatomical structures in the human brain",
+   "doi": "10.1016/s0896-6273(02)00569-x",
+   "pmid": "11832223"
+  },
+  "cancer statistics 2021": {
+   "title": "Cancer Statistics, 2021",
+   "doi": "10.3322/caac.21654",
+   "pmid": "33433946"
+  },
+  "assessing the performance of prediction models a framework for traditional and novel measures": {
+   "title": "Assessing the Performance of Prediction Models: A Framework for Traditional and Novel Measures",
+   "doi": "10.1097/ede.0b013e3181c30fb2",
+   "pmid": "20010215"
+  },
+  "the capsaicin receptor a heat activated ion channel in the pain pathway": {
+   "title": "The capsaicin receptor: a heat-activated ion channel in the pain pathway",
+   "doi": "10.1038/39807",
+   "pmid": "9349813"
+  },
+  "a method and server for predicting damaging missense mutations": {
+   "title": "A method and server for predicting damaging missense mutations",
+   "doi": "10.1038/nmeth0410-248",
+   "pmid": "20354512"
+  },
+  "threshold free cluster enhancement addressing problems of smoothing threshold dependence and localisation in cluster inference": {
+   "title": "Threshold-free cluster enhancement: Addressing problems of smoothing, threshold dependence and localisation in cluster inference",
+   "doi": "10.1016/j.neuroimage.2008.03.061",
+   "pmid": "18501637"
+  },
+  "quadas 2 a revised tool for the quality assessment of diagnostic accuracy studies": {
+   "title": "QUADAS-2: A Revised Tool for the Quality Assessment of Diagnostic Accuracy Studies",
+   "doi": "10.7326/0003-4819-155-8-201110180-00009",
+   "pmid": "22007046"
+  },
+  "the ccp4 suite programs for protein crystallography": {
+   "title": "The CCP4 suite: programs for protein crystallography",
+   "doi": "10.1107/s0907444994003112",
+   "pmid": "15299374"
+  },
+  "the scare 2020 guideline updating consensus surgical case report scare guidelines": {
+   "title": "The SCARE 2020 Guideline: Updating Consensus Surgical CAse REport (SCARE) Guidelines",
+   "doi": "10.1016/j.ijsu.2020.10.034",
+   "pmid": "33181358"
+  },
+  "cortical surface based analysis i segmentation and surface reconstruction": {
+   "title": "Cortical Surface-Based Analysis. I. Segmentation and surface reconstruction",
+   "doi": "10.1006/nimg.1998.0395",
+   "pmid": "9931268"
+  },
+  "a new equation to estimate glomerular filtration rate": {
+   "title": "A New Equation to Estimate Glomerular Filtration Rate",
+   "doi": "10.7326/0003-4819-150-9-200905050-00006",
+   "pmid": "19414839"
+  },
+  "estimating the sample mean and standard deviation from the sample size median range and or interquartile range": {
+   "title": "Estimating the sample mean and standard deviation from the sample size, median, range and/or interquartile range",
+   "doi": "10.1186/1471-2288-14-135",
+   "pmid": "25524443"
+  },
+  "the organization of the human cerebral cortex estimated by intrinsic functional connectivity": {
+   "title": "The organization of the human cerebral cortex estimated by intrinsic functional connectivity",
+   "doi": "10.1152/jn.00338.2011",
+   "pmid": "21653723"
+  },
+  "bioinformatics enrichment tools paths toward the comprehensive functional analysis of large gene lists": {
+   "title": "Bioinformatics enrichment tools: paths toward the comprehensive functional analysis of large gene lists",
+   "doi": "10.1093/nar/gkn923",
+   "pmid": "19033363"
+  },
+  "a reproducible evaluation of ants similarity metric performance in brain image registration": {
+   "title": "A reproducible evaluation of ANTs similarity metric performance in brain image registration",
+   "doi": "10.1016/j.neuroimage.2010.09.025",
+   "pmid": "20851191"
+  },
+  "circulating micrornas as stable blood based markers for cancer detection": {
+   "title": "Circulating microRNAs as stable blood-based markers for cancer detection",
+   "doi": "10.1073/pnas.0804549105",
+   "pmid": "18663219"
+  },
+  "crystallography nmr system a new software suite for macromolecular structure determination": {
+   "title": "Crystallography & NMR System: A New Software Suite for Macromolecular Structure Determination",
+   "doi": "10.1107/s0907444998003254",
+   "pmid": "9757107"
+  },
+  "nonhybrid finished microbial genome assemblies from long read smrt sequencing data": {
+   "title": "Nonhybrid, finished microbial genome assemblies from long-read SMRT sequencing data",
+   "doi": "10.1038/nmeth.2474",
+   "pmid": "23644548"
+  },
+  "a global optimisation method for robust affine registration of brain images": {
+   "title": "A global optimisation method for robust affine registration of brain images",
+   "doi": "10.1016/s1361-8415(01)00036-6",
+   "pmid": "11516708"
+  },
+  "refinement of macromolecular structures by the maximum likelihood method": {
+   "title": "Refinement of Macromolecular Structures by the Maximum-Likelihood Method",
+   "doi": "10.1107/s0907444996012255",
+   "pmid": "15299926"
+  },
+  "empirical statistical model to estimate the accuracy of peptide identifications made by ms ms and database search": {
+   "title": "Empirical Statistical Model To Estimate the Accuracy of Peptide Identifications Made by MS/MS and Database Search",
+   "doi": "10.1021/ac025747h",
+   "pmid": "12403597"
+  },
+  "spurious but systematic correlations in functional connectivity mri networks arise from subject motion": {
+   "title": "Spurious but systematic correlations in functional connectivity MRI networks arise from subject motion",
+   "doi": "10.1016/j.neuroimage.2011.10.018",
+   "pmid": "22019881"
+  }
+ },
+ "meta": {
+  "global analysis of protein expression in yeast": {
+   "stratum": 0,
+   "field": "Chemistry",
+   "page_size": 6,
+   "n_oa": 3577,
+   "n_ep": 2906,
+   "truth": 3244,
+   "oa_id": "W2013947447",
+   "year": 2003,
+   "est_at_cutoff": 4175
+  },
+  "the strengthening the reporting of observational studies in epidemiology strobe statement guidelines for reporting observational studies": {
+   "stratum": 1,
+   "field": "Decision Sciences",
+   "page_size": 16,
+   "n_oa": 9024,
+   "n_ep": 7824,
+   "truth": 35972,
+   "oa_id": "W2275737843",
+   "year": 2007,
+   "est_at_cutoff": 9494
+  },
+  "a 12 item short form health survey construction of scales and preliminary tests of reliability and validity": {
+   "stratum": 2,
+   "field": "Economics, Econometrics and Finance",
+   "page_size": 24,
+   "n_oa": 14385,
+   "n_ep": 11478,
+   "truth": 13476,
+   "oa_id": "W2172151487",
+   "year": 1996,
+   "est_at_cutoff": 16079
+  },
+  "global cancer statistics 2012": {
+   "stratum": 3,
+   "field": "Medicine",
+   "page_size": 43,
+   "n_oa": 25590,
+   "n_ep": 20279,
+   "truth": 23210,
+   "oa_id": "W2917837889",
+   "year": 2015,
+   "est_at_cutoff": 27841
+  },
+  "spirit 2013 statement defining standard protocol items for clinical trials": {
+   "stratum": 0,
+   "field": "Decision Sciences",
+   "page_size": 8,
+   "n_oa": 4322,
+   "n_ep": 3681,
+   "truth": 4114,
+   "oa_id": "W2166023752",
+   "year": 2013,
+   "est_at_cutoff": 4571
+  },
+  "development and preliminary testing of the new five level version of eq 5d eq 5d 5l": {
+   "stratum": 1,
+   "field": "Economics, Econometrics and Finance",
+   "page_size": 10,
+   "n_oa": 5792,
+   "n_ep": 4949,
+   "truth": 5495,
+   "oa_id": "W1990166011",
+   "year": 2011,
+   "est_at_cutoff": 6297
+  },
+  "floral dip a simplified method for agrobacterium mediated transformation of arabidopsis thaliana": {
+   "stratum": 2,
+   "field": "Agricultural and Biological Sciences",
+   "page_size": 32,
+   "n_oa": 18392,
+   "n_ep": 15407,
+   "truth": 17690,
+   "oa_id": "W2116122104",
+   "year": 1998,
+   "est_at_cutoff": 20129
+  },
+  "gene set enrichment analysis a knowledge based approach for interpreting genome wide expression profiles": {
+   "stratum": 3,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 62,
+   "n_oa": 35016,
+   "n_ep": 31748,
+   "truth": 35111,
+   "oa_id": "W2130410032",
+   "year": 2005,
+   "est_at_cutoff": 37722
+  },
+  "balance diagnostics for comparing the distribution of baseline covariates between treatment groups in propensity score matched samples": {
+   "stratum": 0,
+   "field": "Mathematics",
+   "page_size": 7,
+   "n_oa": 4083,
+   "n_ep": 3366,
+   "truth": 3872,
+   "oa_id": "W2126049444",
+   "year": 2009,
+   "est_at_cutoff": 4315
+  },
+  "gsva gene set variation analysis for microarray and rna seq data": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 13,
+   "n_oa": 6820,
+   "n_ep": 6361,
+   "truth": 6641,
+   "oa_id": "W2159707944",
+   "year": 2013,
+   "est_at_cutoff": 7004
+  },
+  "limma powers differential expression analyses for rna sequencing and microarray studies": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 40,
+   "n_oa": 22274,
+   "n_ep": 20466,
+   "truth": 22739,
+   "oa_id": "W2146512944",
+   "year": 2015,
+   "est_at_cutoff": 23718
+  },
+  "the assessment and analysis of handedness the edinburgh inventory": {
+   "stratum": 3,
+   "field": "Neuroscience",
+   "page_size": 53,
+   "n_oa": 32156,
+   "n_ep": 25528,
+   "truth": 30776,
+   "oa_id": "W2136022845",
+   "year": 1971,
+   "est_at_cutoff": 35636
+  },
+  "methodological index for non randomized studies minors development and validation of a new instrument": {
+   "stratum": 0,
+   "field": "Decision Sciences",
+   "page_size": 9,
+   "n_oa": 4844,
+   "n_ep": 4264,
+   "truth": 4538,
+   "oa_id": "W2017044005",
+   "year": 2003,
+   "est_at_cutoff": 5048
+  },
+  "recommendations for chamber quantification a report from the american society of echocardiography s guidelines and standards committee and the chamber quantification writing group developed in conjunction with the european association of echocardiography a branch of the european society of cardiology": {
+   "stratum": 1,
+   "field": "Medicine",
+   "page_size": 17,
+   "n_oa": 10113,
+   "n_ep": 7986,
+   "truth": 9799,
+   "oa_id": "W2101099004",
+   "year": 2005,
+   "est_at_cutoff": 11142
+  },
+  "euroqol a new facility for the measurement of health related quality of life": {
+   "stratum": 2,
+   "field": "Economics, Econometrics and Finance",
+   "page_size": 22,
+   "n_oa": 13255,
+   "n_ep": 10291,
+   "truth": 11927,
+   "oa_id": "W2473786944",
+   "year": 1990,
+   "est_at_cutoff": 14937
+  },
+  "measuring inconsistency in meta analyses": {
+   "stratum": 3,
+   "field": "Decision Sciences",
+   "page_size": 77,
+   "n_oa": 46166,
+   "n_ep": 37696,
+   "truth": 45427,
+   "oa_id": "W2125435699",
+   "year": 2003,
+   "est_at_cutoff": 48764
+  },
+  "an advanced culture method for generating large quantities of highly pure dendritic cells from mouse bone marrow": {
+   "stratum": 0,
+   "field": "Immunology and Microbiology",
+   "page_size": 5,
+   "n_oa": 2760,
+   "n_ep": 2239,
+   "truth": 2584,
+   "oa_id": "W2092235636",
+   "year": 1999,
+   "est_at_cutoff": 3104
+  },
+  "proc an open source package for r and s to analyze and compare roc curves": {
+   "stratum": 1,
+   "field": "Mathematics",
+   "page_size": 14,
+   "n_oa": 8221,
+   "n_ep": 6537,
+   "truth": 7873,
+   "oa_id": "W2006617902",
+   "year": 2011,
+   "est_at_cutoff": 8884
+  },
+  "the psychophysics toolbox": {
+   "stratum": 2,
+   "field": "Neuroscience",
+   "page_size": 26,
+   "n_oa": 15952,
+   "n_ep": 12298,
+   "truth": 14161,
+   "oa_id": "W4294214781",
+   "year": 1997,
+   "est_at_cutoff": 17846
+  },
+  "classification of surgical complications a new proposal with evaluation in a cohort of 6336 patients and results of a survey": {
+   "stratum": 3,
+   "field": "Medicine",
+   "page_size": 42,
+   "n_oa": 24798,
+   "n_ep": 20174,
+   "truth": 22886,
+   "oa_id": "W2096998881",
+   "year": 2004,
+   "est_at_cutoff": 26197
+  },
+  "cortical surface based analysis ii inflation flattening and a surface based coordinate system": {
+   "stratum": 0,
+   "field": "Computer Science",
+   "page_size": 10,
+   "n_oa": 5285,
+   "n_ep": 4614,
+   "truth": 5294,
+   "oa_id": "W2113319997",
+   "year": 1999,
+   "est_at_cutoff": 5866
+  },
+  "normalization of real time quantitative reverse transcription pcr data a model based variance estimation approach to identify genes suited for normalization applied to bladder and colon cancer data sets": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 10,
+   "n_oa": 6097,
+   "n_ep": 4746,
+   "truth": 5594,
+   "oa_id": "W2105423509",
+   "year": 2004,
+   "est_at_cutoff": 6786
+  },
+  "blast architecture and applications": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 23,
+   "n_oa": 13054,
+   "n_ep": 10932,
+   "truth": 13204,
+   "oa_id": "W2142678478",
+   "year": 2009,
+   "est_at_cutoff": 14161
+  },
+  "fast and accurate short read alignment with burrows wheeler transform": {
+   "stratum": 3,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 59,
+   "n_oa": 35156,
+   "n_ep": 28095,
+   "truth": 35550,
+   "oa_id": "W2103441770",
+   "year": 2009,
+   "est_at_cutoff": 38299
+  },
+  "twelve years of samtools and bcftools": {
+   "stratum": 0,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 6,
+   "n_oa": 3141,
+   "n_ep": 3136,
+   "truth": 3603,
+   "oa_id": "W3131055609",
+   "year": 2021,
+   "est_at_cutoff": 3439
+  },
+  "a simple statistical parameter for use in evaluation and validation of high throughput screening assays": {
+   "stratum": 1,
+   "field": "Pharmacology, Toxicology and Pharmaceutics",
+   "page_size": 11,
+   "n_oa": 6014,
+   "n_ep": 5050,
+   "truth": 5810,
+   "oa_id": "W1991001144",
+   "year": 1999,
+   "est_at_cutoff": 6617
+  },
+  "the genetics of caenorhabditis elegans": {
+   "stratum": 2,
+   "field": "Neuroscience",
+   "page_size": 23,
+   "n_oa": 13378,
+   "n_ep": 10905,
+   "truth": 12386,
+   "oa_id": "W1944127002",
+   "year": 1974,
+   "est_at_cutoff": 14872
+  },
+  "research electronic data capture redcap a metadata driven methodology and workflow process for providing translational research informatics support": {
+   "stratum": 3,
+   "field": "Computer Science",
+   "page_size": 55,
+   "n_oa": 31405,
+   "n_ep": 27621,
+   "truth": 30665,
+   "oa_id": "W2093274439",
+   "year": 2008,
+   "est_at_cutoff": 32897
+  },
+  "eq sd a measure of health status from the euroqol group": {
+   "stratum": 0,
+   "field": "Economics, Econometrics and Finance",
+   "page_size": 7,
+   "n_oa": 4172,
+   "n_ep": 3458,
+   "truth": 3933,
+   "oa_id": "W2153836018",
+   "year": 2001,
+   "est_at_cutoff": 4697
+  },
+  "prokka rapid prokaryotic genome annotation": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 19,
+   "n_oa": 10553,
+   "n_ep": 9498,
+   "truth": 10849,
+   "oa_id": "W2096093282",
+   "year": 2014,
+   "est_at_cutoff": 11385
+  },
+  "investigation of the freely available easy to use software ezr for medical statistics": {
+   "stratum": 2,
+   "field": "Mathematics",
+   "page_size": 21,
+   "n_oa": 12079,
+   "n_ep": 9731,
+   "truth": 11379,
+   "oa_id": "W2121960517",
+   "year": 2012,
+   "est_at_cutoff": 12435
+  },
+  "systematic and integrative analysis of large gene lists using david bioinformatics resources": {
+   "stratum": 3,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 52,
+   "n_oa": 30006,
+   "n_ep": 26211,
+   "truth": 28903,
+   "oa_id": "W2158217645",
+   "year": 2008,
+   "est_at_cutoff": 32600
+  },
+  "animal research reporting in vivo experiments the arrive guidelines": {
+   "stratum": 0,
+   "field": "Veterinary",
+   "page_size": 6,
+   "n_oa": 3211,
+   "n_ep": 2917,
+   "truth": 3050,
+   "oa_id": "W1593555249",
+   "year": 2010,
+   "est_at_cutoff": 3331
+  },
+  "reciprocal developmental pathways for the generation of pathogenic effector th17 and regulatory t cells": {
+   "stratum": 1,
+   "field": "Immunology and Microbiology",
+   "page_size": 11,
+   "n_oa": 6396,
+   "n_ep": 5083,
+   "truth": 5739,
+   "oa_id": "W2155779547",
+   "year": 2006,
+   "est_at_cutoff": 7301
+  },
+  "rob 2 a revised tool for assessing risk of bias in randomised trials": {
+   "stratum": 2,
+   "field": "Decision Sciences",
+   "page_size": 19,
+   "n_oa": 11545,
+   "n_ep": 8987,
+   "truth": 30260,
+   "oa_id": "W2970684805",
+   "year": 2019,
+   "est_at_cutoff": 12145
+  },
+  "meta analysis in clinical trials": {
+   "stratum": 3,
+   "field": "Decision Sciences",
+   "page_size": 56,
+   "n_oa": 32631,
+   "n_ep": 27468,
+   "truth": 31505,
+   "oa_id": "W2107328434",
+   "year": 1986,
+   "est_at_cutoff": 34448
+  },
+  "what s the relative risk a method of correcting the odds ratio in cohort studies of common outcomes": {
+   "stratum": 0,
+   "field": "Mathematics",
+   "page_size": 6,
+   "n_oa": 3406,
+   "n_ep": 2754,
+   "truth": 3258,
+   "oa_id": "W1992332433",
+   "year": 1998,
+   "est_at_cutoff": 3730
+  },
+  "quantitative analysis of dose effect relationships the combined effects of multiple drugs or enzyme inhibitors": {
+   "stratum": 1,
+   "field": "Pharmacology, Toxicology and Pharmaceutics",
+   "page_size": 11,
+   "n_oa": 6169,
+   "n_ep": 5239,
+   "truth": 6022,
+   "oa_id": "W2077945404",
+   "year": 1984,
+   "est_at_cutoff": 6777
+  },
+  "automated anatomical labeling of activations in spm using a macroscopic anatomical parcellation of the mni mri single subject brain": {
+   "stratum": 2,
+   "field": "Neuroscience",
+   "page_size": 23,
+   "n_oa": 13535,
+   "n_ep": 11488,
+   "truth": 13356,
+   "oa_id": "W2058046532",
+   "year": 2002,
+   "est_at_cutoff": 14615
+  },
+  "the cochrane collaboration s tool for assessing risk of bias in randomised trials": {
+   "stratum": 3,
+   "field": "Decision Sciences",
+   "page_size": 41,
+   "n_oa": 23960,
+   "n_ep": 19903,
+   "truth": 30260,
+   "oa_id": "W2098923148",
+   "year": 2011,
+   "est_at_cutoff": 25445
+  },
+  "dose translation from animal to human studies revisited": {
+   "stratum": 0,
+   "field": "Veterinary",
+   "page_size": 9,
+   "n_oa": 4920,
+   "n_ep": 4001,
+   "truth": 4566,
+   "oa_id": "W2121836743",
+   "year": 2007,
+   "est_at_cutoff": 5322
+  },
+  "adapting a clinical comorbidity index for use with icd 9 cm administrative databases": {
+   "stratum": 1,
+   "field": "Health Professions",
+   "page_size": 16,
+   "n_oa": 9144,
+   "n_ep": 8015,
+   "truth": 8817,
+   "oa_id": "W2129168200",
+   "year": 1992,
+   "est_at_cutoff": 9587
+  },
+  "model based analysis of chip seq macs": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 21,
+   "n_oa": 11723,
+   "n_ep": 11137,
+   "truth": 12539,
+   "oa_id": "W2171808845",
+   "year": 2008,
+   "est_at_cutoff": 12619
+  },
+  "star ultrafast universal rna seq aligner": {
+   "stratum": 3,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 52,
+   "n_oa": 28224,
+   "n_ep": 27441,
+   "truth": 31389,
+   "oa_id": "W2169456326",
+   "year": 2012,
+   "est_at_cutoff": 30382
+  },
+  "thresholding of statistical maps in functional neuroimaging using the false discovery rate": {
+   "stratum": 0,
+   "field": "Neuroscience",
+   "page_size": 8,
+   "n_oa": 4437,
+   "n_ep": 3686,
+   "truth": 4231,
+   "oa_id": "W2163274894",
+   "year": 2002,
+   "est_at_cutoff": 4933
+  },
+  "the human brain is intrinsically organized into dynamic anticorrelated functional networks": {
+   "stratum": 1,
+   "field": "Neuroscience",
+   "page_size": 13,
+   "n_oa": 7325,
+   "n_ep": 5970,
+   "truth": 7073,
+   "oa_id": "W1760829075",
+   "year": 2005,
+   "est_at_cutoff": 8179
+  },
+  "iq tree a fast and effective stochastic algorithm for estimating maximum likelihood phylogenies": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 24,
+   "n_oa": 14220,
+   "n_ep": 11263,
+   "truth": 14836,
+   "oa_id": "W2111647009",
+   "year": 2014,
+   "est_at_cutoff": 14852
+  },
+  "quantifying heterogeneity in a meta analysis": {
+   "stratum": 3,
+   "field": "Decision Sciences",
+   "page_size": 46,
+   "n_oa": 27375,
+   "n_ep": 21996,
+   "truth": 26392,
+   "oa_id": "W2126930838",
+   "year": 2002,
+   "est_at_cutoff": 28882
+  },
+  "restoring function in exhausted cd8 t cells during chronic viral infection": {
+   "stratum": 0,
+   "field": "Immunology and Microbiology",
+   "page_size": 6,
+   "n_oa": 3513,
+   "n_ep": 2874,
+   "truth": 3214,
+   "oa_id": "W2097855813",
+   "year": 2005,
+   "est_at_cutoff": 3893
+  },
+  "a map of human genome variation from population scale sequencing": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 12,
+   "n_oa": 7206,
+   "n_ep": 5667,
+   "truth": 6785,
+   "oa_id": "W2171777347",
+   "year": 2010,
+   "est_at_cutoff": 8261
+  },
+  "grade an emerging consensus on rating quality of evidence and strength of recommendations": {
+   "stratum": 2,
+   "field": "Medicine",
+   "page_size": 24,
+   "n_oa": 14040,
+   "n_ep": 11336,
+   "truth": 13238,
+   "oa_id": "W2165010366",
+   "year": 2008,
+   "est_at_cutoff": 15113
+  },
+  "bias in meta analysis detected by a simple graphical test": {
+   "stratum": 3,
+   "field": "Decision Sciences",
+   "page_size": 68,
+   "n_oa": 41000,
+   "n_ep": 32985,
+   "truth": 39585,
+   "oa_id": "W2157823046",
+   "year": 1997,
+   "est_at_cutoff": 43063
+  },
+  "genome wide insertional mutagenesis of arabidopsis thaliana": {
+   "stratum": 0,
+   "field": "Agricultural and Biological Sciences",
+   "page_size": 9,
+   "n_oa": 4811,
+   "n_ep": 3976,
+   "truth": 4423,
+   "oa_id": "W2098115340",
+   "year": 2003,
+   "est_at_cutoff": 5526
+  },
+  "neutrophil extracellular traps kill bacteria": {
+   "stratum": 1,
+   "field": "Immunology and Microbiology",
+   "page_size": 13,
+   "n_oa": 7921,
+   "n_ep": 6207,
+   "truth": 7018,
+   "oa_id": "W2104934425",
+   "year": 2004,
+   "est_at_cutoff": 8991
+  },
+  "wgcna an r package for weighted correlation network analysis": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 25,
+   "n_oa": 14593,
+   "n_ep": 12636,
+   "truth": 14435,
+   "oa_id": "W1966327575",
+   "year": 2008,
+   "est_at_cutoff": 15329
+  },
+  "gene ontology tool for the unification of biology": {
+   "stratum": 3,
+   "field": "Medicine",
+   "page_size": 54,
+   "n_oa": 33139,
+   "n_ep": 25563,
+   "truth": 30984,
+   "oa_id": "W2103017472",
+   "year": 2000,
+   "est_at_cutoff": 37312
+  },
+  "a simple practice guide for dose conversion between animals and human": {
+   "stratum": 0,
+   "field": "Veterinary",
+   "page_size": 6,
+   "n_oa": 3526,
+   "n_ep": 2809,
+   "truth": 3185,
+   "oa_id": "W2290466312",
+   "year": 2016,
+   "est_at_cutoff": 3734
+  },
+  "coding algorithms for defining comorbidities in icd 9 cm and icd 10 administrative data": {
+   "stratum": 1,
+   "field": "Health Professions",
+   "page_size": 14,
+   "n_oa": 8000,
+   "n_ep": 7065,
+   "truth": 7720,
+   "oa_id": "W2061326496",
+   "year": 2005,
+   "est_at_cutoff": 8385
+  },
+  "maxquant enables high peptide identification rates individualized p p b range mass accuracies and proteome wide protein quantification": {
+   "stratum": 2,
+   "field": "Chemistry",
+   "page_size": 21,
+   "n_oa": 11577,
+   "n_ep": 10505,
+   "truth": 11670,
+   "oa_id": "W2080752012",
+   "year": 2008,
+   "est_at_cutoff": 12587
+  },
+  "homeostasis model assessment insulin resistance and cell function from fasting plasma glucose and insulin concentrations in man": {
+   "stratum": 3,
+   "field": "Medicine",
+   "page_size": 47,
+   "n_oa": 28357,
+   "n_ep": 22352,
+   "truth": 26188,
+   "oa_id": "W2160234571",
+   "year": 1985,
+   "est_at_cutoff": 31471
+  },
+  "cyclic gmp amp synthase is a cytosolic dna sensor that activates the type i interferon pathway": {
+   "stratum": 0,
+   "field": "Immunology and Microbiology",
+   "page_size": 6,
+   "n_oa": 3267,
+   "n_ep": 2861,
+   "truth": 3063,
+   "oa_id": "W2099610218",
+   "year": 2012,
+   "est_at_cutoff": 3527
+  },
+  "improved prediction of signal peptides signalp 3 0": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 11,
+   "n_oa": 6110,
+   "n_ep": 5021,
+   "truth": 5730,
+   "oa_id": "W2161746138",
+   "year": 2004,
+   "est_at_cutoff": 6849
+  },
+  "operating characteristics of a rank correlation test for publication bias": {
+   "stratum": 2,
+   "field": "Decision Sciences",
+   "page_size": 23,
+   "n_oa": 13372,
+   "n_ep": 11322,
+   "truth": 12026,
+   "oa_id": "W1964435302",
+   "year": 1994,
+   "est_at_cutoff": 13983
+  },
+  "ucsf chimera a visualization system for exploratory research and analysis": {
+   "stratum": 3,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 59,
+   "n_oa": 35118,
+   "n_ep": 28928,
+   "truth": 34774,
+   "oa_id": "W2132629607",
+   "year": 2004,
+   "est_at_cutoff": 37451
+  },
+  "strengthening the reporting of observational studies in epidemiology strobe statement guidelines for reporting observational studies": {
+   "stratum": 0,
+   "field": "Decision Sciences",
+   "page_size": 9,
+   "n_oa": 4814,
+   "n_ep": 4116,
+   "truth": 35577,
+   "oa_id": "W3022423927",
+   "year": 2007,
+   "est_at_cutoff": 5107
+  },
+  "electrostatics of nanosystems application to microtubules and the ribosome": {
+   "stratum": 1,
+   "field": "Chemistry",
+   "page_size": 12,
+   "n_oa": 6700,
+   "n_ep": 5467,
+   "truth": 6366,
+   "oa_id": "W2029582401",
+   "year": 2001,
+   "est_at_cutoff": 7203
+  },
+  "cancer statistics 2013": {
+   "stratum": 2,
+   "field": "Medicine",
+   "page_size": 20,
+   "n_oa": 11918,
+   "n_ep": 9583,
+   "truth": 11099,
+   "oa_id": "W2161817637",
+   "year": 2013,
+   "est_at_cutoff": 13160
+  },
+  "the sequence alignment map format and samtools": {
+   "stratum": 3,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 74,
+   "n_oa": 42116,
+   "n_ep": 38005,
+   "truth": 44383,
+   "oa_id": "W2108234281",
+   "year": 2009,
+   "est_at_cutoff": 45974
+  },
+  "consort 2010 statement updated guidelines for reporting parallel group randomized trials": {
+   "stratum": 0,
+   "field": "Decision Sciences",
+   "page_size": 5,
+   "n_oa": 2803,
+   "n_ep": 2248,
+   "truth": 2676,
+   "oa_id": "W2049103906",
+   "year": 2010,
+   "est_at_cutoff": 3047
+  },
+  "the molecular signatures database hallmark gene set collection": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 12,
+   "n_oa": 6192,
+   "n_ep": 6072,
+   "truth": 6699,
+   "oa_id": "W2214074259",
+   "year": 2015,
+   "est_at_cutoff": 6512
+  },
+  "bioconductor open software development for computational biology and bioinformatics": {
+   "stratum": 2,
+   "field": "Decision Sciences",
+   "page_size": 19,
+   "n_oa": 11049,
+   "n_ep": 9204,
+   "truth": 10256,
+   "oa_id": "W2160697532",
+   "year": 2004,
+   "est_at_cutoff": 12495
+  },
+  "fiji an open source platform for biological image analysis": {
+   "stratum": 3,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 70,
+   "n_oa": 41735,
+   "n_ep": 34390,
+   "truth": 43416,
+   "oa_id": "W2167279371",
+   "year": 2012,
+   "est_at_cutoff": 45526
+  },
+  "macrophage activation and polarization nomenclature and experimental guidelines": {
+   "stratum": 0,
+   "field": "Immunology and Microbiology",
+   "page_size": 8,
+   "n_oa": 4573,
+   "n_ep": 3841,
+   "truth": 4156,
+   "oa_id": "W2159560463",
+   "year": 2014,
+   "est_at_cutoff": 4985
+  },
+  "improved optimization for the robust and accurate linear registration and motion correction of brain images": {
+   "stratum": 1,
+   "field": "Computer Science",
+   "page_size": 17,
+   "n_oa": 9466,
+   "n_ep": 8375,
+   "truth": 7713,
+   "oa_id": "W2052644075",
+   "year": 2002,
+   "est_at_cutoff": 10612
+  },
+  "transcript assembly and quantification by rna seq reveals unannotated transcripts and isoform switching during cell differentiation": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 22,
+   "n_oa": 12712,
+   "n_ep": 10730,
+   "truth": 12375,
+   "oa_id": "W2141458291",
+   "year": 2010,
+   "est_at_cutoff": 13749
+  },
+  "a new mathematical model for relative quantification in real time rt pcr": {
+   "stratum": 3,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 49,
+   "n_oa": 29661,
+   "n_ep": 23602,
+   "truth": 27123,
+   "oa_id": "W2108244474",
+   "year": 2001,
+   "est_at_cutoff": 33944
+  },
+  "practical methods for incorporating summary time to event data into meta analysis": {
+   "stratum": 0,
+   "field": "Decision Sciences",
+   "page_size": 9,
+   "n_oa": 4844,
+   "n_ep": 4179,
+   "truth": 4733,
+   "oa_id": "W2088095316",
+   "year": 2007,
+   "est_at_cutoff": 4936
+  },
+  "a modified poisson regression approach to prospective studies with binary data": {
+   "stratum": 1,
+   "field": "Mathematics",
+   "page_size": 13,
+   "n_oa": 6966,
+   "n_ep": 6230,
+   "truth": 6710,
+   "oa_id": "W2112669742",
+   "year": 2004,
+   "est_at_cutoff": 7436
+  },
+  "nmrpipe a multidimensional spectral processing system based on unix pipes": {
+   "stratum": 2,
+   "field": "Chemistry",
+   "page_size": 23,
+   "n_oa": 13142,
+   "n_ep": 11567,
+   "truth": 13786,
+   "oa_id": "W2169821755",
+   "year": 1995,
+   "est_at_cutoff": 14040
+  },
+  "trimmomatic a flexible trimmer for illumina sequence data": {
+   "stratum": 3,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 68,
+   "n_oa": 38983,
+   "n_ep": 34141,
+   "truth": 40364,
+   "oa_id": "W2131271579",
+   "year": 2014,
+   "est_at_cutoff": 42038
+  },
+  "tissue microarrays for high throughput molecular profiling of tumor specimens": {
+   "stratum": 0,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 6,
+   "n_oa": 3652,
+   "n_ep": 2852,
+   "truth": 3394,
+   "oa_id": "W2087810003",
+   "year": 1998,
+   "est_at_cutoff": 4306
+  },
+  "estimating the mean and variance from the median range and the size of a sample": {
+   "stratum": 1,
+   "field": "Decision Sciences",
+   "page_size": 12,
+   "n_oa": 6711,
+   "n_ep": 5653,
+   "truth": 6274,
+   "oa_id": "W1537972189",
+   "year": 2005,
+   "est_at_cutoff": 6963
+  },
+  "molprobity all atom structure validation for macromolecular crystallography": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 21,
+   "n_oa": 11824,
+   "n_ep": 10569,
+   "truth": 11882,
+   "oa_id": "W2154714625",
+   "year": 2009,
+   "est_at_cutoff": 12342
+  },
+  "cytoscape a software environment for integrated models of biomolecular interaction networks": {
+   "stratum": 3,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 57,
+   "n_oa": 33534,
+   "n_ep": 27652,
+   "truth": 32322,
+   "oa_id": "W2159675211",
+   "year": 2003,
+   "est_at_cutoff": 35785
+  },
+  "nmr view a computer program for the visualization and analysis of nmr data": {
+   "stratum": 0,
+   "field": "Chemistry",
+   "page_size": 6,
+   "n_oa": 2956,
+   "n_ep": 2588,
+   "truth": 2822,
+   "oa_id": "W2082176639",
+   "year": 1994,
+   "est_at_cutoff": 3184
+  },
+  "enzymatic assembly of dna molecules up to several hundred kilobases": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 13,
+   "n_oa": 7306,
+   "n_ep": 6454,
+   "truth": 7481,
+   "oa_id": "W1971439989",
+   "year": 2009,
+   "est_at_cutoff": 8343
+  },
+  "clusterprofiler an r package for comparing biological themes among gene clusters": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 32,
+   "n_oa": 17911,
+   "n_ep": 16437,
+   "truth": 17986,
+   "oa_id": "W2035618305",
+   "year": 2012,
+   "est_at_cutoff": 18538
+  },
+  "coot model building tools for molecular graphics": {
+   "stratum": 3,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 47,
+   "n_oa": 26609,
+   "n_ep": 23885,
+   "truth": 26367,
+   "oa_id": "W2144081223",
+   "year": 2004,
+   "est_at_cutoff": 27977
+  },
+  "the regulation of rabbit skeletal muscle contraction": {
+   "stratum": 0,
+   "field": "Medicine",
+   "page_size": 8,
+   "n_oa": 4168,
+   "n_ep": 3484,
+   "truth": 3323,
+   "oa_id": "W1538692246",
+   "year": 1971,
+   "est_at_cutoff": 4347
+  },
+  "universal sample preparation method for proteome analysis": {
+   "stratum": 1,
+   "field": "Chemistry",
+   "page_size": 11,
+   "n_oa": 6207,
+   "n_ep": 5328,
+   "truth": 6057,
+   "oa_id": "W2037199116",
+   "year": 2009,
+   "est_at_cutoff": 6688
+  },
+  "comparing the areas under two or more correlated receiver operating characteristic curves a nonparametric approach": {
+   "stratum": 2,
+   "field": "Computer Science",
+   "page_size": 29,
+   "n_oa": 16878,
+   "n_ep": 13841,
+   "truth": 15242,
+   "oa_id": "W2328176404",
+   "year": 1988,
+   "est_at_cutoff": 17996
+  },
+  "fast gapped read alignment with bowtie 2": {
+   "stratum": 3,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 63,
+   "n_oa": 35855,
+   "n_ep": 31939,
+   "truth": 37212,
+   "oa_id": "W2170551349",
+   "year": 2012,
+   "est_at_cutoff": 38628
+  },
+  "modeling valuations for euroqol health states": {
+   "stratum": 0,
+   "field": "Economics, Econometrics and Finance",
+   "page_size": 7,
+   "n_oa": 3948,
+   "n_ep": 3291,
+   "truth": 3700,
+   "oa_id": "W1994222210",
+   "year": 1997,
+   "est_at_cutoff": 4553
+  },
+  "robins i a tool for assessing risk of bias in non randomised studies of interventions": {
+   "stratum": 1,
+   "field": "Decision Sciences",
+   "page_size": 16,
+   "n_oa": 9305,
+   "n_ep": 7362,
+   "truth": 8344,
+   "oa_id": "W2531269403",
+   "year": 2016,
+   "est_at_cutoff": 9820
+  },
+  "the american rheumatism association 1987 revised criteria for the classification of rheumatoid arthritis": {
+   "stratum": 2,
+   "field": "Medicine",
+   "page_size": 30,
+   "n_oa": 17935,
+   "n_ep": 14021,
+   "truth": 16898,
+   "oa_id": "W2152348310",
+   "year": 1988,
+   "est_at_cutoff": 20061
+  },
+  "moderated estimation of fold change and dispersion for rna seq data with deseq2": {
+   "stratum": 3,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 87,
+   "n_oa": 48936,
+   "n_ep": 44790,
+   "truth": 50970,
+   "oa_id": "W2179438025",
+   "year": 2014,
+   "est_at_cutoff": 52356
+  },
+  "gatewaytm vectors for agrobacterium mediated plant transformation": {
+   "stratum": 0,
+   "field": "Agricultural and Biological Sciences",
+   "page_size": 6,
+   "n_oa": 3326,
+   "n_ep": 2755,
+   "truth": 3079,
+   "oa_id": "W2060687391",
+   "year": 2002,
+   "est_at_cutoff": 3782
+  },
+  "statistical significance for genomewide studies": {
+   "stratum": 1,
+   "field": "Mathematics",
+   "page_size": 14,
+   "n_oa": 8341,
+   "n_ep": 6830,
+   "truth": 7895,
+   "oa_id": "W1964895626",
+   "year": 2003,
+   "est_at_cutoff": 9318
+  },
+  "differential expression analysis for sequence count data": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 23,
+   "n_oa": 13107,
+   "n_ep": 10874,
+   "truth": 12427,
+   "oa_id": "W2152239989",
+   "year": 2010,
+   "est_at_cutoff": 14369
+  },
+  "the embl ebi search and sequence analysis tools apis in 2019": {
+   "stratum": 0,
+   "field": "Decision Sciences",
+   "page_size": 6,
+   "n_oa": 3450,
+   "n_ep": 3002,
+   "truth": 3623,
+   "oa_id": "W2938574745",
+   "year": 2019,
+   "est_at_cutoff": 3791
+  },
+  "integrating single cell transcriptomic data across different conditions technologies and species": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 13,
+   "n_oa": 6956,
+   "n_ep": 6848,
+   "truth": 8096,
+   "oa_id": "W2794480084",
+   "year": 2018,
+   "est_at_cutoff": 7260
+  },
+  "a new generation of ca2 indicators with greatly improved fluorescence properties": {
+   "stratum": 2,
+   "field": "Chemistry",
+   "page_size": 34,
+   "n_oa": 20441,
+   "n_ep": 16026,
+   "truth": 17130,
+   "oa_id": "W2141260882",
+   "year": 1985,
+   "est_at_cutoff": 21879
+  },
+  "the danish national patient register": {
+   "stratum": 0,
+   "field": "Health Professions",
+   "page_size": 6,
+   "n_oa": 3215,
+   "n_ep": 2906,
+   "truth": 3185,
+   "oa_id": "W2102924526",
+   "year": 2011,
+   "est_at_cutoff": 3297
+  },
+  "mass spectrometric sequencing of proteins from silver stained polyacrylamide gels": {
+   "stratum": 1,
+   "field": "Chemistry",
+   "page_size": 14,
+   "n_oa": 8277,
+   "n_ep": 6763,
+   "truth": 7943,
+   "oa_id": "W2078594804",
+   "year": 1996,
+   "est_at_cutoff": 9362
+  },
+  "bedtools a flexible suite of utilities for comparing genomic features": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 30,
+   "n_oa": 16528,
+   "n_ep": 15791,
+   "truth": 18399,
+   "oa_id": "W2102619694",
+   "year": 2010,
+   "est_at_cutoff": 18015
+  },
+  "drug combination studies and their synergy quantification using the chou talalay method": {
+   "stratum": 0,
+   "field": "Pharmacology, Toxicology and Pharmaceutics",
+   "page_size": 8,
+   "n_oa": 4307,
+   "n_ep": 3668,
+   "truth": 4018,
+   "oa_id": "W2096439168",
+   "year": 2010,
+   "est_at_cutoff": 4669
+  },
+  "the genotype tissue expression gtex project": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 11,
+   "n_oa": 5934,
+   "n_ep": 5426,
+   "truth": 6253,
+   "oa_id": "W1585895556",
+   "year": 2013,
+   "est_at_cutoff": 6387
+  },
+  "the positive and negative syndrome scale panss for schizophrenia": {
+   "stratum": 2,
+   "field": "Medicine",
+   "page_size": 30,
+   "n_oa": 17992,
+   "n_ep": 13995,
+   "truth": 16991,
+   "oa_id": "W2140606211",
+   "year": 1987,
+   "est_at_cutoff": 19933
+  },
+  "espript analysis of multiple sequence alignments in postscript": {
+   "stratum": 0,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 5,
+   "n_oa": 2828,
+   "n_ep": 2371,
+   "truth": 2623,
+   "oa_id": "W1985629904",
+   "year": 1999,
+   "est_at_cutoff": 3044
+  },
+  "antiinflammatory therapy with canakinumab for atherosclerotic disease": {
+   "stratum": 1,
+   "field": "Immunology and Microbiology",
+   "page_size": 11,
+   "n_oa": 6226,
+   "n_ep": 5135,
+   "truth": 5795,
+   "oa_id": "W2748400555",
+   "year": 2017,
+   "est_at_cutoff": 6554
+  },
+  "an integrated encyclopedia of dna elements in the human genome": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 25,
+   "n_oa": 14225,
+   "n_ep": 12234,
+   "truth": 14613,
+   "oa_id": "W2259938310",
+   "year": 2012,
+   "est_at_cutoff": 15648
+  },
+  "the 16 item quick inventory of depressive symptomatology qids clinician rating qids c and self report qids sr a psychometric evaluation in patients with chronic major depression": {
+   "stratum": 0,
+   "field": "Psychology",
+   "page_size": 5,
+   "n_oa": 2983,
+   "n_ep": 2350,
+   "truth": 2850,
+   "oa_id": "W1970133878",
+   "year": 2003,
+   "est_at_cutoff": 3247
+  },
+  "critical evaluation of the newcastle ottawa scale for the assessment of the quality of nonrandomized studies in meta analyses": {
+   "stratum": 1,
+   "field": "Decision Sciences",
+   "page_size": 20,
+   "n_oa": 11427,
+   "n_ep": 10288,
+   "truth": 10757,
+   "oa_id": "W2116475791",
+   "year": 2010,
+   "est_at_cutoff": 11740
+  },
+  "full length transcriptome assembly from rna seq data without a reference genome": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 26,
+   "n_oa": 15645,
+   "n_ep": 12498,
+   "truth": 15469,
+   "oa_id": "W2126419817",
+   "year": 2011,
+   "est_at_cutoff": 16754
+  },
+  "andromeda a peptide search engine integrated into the maxquant environment": {
+   "stratum": 0,
+   "field": "Chemistry",
+   "page_size": 8,
+   "n_oa": 4438,
+   "n_ep": 3989,
+   "truth": 4453,
+   "oa_id": "W2036321220",
+   "year": 2011,
+   "est_at_cutoff": 4818
+  },
+  "quast quality assessment tool for genome assemblies": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 11,
+   "n_oa": 5893,
+   "n_ep": 5266,
+   "truth": 6033,
+   "oa_id": "W2107772251",
+   "year": 2013,
+   "est_at_cutoff": 6503
+  },
+  "cancer statistics in china 2015": {
+   "stratum": 2,
+   "field": "Medicine",
+   "page_size": 25,
+   "n_oa": 14481,
+   "n_ep": 12423,
+   "truth": 13545,
+   "oa_id": "W2272984102",
+   "year": 2016,
+   "est_at_cutoff": 14923
+  },
+  "qbase relative quantification framework and software for management and automated analysis of real time quantitative pcr data": {
+   "stratum": 0,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 6,
+   "n_oa": 3518,
+   "n_ep": 2843,
+   "truth": 3293,
+   "oa_id": "W2138581811",
+   "year": 2007,
+   "est_at_cutoff": 4078
+  },
+  "dissociable intrinsic connectivity networks for salience processing and executive control": {
+   "stratum": 1,
+   "field": "Neuroscience",
+   "page_size": 10,
+   "n_oa": 5932,
+   "n_ep": 4942,
+   "truth": 5740,
+   "oa_id": "W2116658855",
+   "year": 2007,
+   "est_at_cutoff": 6555
+  },
+  "a comprehensive set of sequence analysis programs for the vax": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 24,
+   "n_oa": 13987,
+   "n_ep": 11197,
+   "truth": 14448,
+   "oa_id": "W2009310436",
+   "year": 1984,
+   "est_at_cutoff": 14667
+  },
+  "the danish civil registration system": {
+   "stratum": 0,
+   "field": "Health Professions",
+   "page_size": 6,
+   "n_oa": 3229,
+   "n_ep": 2860,
+   "truth": 3191,
+   "oa_id": "W2102420102",
+   "year": 2011,
+   "est_at_cutoff": 3303
+  },
+  "the redcap consortium building an international community of software platform partners": {
+   "stratum": 1,
+   "field": "Computer Science",
+   "page_size": 18,
+   "n_oa": 10128,
+   "n_ep": 8916,
+   "truth": 9868,
+   "oa_id": "W2944434778",
+   "year": 2019,
+   "est_at_cutoff": 10610
+  },
+  "rsem accurate transcript quantification from rna seq data with or without a reference genome": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 25,
+   "n_oa": 14313,
+   "n_ep": 12276,
+   "truth": 14236,
+   "oa_id": "W1999574084",
+   "year": 2011,
+   "est_at_cutoff": 15220
+  },
+  "unicycler resolving bacterial genome assemblies from short and long sequencing reads": {
+   "stratum": 0,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 8,
+   "n_oa": 4368,
+   "n_ep": 4018,
+   "truth": 4491,
+   "oa_id": "W2952167528",
+   "year": 2017,
+   "est_at_cutoff": 4619
+  },
+  "unified segmentation": {
+   "stratum": 1,
+   "field": "Computer Science",
+   "page_size": 12,
+   "n_oa": 6628,
+   "n_ep": 5653,
+   "truth": 6503,
+   "oa_id": "W4230920194",
+   "year": 2005,
+   "est_at_cutoff": 7244
+  },
+  "ultrafast and memory efficient alignment of short dna sequences to the human genome": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 32,
+   "n_oa": 18343,
+   "n_ep": 15541,
+   "truth": 18013,
+   "oa_id": "W2124985265",
+   "year": 2009,
+   "est_at_cutoff": 20374
+  },
+  "the perseus computational platform for comprehensive analysis of prote omics data": {
+   "stratum": 0,
+   "field": "Chemistry",
+   "page_size": 10,
+   "n_oa": 5058,
+   "n_ep": 4764,
+   "truth": 5354,
+   "oa_id": "W2463195069",
+   "year": 2016,
+   "est_at_cutoff": 5448
+  },
+  "fast robust automated brain extraction": {
+   "stratum": 1,
+   "field": "Computer Science",
+   "page_size": 16,
+   "n_oa": 9018,
+   "n_ep": 7518,
+   "truth": 8676,
+   "oa_id": "W2071881327",
+   "year": 2002,
+   "est_at_cutoff": 10193
+  },
+  "the european organization for research and treatment of cancer qlq c30 a quality of life instrument for use in international clinical trials in oncology": {
+   "stratum": 2,
+   "field": "Medicine",
+   "page_size": 21,
+   "n_oa": 12742,
+   "n_ep": 9889,
+   "truth": 11613,
+   "oa_id": "W2167571044",
+   "year": 1993,
+   "est_at_cutoff": 14365
+  },
+  "succinate is an inflammatory signal that induces il 1 through hif 1": {
+   "stratum": 0,
+   "field": "Immunology and Microbiology",
+   "page_size": 5,
+   "n_oa": 2782,
+   "n_ep": 2406,
+   "truth": 2615,
+   "oa_id": "W2089532303",
+   "year": 2013,
+   "est_at_cutoff": 3010
+  },
+  "nivolumab versus docetaxel in advanced nonsquamous non small cell lung cancer": {
+   "stratum": 1,
+   "field": "Medicine",
+   "page_size": 14,
+   "n_oa": 7965,
+   "n_ep": 6557,
+   "truth": 7467,
+   "oa_id": "W2104347254",
+   "year": 2015,
+   "est_at_cutoff": 8324
+  },
+  "comparative protein modelling by satisfaction of spatial restraints": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 20,
+   "n_oa": 11722,
+   "n_ep": 9697,
+   "truth": 11234,
+   "oa_id": "W2065283382",
+   "year": 1993,
+   "est_at_cutoff": 12735
+  },
+  "a multi modal parcellation of human cerebral cortex": {
+   "stratum": 0,
+   "field": "Neuroscience",
+   "page_size": 6,
+   "n_oa": 3089,
+   "n_ep": 2646,
+   "truth": 3419,
+   "oa_id": "W2499800833",
+   "year": 2016,
+   "est_at_cutoff": 3303
+  },
+  "fieldtrip open source software for advanced analysis of meg eeg and invasive electrophysiological data": {
+   "stratum": 1,
+   "field": "Neuroscience",
+   "page_size": 12,
+   "n_oa": 7015,
+   "n_ep": 5760,
+   "truth": 7246,
+   "oa_id": "W2166073443",
+   "year": 2010,
+   "est_at_cutoff": 7774
+  },
+  "cancer statistics 2014": {
+   "stratum": 2,
+   "field": "Medicine",
+   "page_size": 20,
+   "n_oa": 11623,
+   "n_ep": 9172,
+   "truth": 10744,
+   "oa_id": "W2169961966",
+   "year": 2014,
+   "est_at_cutoff": 12806
+  },
+  "protocol for micro purification enrichment pre fractionation and storage of peptides for proteomics using stagetips": {
+   "stratum": 0,
+   "field": "Chemistry",
+   "page_size": 6,
+   "n_oa": 3334,
+   "n_ep": 3007,
+   "truth": 3371,
+   "oa_id": "W1986656413",
+   "year": 2007,
+   "est_at_cutoff": 3631
+  },
+  "nonparametric statistical testing of eeg and meg data": {
+   "stratum": 1,
+   "field": "Neuroscience",
+   "page_size": 11,
+   "n_oa": 5784,
+   "n_ep": 5163,
+   "truth": 6255,
+   "oa_id": "W2135894974",
+   "year": 2007,
+   "est_at_cutoff": 6359
+  },
+  "improved methods for building protein models in electron density maps and the location of errors in these models": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 22,
+   "n_oa": 12578,
+   "n_ep": 10499,
+   "truth": 13185,
+   "oa_id": "W2013083986",
+   "year": 1991,
+   "est_at_cutoff": 13085
+  },
+  "decision curve analysis a novel method for evaluating prediction models": {
+   "stratum": 0,
+   "field": "Mathematics",
+   "page_size": 6,
+   "n_oa": 3198,
+   "n_ep": 2749,
+   "truth": 3026,
+   "oa_id": "W2045030989",
+   "year": 2006,
+   "est_at_cutoff": 3332
+  },
+  "a film detection method for tritium labelled proteins and nucleic acids in polyacrylamide gels": {
+   "stratum": 1,
+   "field": "Physics and Astronomy",
+   "page_size": 15,
+   "n_oa": 8588,
+   "n_ep": 6848,
+   "truth": 8619,
+   "oa_id": "W2034277598",
+   "year": 1974,
+   "est_at_cutoff": 8867
+  },
+  "new response evaluation criteria in solid tumours revised recist guideline version 1 1": {
+   "stratum": 2,
+   "field": "Medicine",
+   "page_size": 37,
+   "n_oa": 21819,
+   "n_ep": 18067,
+   "truth": 20227,
+   "oa_id": "W2019607817",
+   "year": 2008,
+   "est_at_cutoff": 23026
+  },
+  "lysine acetylation targets protein complexes and co regulates major cellular functions": {
+   "stratum": 0,
+   "field": "Chemistry",
+   "page_size": 7,
+   "n_oa": 3722,
+   "n_ep": 3026,
+   "truth": 3410,
+   "oa_id": "W2009826707",
+   "year": 2009,
+   "est_at_cutoff": 4124
+  },
+  "comprehensive integration of single cell data": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 14,
+   "n_oa": 7447,
+   "n_ep": 7696,
+   "truth": 8809,
+   "oa_id": "W2949177718",
+   "year": 2019,
+   "est_at_cutoff": 7795
+  },
+  "phenix a comprehensive python based system for macromolecular structure solution": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 35,
+   "n_oa": 19605,
+   "n_ep": 17473,
+   "truth": 19863,
+   "oa_id": "W2180229411",
+   "year": 2010,
+   "est_at_cutoff": 20494
+  },
+  "measurement of health status ascertaining the minimal clinically important difference": {
+   "stratum": 0,
+   "field": "Economics, Econometrics and Finance",
+   "page_size": 7,
+   "n_oa": 3950,
+   "n_ep": 3196,
+   "truth": 3725,
+   "oa_id": "W1583848026",
+   "year": 1989,
+   "est_at_cutoff": 4398
+  },
+  "genome engineering using the crispr cas9 system": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 15,
+   "n_oa": 8579,
+   "n_ep": 7439,
+   "truth": 8506,
+   "oa_id": "W1977709885",
+   "year": 2013,
+   "est_at_cutoff": 9633
+  },
+  "htseq a python framework to work with high throughput sequencing data": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 27,
+   "n_oa": 14992,
+   "n_ep": 13474,
+   "truth": 15208,
+   "oa_id": "W2134526812",
+   "year": 2014,
+   "est_at_cutoff": 16152
+  },
+  "macromolecular structure determination using x rays neutrons and electrons recent developments in phenix": {
+   "stratum": 0,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 6,
+   "n_oa": 3096,
+   "n_ep": 3222,
+   "truth": 3619,
+   "oa_id": "W2973457155",
+   "year": 2019,
+   "est_at_cutoff": 3214
+  },
+  "predicting the effects of coding non synonymous variants on protein function using the sift algorithm": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 10,
+   "n_oa": 5791,
+   "n_ep": 4982,
+   "truth": 5528,
+   "oa_id": "W1980740976",
+   "year": 2009,
+   "est_at_cutoff": 6364
+  },
+  "fast scalable generation of high quality protein multiple sequence alignments using clustal omega": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 20,
+   "n_oa": 11882,
+   "n_ep": 9890,
+   "truth": 11692,
+   "oa_id": "W2127322768",
+   "year": 2011,
+   "est_at_cutoff": 13088
+  },
+  "a transcriptome database for astrocytes neurons and oligodendrocytes a new resource for understanding brain development and function": {
+   "stratum": 0,
+   "field": "Neuroscience",
+   "page_size": 5,
+   "n_oa": 2763,
+   "n_ep": 2346,
+   "truth": 2583,
+   "oa_id": "W2124940469",
+   "year": 2008,
+   "est_at_cutoff": 3090
+  },
+  "comprehensive genomic characterization defines human glioblastoma genes and core pathways": {
+   "stratum": 1,
+   "field": "Medicine",
+   "page_size": 12,
+   "n_oa": 6864,
+   "n_ep": 5549,
+   "truth": 6421,
+   "oa_id": "W2025183726",
+   "year": 2008,
+   "est_at_cutoff": 7638
+  },
+  "cancer statistics 2012": {
+   "stratum": 2,
+   "field": "Medicine",
+   "page_size": 18,
+   "n_oa": 10872,
+   "n_ep": 8605,
+   "truth": 10710,
+   "oa_id": "W2165948908",
+   "year": 2012,
+   "est_at_cutoff": 12074
+  },
+  "the ccpn data model for nmr spectroscopy development of a software pipeline": {
+   "stratum": 0,
+   "field": "Chemistry",
+   "page_size": 5,
+   "n_oa": 2800,
+   "n_ep": 2458,
+   "truth": 2711,
+   "oa_id": "W2169707043",
+   "year": 2005,
+   "est_at_cutoff": 3018
+  },
+  "phosphorylation and regulation of akt pkb by the rictor mtor complex": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 11,
+   "n_oa": 6011,
+   "n_ep": 4968,
+   "truth": 5514,
+   "oa_id": "W4238567307",
+   "year": 2005,
+   "est_at_cutoff": 6967
+  },
+  "relationship between the inhibition constant ki and the concentration of inhibitor which causes 50 per cent inhibition i50 of an enzymatic reaction": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 21,
+   "n_oa": 12184,
+   "n_ep": 9937,
+   "truth": 12788,
+   "oa_id": "W2074631079",
+   "year": 1973,
+   "est_at_cutoff": 13124
+  },
+  "the minimal preprocessing pipelines for the human connectome project": {
+   "stratum": 0,
+   "field": "Medicine",
+   "page_size": 6,
+   "n_oa": 3314,
+   "n_ep": 3049,
+   "truth": 3762,
+   "oa_id": "W1983208069",
+   "year": 2013,
+   "est_at_cutoff": 3528
+  },
+  "an automated labeling system for subdividing the human cerebral cortex on mri scans into gyral based regions of interest": {
+   "stratum": 1,
+   "field": "Computer Science",
+   "page_size": 17,
+   "n_oa": 9188,
+   "n_ep": 8274,
+   "truth": 9495,
+   "oa_id": "W2101135654",
+   "year": 2006,
+   "est_at_cutoff": 10059
+  },
+  "new guidelines to evaluate the response to treatment in solid tumors": {
+   "stratum": 2,
+   "field": "Medicine",
+   "page_size": 25,
+   "n_oa": 14632,
+   "n_ep": 12358,
+   "truth": 14187,
+   "oa_id": "W2139248078",
+   "year": 2000,
+   "est_at_cutoff": 15580
+  },
+  "a new spm toolbox for combining probabilistic cytoarchitectonic maps and functional imaging data": {
+   "stratum": 0,
+   "field": "Neuroscience",
+   "page_size": 7,
+   "n_oa": 3607,
+   "n_ep": 3227,
+   "truth": 3570,
+   "oa_id": "W2011131455",
+   "year": 2005,
+   "est_at_cutoff": 3926
+  },
+  "kegg new perspectives on genomes pathways diseases and drugs": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 10,
+   "n_oa": 5966,
+   "n_ep": 4899,
+   "truth": 5752,
+   "oa_id": "W2559588208",
+   "year": 2016,
+   "est_at_cutoff": 6405
+  },
+  "analyzing real time pcr data by the comparative ct method": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 35,
+   "n_oa": 20247,
+   "n_ep": 17006,
+   "truth": 19331,
+   "oa_id": "W2114570899",
+   "year": 2008,
+   "est_at_cutoff": 21986
+  },
+  "external review and validation of the swedish national inpatient register": {
+   "stratum": 0,
+   "field": "Health Professions",
+   "page_size": 7,
+   "n_oa": 3644,
+   "n_ep": 3393,
+   "truth": 3584,
+   "oa_id": "W2166018731",
+   "year": 2011,
+   "est_at_cutoff": 3894
+  },
+  "functional connectivity in the motor cortex of resting human brain using echo planar mri": {
+   "stratum": 1,
+   "field": "Neuroscience",
+   "page_size": 14,
+   "n_oa": 8422,
+   "n_ep": 6721,
+   "truth": 8027,
+   "oa_id": "W2009494091",
+   "year": 1995,
+   "est_at_cutoff": 9401
+  },
+  "a more accurate method to estimate glomerular filtration rate from serum creatinine a new prediction equation": {
+   "stratum": 2,
+   "field": "Medicine",
+   "page_size": 23,
+   "n_oa": 13644,
+   "n_ep": 11068,
+   "truth": 13178,
+   "oa_id": "W2055864845",
+   "year": 1999,
+   "est_at_cutoff": 15095
+  },
+  "functional profiling of the saccharomyces cerevisiae genome": {
+   "stratum": 0,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 7,
+   "n_oa": 3861,
+   "n_ep": 3096,
+   "truth": 3672,
+   "oa_id": "W2142437744",
+   "year": 2002,
+   "est_at_cutoff": 4494
+  },
+  "schedule for affective disorders and schizophrenia for school age children present and lifetime version k sads pl initial reliability and validity data": {
+   "stratum": 1,
+   "field": "Psychology",
+   "page_size": 14,
+   "n_oa": 8196,
+   "n_ep": 6688,
+   "truth": 7777,
+   "oa_id": "W1983302342",
+   "year": 1997,
+   "est_at_cutoff": 9168
+  },
+  "understanding the warburg effect the metabolic requirements of cell proliferation": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 21,
+   "n_oa": 12565,
+   "n_ep": 10058,
+   "truth": 11333,
+   "oa_id": "W2097259163",
+   "year": 2009,
+   "est_at_cutoff": 14219
+  },
+  "screening gt recombinant clones by hybridization to single plaques in situ": {
+   "stratum": 0,
+   "field": "Immunology and Microbiology",
+   "page_size": 8,
+   "n_oa": 4581,
+   "n_ep": 3920,
+   "truth": 4629,
+   "oa_id": "W1995420892",
+   "year": 1977,
+   "est_at_cutoff": 4815
+  },
+  "differential gene and transcript expression analysis of rna seq experiments with tophat and cufflinks": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 18,
+   "n_oa": 10240,
+   "n_ep": 8818,
+   "truth": 10047,
+   "oa_id": "W2100305481",
+   "year": 2012,
+   "est_at_cutoff": 11217
+  },
+  "the cbio cancer genomics portal an open platform for exploring multidimensional cancer genomics data": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 22,
+   "n_oa": 12089,
+   "n_ep": 10951,
+   "truth": 11746,
+   "oa_id": "W2149441684",
+   "year": 2012,
+   "est_at_cutoff": 12835
+  },
+  "transparent reporting of a multivariable prediction model for individual prognosis or diagnosis tripod explanation and elaboration": {
+   "stratum": 0,
+   "field": "Decision Sciences",
+   "page_size": 6,
+   "n_oa": 3068,
+   "n_ep": 2557,
+   "truth": 2885,
+   "oa_id": "W1994682257",
+   "year": 2015,
+   "est_at_cutoff": 3232
+  },
+  "a program for annotating and predicting the effects of single nucleotide polymorphisms snpeff": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 14,
+   "n_oa": 7512,
+   "n_ep": 6825,
+   "truth": 7648,
+   "oa_id": "W2106578986",
+   "year": 2012,
+   "est_at_cutoff": 8133
+  },
+  "standardisation of spirometry": {
+   "stratum": 2,
+   "field": "Medicine",
+   "page_size": 22,
+   "n_oa": 13392,
+   "n_ep": 10451,
+   "truth": 12230,
+   "oa_id": "W2125078269",
+   "year": 2005,
+   "est_at_cutoff": 15031
+  },
+  "the pfam protein families database in 2019": {
+   "stratum": 0,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 6,
+   "n_oa": 3472,
+   "n_ep": 2953,
+   "truth": 3583,
+   "oa_id": "W2898402099",
+   "year": 2018,
+   "est_at_cutoff": 3728
+  },
+  "near optimal probabilistic rna seq quantification": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 11,
+   "n_oa": 5775,
+   "n_ep": 5513,
+   "truth": 6528,
+   "oa_id": "W2323326409",
+   "year": 2016,
+   "est_at_cutoff": 6332
+  },
+  "haploview analysis and visualization of ld and haplotype maps": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 23,
+   "n_oa": 13031,
+   "n_ep": 11380,
+   "truth": 12472,
+   "oa_id": "W2162530578",
+   "year": 2004,
+   "est_at_cutoff": 14314
+  },
+  "a statistical model for identifying proteins by tandem mass spectrometry": {
+   "stratum": 0,
+   "field": "Chemistry",
+   "page_size": 8,
+   "n_oa": 4117,
+   "n_ep": 3621,
+   "truth": 4003,
+   "oa_id": "W2015556811",
+   "year": 2003,
+   "est_at_cutoff": 4564
+  },
+  "whole brain segmentation automated labeling of neuroanatomical structures in the human brain": {
+   "stratum": 1,
+   "field": "Computer Science",
+   "page_size": 12,
+   "n_oa": 6887,
+   "n_ep": 6068,
+   "truth": 6902,
+   "oa_id": "W2004293194",
+   "year": 2002,
+   "est_at_cutoff": 7643
+  },
+  "cancer statistics 2021": {
+   "stratum": 2,
+   "field": "Medicine",
+   "page_size": 21,
+   "n_oa": 12486,
+   "n_ep": 9915,
+   "truth": 11093,
+   "oa_id": "W3119005666",
+   "year": 2021,
+   "est_at_cutoff": 13105
+  },
+  "assessing the performance of prediction models a framework for traditional and novel measures": {
+   "stratum": 0,
+   "field": "Mathematics",
+   "page_size": 6,
+   "n_oa": 3454,
+   "n_ep": 2785,
+   "truth": 3230,
+   "oa_id": "W2119910794",
+   "year": 2009,
+   "est_at_cutoff": 3793
+  },
+  "the capsaicin receptor a heat activated ion channel in the pain pathway": {
+   "stratum": 1,
+   "field": "Neuroscience",
+   "page_size": 13,
+   "n_oa": 7954,
+   "n_ep": 6141,
+   "truth": 7393,
+   "oa_id": "W1511198581",
+   "year": 1997,
+   "est_at_cutoff": 9047
+  },
+  "a method and server for predicting damaging missense mutations": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 19,
+   "n_oa": 11028,
+   "n_ep": 9598,
+   "truth": 10588,
+   "oa_id": "W2059145105",
+   "year": 2010,
+   "est_at_cutoff": 12132
+  },
+  "threshold free cluster enhancement addressing problems of smoothing threshold dependence and localisation in cluster inference": {
+   "stratum": 0,
+   "field": "Neuroscience",
+   "page_size": 8,
+   "n_oa": 4180,
+   "n_ep": 3837,
+   "truth": 4243,
+   "oa_id": "W2046557060",
+   "year": 2008,
+   "est_at_cutoff": 4573
+  },
+  "quadas 2 a revised tool for the quality assessment of diagnostic accuracy studies": {
+   "stratum": 1,
+   "field": "Decision Sciences",
+   "page_size": 16,
+   "n_oa": 9151,
+   "n_ep": 7667,
+   "truth": 8142,
+   "oa_id": "W2107638293",
+   "year": 2011,
+   "est_at_cutoff": 9649
+  },
+  "the ccp4 suite programs for protein crystallography": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 29,
+   "n_oa": 17517,
+   "n_ep": 13748,
+   "truth": 16502,
+   "oa_id": "W2001641653",
+   "year": 1994,
+   "est_at_cutoff": 18378
+  },
+  "the scare 2020 guideline updating consensus surgical case report scare guidelines": {
+   "stratum": 0,
+   "field": "Social Sciences",
+   "page_size": 10,
+   "n_oa": 5128,
+   "n_ep": 4857,
+   "truth": 4876,
+   "oa_id": "W3103171760",
+   "year": 2020,
+   "est_at_cutoff": 5147
+  },
+  "cortical surface based analysis i segmentation and surface reconstruction": {
+   "stratum": 1,
+   "field": "Computer Science",
+   "page_size": 15,
+   "n_oa": 8465,
+   "n_ep": 7505,
+   "truth": 8605,
+   "oa_id": "W2151721316",
+   "year": 1999,
+   "est_at_cutoff": 9366
+  },
+  "a new equation to estimate glomerular filtration rate": {
+   "stratum": 2,
+   "field": "Medicine",
+   "page_size": 34,
+   "n_oa": 19567,
+   "n_ep": 16550,
+   "truth": 18372,
+   "oa_id": "W2155965977",
+   "year": 2009,
+   "est_at_cutoff": 20781
+  },
+  "estimating the sample mean and standard deviation from the sample size median range and or interquartile range": {
+   "stratum": 0,
+   "field": "Decision Sciences",
+   "page_size": 10,
+   "n_oa": 5654,
+   "n_ep": 4825,
+   "truth": 5213,
+   "oa_id": "W2170892587",
+   "year": 2014,
+   "est_at_cutoff": 5876
+  },
+  "the organization of the human cerebral cortex estimated by intrinsic functional connectivity": {
+   "stratum": 1,
+   "field": "Neuroscience",
+   "page_size": 10,
+   "n_oa": 5679,
+   "n_ep": 5040,
+   "truth": 5992,
+   "oa_id": "W4295750005",
+   "year": 2011,
+   "est_at_cutoff": 6150
+  },
+  "bioinformatics enrichment tools paths toward the comprehensive functional analysis of large gene lists": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 22,
+   "n_oa": 12303,
+   "n_ep": 10652,
+   "truth": 11894,
+   "oa_id": "W2133465414",
+   "year": 2008,
+   "est_at_cutoff": 13557
+  },
+  "a reproducible evaluation of ants similarity metric performance in brain image registration": {
+   "stratum": 0,
+   "field": "Computer Science",
+   "page_size": 6,
+   "n_oa": 3119,
+   "n_ep": 2675,
+   "truth": 3216,
+   "oa_id": "W2136145485",
+   "year": 2010,
+   "est_at_cutoff": 3394
+  },
+  "circulating micrornas as stable blood based markers for cancer detection": {
+   "stratum": 1,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 12,
+   "n_oa": 7161,
+   "n_ep": 5729,
+   "truth": 6655,
+   "oa_id": "W2115093090",
+   "year": 2008,
+   "est_at_cutoff": 7837
+  },
+  "crystallography nmr system a new software suite for macromolecular structure determination": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 28,
+   "n_oa": 15787,
+   "n_ep": 13681,
+   "truth": 16895,
+   "oa_id": "W1995017064",
+   "year": 1998,
+   "est_at_cutoff": 16679
+  },
+  "nonhybrid finished microbial genome assemblies from long read smrt sequencing data": {
+   "stratum": 0,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 7,
+   "n_oa": 3509,
+   "n_ep": 3127,
+   "truth": 3520,
+   "oa_id": "W1983403167",
+   "year": 2013,
+   "est_at_cutoff": 3713
+  },
+  "a global optimisation method for robust affine registration of brain images": {
+   "stratum": 1,
+   "field": "Computer Science",
+   "page_size": 10,
+   "n_oa": 5847,
+   "n_ep": 4914,
+   "truth": 5634,
+   "oa_id": "W2148726987",
+   "year": 2001,
+   "est_at_cutoff": 6598
+  },
+  "refinement of macromolecular structures by the maximum likelihood method": {
+   "stratum": 2,
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "page_size": 25,
+   "n_oa": 14538,
+   "n_ep": 12435,
+   "truth": 14441,
+   "oa_id": "W2038840577",
+   "year": 1997,
+   "est_at_cutoff": 15503
+  },
+  "empirical statistical model to estimate the accuracy of peptide identifications made by ms ms and database search": {
+   "stratum": 0,
+   "field": "Chemistry",
+   "page_size": 8,
+   "n_oa": 4366,
+   "n_ep": 3806,
+   "truth": 4249,
+   "oa_id": "W2112078820",
+   "year": 2002,
+   "est_at_cutoff": 4848
+  },
+  "spurious but systematic correlations in functional connectivity mri networks arise from subject motion": {
+   "stratum": 1,
+   "field": "Neuroscience",
+   "page_size": 11,
+   "n_oa": 5874,
+   "n_ep": 5501,
+   "truth": 6009,
+   "oa_id": "W1990134753",
+   "year": 2011,
+   "est_at_cutoff": 6261
+  }
+ }
+}

@@ -1,0 +1,1205 @@
+{
+ "cohort": "cite_v3",
+ "papers": {
+  "global analysis of protein expression in yeast": {
+   "file": "papers/4e92b2d9fff2edda.txt.gz",
+   "sha256": "f6d8d2cee71efd90820aa92204c7050a7e2ced66da290b4dfa819e5720b01440",
+   "n": 3244,
+   "doi": "10.1038/nature02046"
+  },
+  "the strengthening the reporting of observational studies in epidemiology strobe statement guidelines for reporting observational studies": {
+   "file": "papers/ac70eaba96206c2e.txt.gz",
+   "sha256": "a1415d1ce125b4fe7af14381d18bcf6ff4bad4555240f394d767ba9d1d3404ee",
+   "n": 35972,
+   "doi": "10.1016/s0140-6736(07)61602-x"
+  },
+  "a 12 item short form health survey construction of scales and preliminary tests of reliability and validity": {
+   "file": "papers/81754323a351d078.txt.gz",
+   "sha256": "26d35820153faf91c6db201e167a40faa04055a520bf903da0d3a4a3747d1771",
+   "n": 13476,
+   "doi": "10.1097/00005650-199603000-00003"
+  },
+  "global cancer statistics 2012": {
+   "file": "papers/3f2886ff1cd265da.txt.gz",
+   "sha256": "1c8bc619e5303b7b496f3c9424bf4766425c67e1ecbb50d16ddf54085a718851",
+   "n": 23210,
+   "doi": "10.3322/caac.21262"
+  },
+  "spirit 2013 statement defining standard protocol items for clinical trials": {
+   "file": "papers/fa7a6c36a590f760.txt.gz",
+   "sha256": "a2b29853eb6d542ddd7abce588c06a72d789b43f0d6154a5843443f57e545c2d",
+   "n": 4114,
+   "doi": "10.7326/0003-4819-158-3-201302050-00583"
+  },
+  "development and preliminary testing of the new five level version of eq 5d eq 5d 5l": {
+   "file": "papers/d5b65f6f4e528106.txt.gz",
+   "sha256": "6153e29979be8164a0a9d9e0c4eac0cac92dc9e1a8469cf721a60e6931018094",
+   "n": 5495,
+   "doi": "10.1007/s11136-011-9903-x"
+  },
+  "floral dip a simplified method for agrobacterium mediated transformation of arabidopsis thaliana": {
+   "file": "papers/41a2cf847170174b.txt.gz",
+   "sha256": "4cc1a19cc19ee44371b904496222d5947b04c9568ca3a0af28d1440c51a620f6",
+   "n": 17690,
+   "doi": "10.1046/j.1365-313x.1998.00343.x"
+  },
+  "gene set enrichment analysis a knowledge based approach for interpreting genome wide expression profiles": {
+   "file": "papers/b39df164ddd8009b.txt.gz",
+   "sha256": "a288da11fb7e3fa9ee05f8bf43ee2b5762e5628a9df3798837a2752da6681e61",
+   "n": 35111,
+   "doi": "10.1073/pnas.0506580102"
+  },
+  "balance diagnostics for comparing the distribution of baseline covariates between treatment groups in propensity score matched samples": {
+   "file": "papers/476ac0fbf60ffec3.txt.gz",
+   "sha256": "91e96171cb94b0a3f7197762b0dc5b253eae391a3d32a31a30127a7966fc5815",
+   "n": 3872,
+   "doi": "10.1002/sim.3697"
+  },
+  "gsva gene set variation analysis for microarray and rna seq data": {
+   "file": "papers/69bf79e206fb27fc.txt.gz",
+   "sha256": "930d515c0a7acbc7a0028aba3d3ad835bc7e66394329dfa773bdebe97f2bd81b",
+   "n": 6641,
+   "doi": "10.1186/1471-2105-14-7"
+  },
+  "limma powers differential expression analyses for rna sequencing and microarray studies": {
+   "file": "papers/4cb493e88582420f.txt.gz",
+   "sha256": "bc0eff06eea3d74eb4ef32789d0e0e6a583700a7f9186b3f8b72cf884fa8a312",
+   "n": 22739,
+   "doi": "10.1093/nar/gkv007"
+  },
+  "the assessment and analysis of handedness the edinburgh inventory": {
+   "file": "papers/6a0c9ab124f74f31.txt.gz",
+   "sha256": "7bcce176a4d75765e5546cb9707e893403db2111aeb7e49c3762f384042b5dd7",
+   "n": 30776,
+   "doi": "10.1016/0028-3932(71)90067-4"
+  },
+  "methodological index for non randomized studies minors development and validation of a new instrument": {
+   "file": "papers/481dda75236e76fb.txt.gz",
+   "sha256": "15b84a05f797ea9b7a0b29eed3265d2a8445dd9eb5ef396931a5572f78a1db24",
+   "n": 4538,
+   "doi": "10.1046/j.1445-2197.2003.02748.x"
+  },
+  "recommendations for chamber quantification a report from the american society of echocardiography s guidelines and standards committee and the chamber quantification writing group developed in conjunction with the european association of echocardiography a branch of the european society of cardiology": {
+   "file": "papers/6c171ca5c2857f3f.txt.gz",
+   "sha256": "a0c48a2e3ed5b6cec0d1ff4d3dc36a31dc9207c19be2ee0e31bdafa233bf3f40",
+   "n": 9799,
+   "doi": "10.1016/j.echo.2005.10.005"
+  },
+  "euroqol a new facility for the measurement of health related quality of life": {
+   "file": "papers/a17ba62899846384.txt.gz",
+   "sha256": "2d4a8bf2ce7f49beaa4f47009d85f8ee3618d25539d78c024fb9ee2b3d1a3dcf",
+   "n": 11927,
+   "doi": "10.1016/0168-8510(90)90421-9"
+  },
+  "measuring inconsistency in meta analyses": {
+   "file": "papers/17d80fd98d86e09e.txt.gz",
+   "sha256": "7ea3fe2550e9100426cce24137538c2ff3f0809d9e745ea3b8f9af0e613a1181",
+   "n": 45427,
+   "doi": "10.1136/bmj.327.7414.557"
+  },
+  "an advanced culture method for generating large quantities of highly pure dendritic cells from mouse bone marrow": {
+   "file": "papers/a049c4f189ba4e53.txt.gz",
+   "sha256": "dbf6da0862c7351cf7d050e603f0148ce68f25453c8fce5ed542acee38e7f314",
+   "n": 2584,
+   "doi": "10.1016/s0022-1759(98)00204-x"
+  },
+  "proc an open source package for r and s to analyze and compare roc curves": {
+   "file": "papers/45785d7d8025abac.txt.gz",
+   "sha256": "05944679740a4fa183315898c82533bd68409db0db445bbcb8cc1709607169f4",
+   "n": 7873,
+   "doi": "10.1186/1471-2105-12-77"
+  },
+  "the psychophysics toolbox": {
+   "file": "papers/4900da4c617db0a4.txt.gz",
+   "sha256": "269aa1ae71511823c2e461eeb093f1e00af1832fe231d3e6dfa3ec19bcd81987",
+   "n": 14161,
+   "doi": "10.1163/156856897x00357"
+  },
+  "classification of surgical complications a new proposal with evaluation in a cohort of 6336 patients and results of a survey": {
+   "file": "papers/72937f3259d57103.txt.gz",
+   "sha256": "9ffd21bfa33409f0f0cdc7aecd891230d1ddbfb347d8c82e1e6c465ecbb1be17",
+   "n": 22886,
+   "doi": "10.1097/01.sla.0000133083.54934.ae"
+  },
+  "cortical surface based analysis ii inflation flattening and a surface based coordinate system": {
+   "file": "papers/a13afefe82d90748.txt.gz",
+   "sha256": "555cd54875ece4e984d11b89ef4ef101dbfa21ec991459e92db911454d5c91bb",
+   "n": 5294,
+   "doi": "10.1006/nimg.1998.0396"
+  },
+  "normalization of real time quantitative reverse transcription pcr data a model based variance estimation approach to identify genes suited for normalization applied to bladder and colon cancer data sets": {
+   "file": "papers/7a9663e3ddfd00b3.txt.gz",
+   "sha256": "04fcafae4f971194dc696f3af4a71ecda64c3829112b93ec69c5ef117bac32e8",
+   "n": 5594,
+   "doi": "10.1158/0008-5472.can-04-0496"
+  },
+  "blast architecture and applications": {
+   "file": "papers/f0f12931da8238cc.txt.gz",
+   "sha256": "0b8fa36d2463146505ea41bbedf965236b187ada03284be0ec01037d0ac0fa54",
+   "n": 13204,
+   "doi": "10.1186/1471-2105-10-421"
+  },
+  "fast and accurate short read alignment with burrows wheeler transform": {
+   "file": "papers/b649c0838106c61e.txt.gz",
+   "sha256": "30cf3992ff9e006f778d0192b707c483dc580588fc12ab6ca6ccd947602d7f33",
+   "n": 35550,
+   "doi": "10.1093/bioinformatics/btp324"
+  },
+  "twelve years of samtools and bcftools": {
+   "file": "papers/12a5b634a99c0fa8.txt.gz",
+   "sha256": "48d8e6f17fe8dd8bb964914af0828b77d29da8a093d15c6118def2f71a6c9006",
+   "n": 3603,
+   "doi": "10.1093/gigascience/giab008"
+  },
+  "a simple statistical parameter for use in evaluation and validation of high throughput screening assays": {
+   "file": "papers/b65840b0ec804807.txt.gz",
+   "sha256": "2e2f9b8267332694dd35d0746ac250599751febcec2b96c66861aa7d89d81eed",
+   "n": 5810,
+   "doi": "10.1177/108705719900400206"
+  },
+  "the genetics of caenorhabditis elegans": {
+   "file": "papers/e4b175b91bb87c49.txt.gz",
+   "sha256": "2b68ba0dd05c0a43857374162d1f8fa5ea6a34362f403a6c51e39ff8cb50e39e",
+   "n": 12386,
+   "doi": "10.1093/genetics/77.1.71"
+  },
+  "research electronic data capture redcap a metadata driven methodology and workflow process for providing translational research informatics support": {
+   "file": "papers/ba802cc0d6826b3a.txt.gz",
+   "sha256": "ef6539bd608f44fca4bfff4c52495fbfddc785282649bfcb81a5b99044497693",
+   "n": 30665,
+   "doi": "10.1016/j.jbi.2008.08.010"
+  },
+  "eq sd a measure of health status from the euroqol group": {
+   "file": "papers/4275b18d9ff4826c.txt.gz",
+   "sha256": "14590d376093a63d5c00c55f2c7a15797c87f8b939ae1c8bba5491903e214fe9",
+   "n": 3933,
+   "doi": "10.3109/07853890109002087"
+  },
+  "prokka rapid prokaryotic genome annotation": {
+   "file": "papers/96111e0a53762e19.txt.gz",
+   "sha256": "5e301224b7b2c9daa7d1ce20f85a04206040a52e61a192ddd1b399764e05738d",
+   "n": 10849,
+   "doi": "10.1093/bioinformatics/btu153"
+  },
+  "investigation of the freely available easy to use software ezr for medical statistics": {
+   "file": "papers/8717c8dfafe3c007.txt.gz",
+   "sha256": "b8d0bb02b6014b776bd2ff08506821086a4dc1e114bd214583f9653544f95684",
+   "n": 11379,
+   "doi": "10.1038/bmt.2012.244"
+  },
+  "systematic and integrative analysis of large gene lists using david bioinformatics resources": {
+   "file": "papers/be7ba210f9eb9661.txt.gz",
+   "sha256": "c703a33c1a044c57bebe820faaa0056a4f0934325eefc1c54719d155f977d9ea",
+   "n": 28903,
+   "doi": "10.1038/nprot.2008.211"
+  },
+  "animal research reporting in vivo experiments the arrive guidelines": {
+   "file": "papers/f727ee525c03777e.txt.gz",
+   "sha256": "80cc297e5b7c83b378e203ed03667d0c9fe1c9ce304d10bc579125633c335192",
+   "n": 3050,
+   "doi": "10.1111/j.1476-5381.2010.00872.x"
+  },
+  "reciprocal developmental pathways for the generation of pathogenic effector th17 and regulatory t cells": {
+   "file": "papers/b16eff00e2819007.txt.gz",
+   "sha256": "cd249d8db0363e34863548d665fdcdb73e1871309f6d8731159434aaa12e0738",
+   "n": 5739,
+   "doi": "10.1038/nature04753"
+  },
+  "rob 2 a revised tool for assessing risk of bias in randomised trials": {
+   "file": "papers/f32f245131c19bd5.txt.gz",
+   "sha256": "92eb028d9534494271d6a59e53cdd2e68f34c5d0d4bcdc1772a7f985eb49eefc",
+   "n": 30260,
+   "doi": "10.1136/bmj.l4898"
+  },
+  "meta analysis in clinical trials": {
+   "file": "papers/a4914a6456c08cfa.txt.gz",
+   "sha256": "2d81bef731dc37ec9dde32c2a8a83eb46791e3af62e653c6bf478bdcbaa99b2a",
+   "n": 31505,
+   "doi": "10.1016/0197-2456(86)90046-2"
+  },
+  "what s the relative risk a method of correcting the odds ratio in cohort studies of common outcomes": {
+   "file": "papers/8cd27528d78b8470.txt.gz",
+   "sha256": "4b7df5d9ddd6499551c5c7a0d67402290a522c1795aedab7dbaa5807db5fabba",
+   "n": 3258,
+   "doi": "10.1001/jama.280.19.1690"
+  },
+  "quantitative analysis of dose effect relationships the combined effects of multiple drugs or enzyme inhibitors": {
+   "file": "papers/7da230b05aeedcca.txt.gz",
+   "sha256": "50151371ef4901ad3c6afd9d078655b72294fc62234863eb8f844937d0e40306",
+   "n": 6022,
+   "doi": "10.1016/0065-2571(84)90007-4"
+  },
+  "automated anatomical labeling of activations in spm using a macroscopic anatomical parcellation of the mni mri single subject brain": {
+   "file": "papers/2915e680189628f5.txt.gz",
+   "sha256": "a064adf135af16bb2bea68ba4562a163cee8ae8339fd52daa835fcac0f3a9aeb",
+   "n": 13356,
+   "doi": "10.1006/nimg.2001.0978"
+  },
+  "the cochrane collaboration s tool for assessing risk of bias in randomised trials": {
+   "file": "papers/c78fc3733febc6a6.txt.gz",
+   "sha256": "92eb028d9534494271d6a59e53cdd2e68f34c5d0d4bcdc1772a7f985eb49eefc",
+   "n": 30260,
+   "doi": "10.1136/bmj.d5928"
+  },
+  "dose translation from animal to human studies revisited": {
+   "file": "papers/f9491826658419b6.txt.gz",
+   "sha256": "a6eae4c1737f12bef43ae80c610c28bb774d0ccb1aae0007fd4a42ca2c648cac",
+   "n": 4566,
+   "doi": "10.1096/fj.07-9574lsf"
+  },
+  "adapting a clinical comorbidity index for use with icd 9 cm administrative databases": {
+   "file": "papers/643949a056a30b2b.txt.gz",
+   "sha256": "5c69911675983e68711ce45137f327caf03f1ed18937e0e94bad2f7493594139",
+   "n": 8817,
+   "doi": "10.1016/0895-4356(92)90133-8"
+  },
+  "model based analysis of chip seq macs": {
+   "file": "papers/8385d1b74aa59c12.txt.gz",
+   "sha256": "0f4fbf5770ff476393346d3751c6f7294aaf621069d30176891a440f85d25396",
+   "n": 12539,
+   "doi": "10.1186/gb-2008-9-9-r137"
+  },
+  "star ultrafast universal rna seq aligner": {
+   "file": "papers/fe3049fa0954c937.txt.gz",
+   "sha256": "ce66e9d4184032cd3c1d58f0456b577258e9a60372846c25c3c18fbf0f1e1879",
+   "n": 31389,
+   "doi": "10.1093/bioinformatics/bts635"
+  },
+  "thresholding of statistical maps in functional neuroimaging using the false discovery rate": {
+   "file": "papers/023b865f3f7d7377.txt.gz",
+   "sha256": "06daa829d829a67713821464290c26a152c07a842e362dec1f49d0447506b1e1",
+   "n": 4231,
+   "doi": "10.1006/nimg.2001.1037"
+  },
+  "the human brain is intrinsically organized into dynamic anticorrelated functional networks": {
+   "file": "papers/13a7acb75ff499a3.txt.gz",
+   "sha256": "2b9e221c58fd44dcc5a6dac3bb81528287a2584930528a7657570bb33606e8ea",
+   "n": 7073,
+   "doi": "10.1073/pnas.0504136102"
+  },
+  "iq tree a fast and effective stochastic algorithm for estimating maximum likelihood phylogenies": {
+   "file": "papers/fc48fdf396febd99.txt.gz",
+   "sha256": "4f0e0846973aaf812b6ec63064cc86492af2a965ff2550f8b3426ef42e9d3c99",
+   "n": 14836,
+   "doi": "10.1093/molbev/msu300"
+  },
+  "quantifying heterogeneity in a meta analysis": {
+   "file": "papers/e1e371667224c32d.txt.gz",
+   "sha256": "78650165877dbd5fc71030b6574d8762f7f290870d7802af0ba11fd8b705ec85",
+   "n": 26392,
+   "doi": "10.1002/sim.1186"
+  },
+  "restoring function in exhausted cd8 t cells during chronic viral infection": {
+   "file": "papers/5a7aa09705758606.txt.gz",
+   "sha256": "5a19f1a5b5dc7993941a40c546cceaaae82c8f3cd0e8631cb8475d119078bf73",
+   "n": 3214,
+   "doi": "10.1038/nature04444"
+  },
+  "a map of human genome variation from population scale sequencing": {
+   "file": "papers/328a8e9336613572.txt.gz",
+   "sha256": "c67240b82aeb2af436a81dc34211bcc5f13798d8ab9c7559f83a0daf78ffb4fa",
+   "n": 6785,
+   "doi": "10.1038/nature09534"
+  },
+  "grade an emerging consensus on rating quality of evidence and strength of recommendations": {
+   "file": "papers/e03ff6dbe79c600e.txt.gz",
+   "sha256": "c6c36cc2ae0bd6358d76933ceaa5808ef52a92260c136e68942c32acd877dbc1",
+   "n": 13238,
+   "doi": "10.1136/bmj.39489.470347.ad"
+  },
+  "bias in meta analysis detected by a simple graphical test": {
+   "file": "papers/1cb1c0069c9f847a.txt.gz",
+   "sha256": "b296ef82222eadca8381c8dd00e031bcc06eceec1780100853c365a93ed20821",
+   "n": 39585,
+   "doi": "10.1136/bmj.315.7109.629"
+  },
+  "genome wide insertional mutagenesis of arabidopsis thaliana": {
+   "file": "papers/70de281edd885829.txt.gz",
+   "sha256": "3b3346c1a3d747fd3b8dfe7f658e32bddac9539cb734c5e40867a3d8f5ab8259",
+   "n": 4423,
+   "doi": "10.1126/science.1086391"
+  },
+  "neutrophil extracellular traps kill bacteria": {
+   "file": "papers/4280bb93386fa131.txt.gz",
+   "sha256": "20da7bbefe9d3530fedc83b7d10b2a724b27ffae2d8d07adbf1549a952d5e4fd",
+   "n": 7018,
+   "doi": "10.1126/science.1092385"
+  },
+  "wgcna an r package for weighted correlation network analysis": {
+   "file": "papers/60c88607a45963d3.txt.gz",
+   "sha256": "c2a030207be41fe8cae4b7646ca5b717c18216e81fb9c5a7ce22c393a968e6fc",
+   "n": 14435,
+   "doi": "10.1186/1471-2105-9-559"
+  },
+  "gene ontology tool for the unification of biology": {
+   "file": "papers/d23b013689694288.txt.gz",
+   "sha256": "54c9f32fa15d02104d02ce1e1b9aaed695b8814e4de7cf0ccd2e6e298b82c4dc",
+   "n": 30984,
+   "doi": "10.1038/75556"
+  },
+  "a simple practice guide for dose conversion between animals and human": {
+   "file": "papers/c817cc55c84affe1.txt.gz",
+   "sha256": "d48a7d9e0806a6340e264f092297c8146675d918a477e84a6154c5f81e0a8172",
+   "n": 3185,
+   "doi": "10.4103/0976-0105.177703"
+  },
+  "coding algorithms for defining comorbidities in icd 9 cm and icd 10 administrative data": {
+   "file": "papers/3931ddcb171f9821.txt.gz",
+   "sha256": "cee7c1dd22827f44054637eb441d4f0935fdf8f3dee89278d27fb810876ce4f4",
+   "n": 7720,
+   "doi": "10.1097/01.mlr.0000182534.19832.83"
+  },
+  "maxquant enables high peptide identification rates individualized p p b range mass accuracies and proteome wide protein quantification": {
+   "file": "papers/eba924fa9b3ba1ea.txt.gz",
+   "sha256": "30fb05cfbdc91c0970a1591c6215040c513898f9330fd4ab7e90511f2155ea6e",
+   "n": 11670,
+   "doi": "10.1038/nbt.1511"
+  },
+  "homeostasis model assessment insulin resistance and cell function from fasting plasma glucose and insulin concentrations in man": {
+   "file": "papers/84eb6ff453d8d607.txt.gz",
+   "sha256": "7b086073d92dfac0b886c779a80f8ed3daf081faeccb34de5421dd1127c38327",
+   "n": 26188,
+   "doi": "10.1007/bf00280883"
+  },
+  "cyclic gmp amp synthase is a cytosolic dna sensor that activates the type i interferon pathway": {
+   "file": "papers/3b121ee1cb2c3be0.txt.gz",
+   "sha256": "eb957d7ff3646a032bc6e3c51fc3f3408643423d5baf06ccc982125785a21e8b",
+   "n": 3063,
+   "doi": "10.1126/science.1232458"
+  },
+  "improved prediction of signal peptides signalp 3 0": {
+   "file": "papers/9136efd5b8634529.txt.gz",
+   "sha256": "1f3e1c25bf5e611952cc84c0a15a18aec75c6b5f644abf24b5da42cf231c9bc9",
+   "n": 5730,
+   "doi": "10.1016/j.jmb.2004.05.028"
+  },
+  "operating characteristics of a rank correlation test for publication bias": {
+   "file": "papers/43078cef0a0c2d71.txt.gz",
+   "sha256": "4e2252ce5892373e2bf184f9b18af6b13ed884c971aa87967063f8850b318dbb",
+   "n": 12026,
+   "doi": "10.2307/2533446"
+  },
+  "ucsf chimera a visualization system for exploratory research and analysis": {
+   "file": "papers/27301536204150ab.txt.gz",
+   "sha256": "63d31473e81042de2a9b8acfe520c90aef49fe821cbb5cc8e7a0fecef728f2f4",
+   "n": 34774,
+   "doi": "10.1002/jcc.20084"
+  },
+  "strengthening the reporting of observational studies in epidemiology strobe statement guidelines for reporting observational studies": {
+   "file": "papers/262667adf464cc92.txt.gz",
+   "sha256": "f57fc2ea3996f7655c307143c0f7aa4beb6a2ecb1ca99b8dbbbd4c504eb6668d",
+   "n": 35577,
+   "doi": "10.1136/bmj.39335.541782.ad"
+  },
+  "electrostatics of nanosystems application to microtubules and the ribosome": {
+   "file": "papers/1dabc77a8c23aae0.txt.gz",
+   "sha256": "24b5a9c7edbc4ead75a02ffbdd9de335551dec00d521e04d3ff3b340d843fb95",
+   "n": 6366,
+   "doi": "10.1073/pnas.181342398"
+  },
+  "cancer statistics 2013": {
+   "file": "papers/67f1edcb3d75101f.txt.gz",
+   "sha256": "2a784610ed76dcbb3b5c27592503b613650863121b763ddc8401b545071604ef",
+   "n": 11099,
+   "doi": "10.3322/caac.21166"
+  },
+  "the sequence alignment map format and samtools": {
+   "file": "papers/6da5f0797e225e06.txt.gz",
+   "sha256": "f84d7d84711f002cdb33fba11e5c214407455a2347b4e449f743f3751596aefa",
+   "n": 44383,
+   "doi": "10.1093/bioinformatics/btp352"
+  },
+  "consort 2010 statement updated guidelines for reporting parallel group randomized trials": {
+   "file": "papers/b1e4ebc02ba94f99.txt.gz",
+   "sha256": "56070368784fa1dde4d13b59cc9ae92c41c7a17103ab6882acd74f5f246b9bed",
+   "n": 2676,
+   "doi": "10.7326/0003-4819-152-11-201006010-00232"
+  },
+  "the molecular signatures database hallmark gene set collection": {
+   "file": "papers/75b82bbe04ac8eb8.txt.gz",
+   "sha256": "677de59942d107c8c3f4aa375287968d13a20b6abbbe18fd7cd4131bdf4a68bf",
+   "n": 6699,
+   "doi": "10.1016/j.cels.2015.12.004"
+  },
+  "bioconductor open software development for computational biology and bioinformatics": {
+   "file": "papers/57f1ed9d96bd0ef1.txt.gz",
+   "sha256": "a37d805c2102b693ebd4223ef125a1b0997ca681cd6f73df5d3b99d9786a35e9",
+   "n": 10256,
+   "doi": "10.1186/gb-2004-5-10-r80"
+  },
+  "fiji an open source platform for biological image analysis": {
+   "file": "papers/7f3a360ffb3eef3e.txt.gz",
+   "sha256": "cd4d3b62f5cc0f1b047400235f121316874aa3248bf87c6e33b5055f956aef86",
+   "n": 43416,
+   "doi": "10.1038/nmeth.2019"
+  },
+  "macrophage activation and polarization nomenclature and experimental guidelines": {
+   "file": "papers/1a8f99e44c38bbec.txt.gz",
+   "sha256": "1d4bf39612270420b046b8a16dfc7a90842e90d88c2884942a4884ef7f23f022",
+   "n": 4156,
+   "doi": "10.1016/j.immuni.2014.06.008"
+  },
+  "improved optimization for the robust and accurate linear registration and motion correction of brain images": {
+   "file": "papers/7bf4b200a7bfb25b.txt.gz",
+   "sha256": "d8fadecfdb705f03313b3bb95fb00511bf60a4cc8dd29cd6b7d69e047491eb06",
+   "n": 7713,
+   "doi": "10.1006/nimg.2002.1132"
+  },
+  "transcript assembly and quantification by rna seq reveals unannotated transcripts and isoform switching during cell differentiation": {
+   "file": "papers/93d984f48bd8806c.txt.gz",
+   "sha256": "8f0ca112b0091742d2076082e00baa36cc7a1dee424a4f9ade27c50c038a15e7",
+   "n": 12375,
+   "doi": "10.1038/nbt.1621"
+  },
+  "a new mathematical model for relative quantification in real time rt pcr": {
+   "file": "papers/92e3dc60cd7e86bc.txt.gz",
+   "sha256": "0a6fec7766b35349fbcf4deead95e203d4e064dff081b28f5ee202770ec66d6d",
+   "n": 27123,
+   "doi": "10.1093/nar/29.9.e45"
+  },
+  "practical methods for incorporating summary time to event data into meta analysis": {
+   "file": "papers/fa8cabfcf9cbbfab.txt.gz",
+   "sha256": "5f3c71df23c42b428ed0bce484af690a24482f4adcf7a07f22e3f287756fa8ab",
+   "n": 4733,
+   "doi": "10.1186/1745-6215-8-16"
+  },
+  "a modified poisson regression approach to prospective studies with binary data": {
+   "file": "papers/7c102ecb6f8b03de.txt.gz",
+   "sha256": "28c434f9bbf1397ec3f407e95f0e7fd94b3147c71915cdc952d5cced6fd77a48",
+   "n": 6710,
+   "doi": "10.1093/aje/kwh090"
+  },
+  "nmrpipe a multidimensional spectral processing system based on unix pipes": {
+   "file": "papers/07001d3390891cfa.txt.gz",
+   "sha256": "14728258931dabffe356d339d35e1f168a4f7bfedb1db0780913564ceac42a58",
+   "n": 13786,
+   "doi": "10.1007/bf00197809"
+  },
+  "trimmomatic a flexible trimmer for illumina sequence data": {
+   "file": "papers/cb7f332dfc5e8678.txt.gz",
+   "sha256": "61756595a96e76917f252061b9862563564d3075569f6bd4185d944ea3935d32",
+   "n": 40364,
+   "doi": "10.1093/bioinformatics/btu170"
+  },
+  "tissue microarrays for high throughput molecular profiling of tumor specimens": {
+   "file": "papers/f4b92a12a0a3038a.txt.gz",
+   "sha256": "f2ca0a1c653e062e20ea45e63d2984b8841758a92f4e49539bf2c2713040f2ee",
+   "n": 3394,
+   "doi": "10.1038/nm0798-844"
+  },
+  "estimating the mean and variance from the median range and the size of a sample": {
+   "file": "papers/dcc6e76795f6eb77.txt.gz",
+   "sha256": "47da9f10047a1b8c4059ea783b32bdb92a984b62d5be26523d19446d362f6d19",
+   "n": 6274,
+   "doi": "10.1186/1471-2288-5-13"
+  },
+  "molprobity all atom structure validation for macromolecular crystallography": {
+   "file": "papers/57f2552eaf5a53f9.txt.gz",
+   "sha256": "79d53a688fe003b20eca377d8cd59a94bd0cd8227147d276fe11e8f222e044b1",
+   "n": 11882,
+   "doi": "10.1107/s0907444909042073"
+  },
+  "cytoscape a software environment for integrated models of biomolecular interaction networks": {
+   "file": "papers/fb3cf260fd78f694.txt.gz",
+   "sha256": "27dc3e4bfc74b8144b23265066d7bb86ac80f65a884093b39d92313efd35f029",
+   "n": 32322,
+   "doi": "10.1101/gr.1239303"
+  },
+  "nmr view a computer program for the visualization and analysis of nmr data": {
+   "file": "papers/14a4e8513affb5b7.txt.gz",
+   "sha256": "44b43fee955cb8c3e2e5a0678835a342403cb57320054b618b4b131278561fca",
+   "n": 2822,
+   "doi": "10.1007/bf00404272"
+  },
+  "enzymatic assembly of dna molecules up to several hundred kilobases": {
+   "file": "papers/c078db08dd8f9096.txt.gz",
+   "sha256": "33895a8909cab3fd69448d71042bd15cab36e0c69380eef29a5d9f11be865aef",
+   "n": 7481,
+   "doi": "10.1038/nmeth.1318"
+  },
+  "clusterprofiler an r package for comparing biological themes among gene clusters": {
+   "file": "papers/0e536e5be1847bbf.txt.gz",
+   "sha256": "f8099e94346692d96e28bb1e33f97d36bc9413aced8ec482ce5cc3bd65e9db17",
+   "n": 17986,
+   "doi": "10.1089/omi.2011.0118"
+  },
+  "coot model building tools for molecular graphics": {
+   "file": "papers/60a237aead0c079c.txt.gz",
+   "sha256": "26f1d394d126c56ab535dd813eb68fa23dde415cfcd5009b659a67e90496a198",
+   "n": 26367,
+   "doi": "10.1107/s0907444904019158"
+  },
+  "the regulation of rabbit skeletal muscle contraction": {
+   "file": "papers/8e206f6250d2c460.txt.gz",
+   "sha256": "349965e833e058fa9ae19a34d6c6ad1e3e742e635e85bdd5711cad887e3198db",
+   "n": 3323,
+   "doi": "10.1016/s0021-9258(18)62016-2"
+  },
+  "universal sample preparation method for proteome analysis": {
+   "file": "papers/e1b3e308e271eb31.txt.gz",
+   "sha256": "2bc60a90af0bb756473b977b2e9344b1dbb299c3fd17804bf6a18c8df83b13d1",
+   "n": 6057,
+   "doi": "10.1038/nmeth.1322"
+  },
+  "comparing the areas under two or more correlated receiver operating characteristic curves a nonparametric approach": {
+   "file": "papers/d8088c1d9a97f3fa.txt.gz",
+   "sha256": "5353493fb59514b700d8c41c654a90e50a7ce360c41426e9bc55a42f8752d846",
+   "n": 15242,
+   "doi": "10.2307/2531595"
+  },
+  "fast gapped read alignment with bowtie 2": {
+   "file": "papers/1f287ea7282971e1.txt.gz",
+   "sha256": "13d05feccc56a5948144756e69803b650417e7ef29ef4f4b58570f95400ffc04",
+   "n": 37212,
+   "doi": "10.1038/nmeth.1923"
+  },
+  "modeling valuations for euroqol health states": {
+   "file": "papers/105024853d76d460.txt.gz",
+   "sha256": "d7437326b8e2498b19a24e5853ef69d8d580b03e14d1d802fefbb74380ddcfd0",
+   "n": 3700,
+   "doi": "10.1097/00005650-199711000-00002"
+  },
+  "robins i a tool for assessing risk of bias in non randomised studies of interventions": {
+   "file": "papers/971123abc140bcde.txt.gz",
+   "sha256": "eadee83e86445eeb1583692c870fa72786b0b9f676b74508d0d9b5a9091ce830",
+   "n": 8344,
+   "doi": "10.1136/bmj.i4919"
+  },
+  "the american rheumatism association 1987 revised criteria for the classification of rheumatoid arthritis": {
+   "file": "papers/68c3c554cfee0580.txt.gz",
+   "sha256": "11c15eaace230aa849c9572a616af9ca724862a1b4ce8d228ea3df5219af9ba1",
+   "n": 16898,
+   "doi": "10.1002/art.1780310302"
+  },
+  "moderated estimation of fold change and dispersion for rna seq data with deseq2": {
+   "file": "papers/4886aea8b9ce6f44.txt.gz",
+   "sha256": "74f2c255e759da3e89f51f44cbefe13afaa6c1dbcc41fa22de1f0ea8365f8558",
+   "n": 50970,
+   "doi": "10.1186/s13059-014-0550-8"
+  },
+  "gatewaytm vectors for agrobacterium mediated plant transformation": {
+   "file": "papers/55d31e843e6bb79f.txt.gz",
+   "sha256": "b8b718cfe1e7a69cf065b4a8b6acaacf32cc2b82049437312b6e99ce54969658",
+   "n": 3079,
+   "doi": "10.1016/s1360-1385(02)02251-3"
+  },
+  "statistical significance for genomewide studies": {
+   "file": "papers/d48bfd3fcb97e9ac.txt.gz",
+   "sha256": "b58265c2b10ea7074e0e1c6801acc0f086b93ce885e21b5631755e1b0f080125",
+   "n": 7895,
+   "doi": "10.1073/pnas.1530509100"
+  },
+  "differential expression analysis for sequence count data": {
+   "file": "papers/950e603db9a07bf1.txt.gz",
+   "sha256": "5f2bd3bede897bebfd5f8f3cbcbc021ce0d0e57de2d551406402e4e279cc78d8",
+   "n": 12427,
+   "doi": "10.1186/gb-2010-11-10-r106"
+  },
+  "the embl ebi search and sequence analysis tools apis in 2019": {
+   "file": "papers/e1acd7cbb92c6645.txt.gz",
+   "sha256": "9d4a8063527e030f91b9806c0426908fce6ffd2249a2aa21ac4d17d09ae6c321",
+   "n": 3623,
+   "doi": "10.1093/nar/gkz268"
+  },
+  "integrating single cell transcriptomic data across different conditions technologies and species": {
+   "file": "papers/2aeb3610f1a9737b.txt.gz",
+   "sha256": "ac2252a8ca09db364c011fe5497f7b019b8e1de6d1e53fa1a82d9d08ca1ce1d3",
+   "n": 8096,
+   "doi": "10.1038/nbt.4096"
+  },
+  "a new generation of ca2 indicators with greatly improved fluorescence properties": {
+   "file": "papers/be135348148d11d7.txt.gz",
+   "sha256": "7ec201bd53780a50db4fa6037eb24a7af613b010b91f3753bcde6bc7a072c387",
+   "n": 17130,
+   "doi": "10.1016/s0021-9258(19)83641-4"
+  },
+  "the danish national patient register": {
+   "file": "papers/47ea02d361c6c619.txt.gz",
+   "sha256": "f56a0f34da0f379022b706d04d1335f3b448a84f193cf779c9849fe0d34f19f8",
+   "n": 3185,
+   "doi": "10.1177/1403494811401482"
+  },
+  "mass spectrometric sequencing of proteins from silver stained polyacrylamide gels": {
+   "file": "papers/10ee86ba0626deaf.txt.gz",
+   "sha256": "be4fb3740b673aa0a00b52860ff4ff75744afe01afa7fb442dd0e8b50177dc8f",
+   "n": 7943,
+   "doi": "10.1021/ac950914h"
+  },
+  "bedtools a flexible suite of utilities for comparing genomic features": {
+   "file": "papers/afbd8467dc356307.txt.gz",
+   "sha256": "415ced99e8e7d36094b950609685b110247d32e1f17c3cb065cc07dce76918a9",
+   "n": 18399,
+   "doi": "10.1093/bioinformatics/btq033"
+  },
+  "drug combination studies and their synergy quantification using the chou talalay method": {
+   "file": "papers/10cb274481cf392b.txt.gz",
+   "sha256": "16770c0d053e12706e0da1e5d32b7792b5322eea4d624d751b3d79af87429e4d",
+   "n": 4018,
+   "doi": "10.1158/0008-5472.can-09-1947"
+  },
+  "the genotype tissue expression gtex project": {
+   "file": "papers/9a8f6e501510d77c.txt.gz",
+   "sha256": "0c4729991bebf696ca83e4746834fb236ab57c6bb01f9712eb484362f3f480ac",
+   "n": 6253,
+   "doi": "10.1038/ng.2653"
+  },
+  "the positive and negative syndrome scale panss for schizophrenia": {
+   "file": "papers/9021a9c333e63203.txt.gz",
+   "sha256": "334e2dc566928eef76b020bce2dbffecfd08f9016fef578ca7ab408acb8630eb",
+   "n": 16991,
+   "doi": "10.1093/schbul/13.2.261"
+  },
+  "espript analysis of multiple sequence alignments in postscript": {
+   "file": "papers/cfa7de5afa763379.txt.gz",
+   "sha256": "afd68531f7f7a6545501623508b48c7b04c5ff29892c10bd6c2a56bf0387ee80",
+   "n": 2623,
+   "doi": "10.1093/bioinformatics/15.4.305"
+  },
+  "antiinflammatory therapy with canakinumab for atherosclerotic disease": {
+   "file": "papers/fac2a9eb77c4dfe8.txt.gz",
+   "sha256": "009a73acacdad4ca95fe934373ab58d5b4369da34a58d10a968e6d1332c9aa2f",
+   "n": 5795,
+   "doi": "10.1056/nejmoa1707914"
+  },
+  "an integrated encyclopedia of dna elements in the human genome": {
+   "file": "papers/8a76432b87e26059.txt.gz",
+   "sha256": "848bbb36c292b0901fa4369566419b9e033c7e32a72507ad87054469cc723786",
+   "n": 14613,
+   "doi": "10.1038/nature11247"
+  },
+  "the 16 item quick inventory of depressive symptomatology qids clinician rating qids c and self report qids sr a psychometric evaluation in patients with chronic major depression": {
+   "file": "papers/f6c70aeafeb9c8d6.txt.gz",
+   "sha256": "c6a89b26a513a59dc80f40df29c3be72f98f8307963564cb228db39bf6914540",
+   "n": 2850,
+   "doi": "10.1016/s0006-3223(02)01866-8"
+  },
+  "critical evaluation of the newcastle ottawa scale for the assessment of the quality of nonrandomized studies in meta analyses": {
+   "file": "papers/aec1eeac0f86f85b.txt.gz",
+   "sha256": "2030099177d414ab946e73e87bffd815e71a90bafb6f05d7c9aaa1619c925cb9",
+   "n": 10757,
+   "doi": "10.1007/s10654-010-9491-z"
+  },
+  "full length transcriptome assembly from rna seq data without a reference genome": {
+   "file": "papers/4b4c4f1d7043efd3.txt.gz",
+   "sha256": "bca4d701763888be5ba0dfa771aade112a37d2c16a868911af0f8fcffe2cebc3",
+   "n": 15469,
+   "doi": "10.1038/nbt.1883"
+  },
+  "andromeda a peptide search engine integrated into the maxquant environment": {
+   "file": "papers/19e0d000842c7b54.txt.gz",
+   "sha256": "add657442a1f53a5bdc42e02a5be5e0d7d0bd78ff41a051187b38f12234ce658",
+   "n": 4453,
+   "doi": "10.1021/pr101065j"
+  },
+  "quast quality assessment tool for genome assemblies": {
+   "file": "papers/0279ffef03ff4372.txt.gz",
+   "sha256": "3e35a411ff9764866b640e5e7f1e208a65db8cdf57c452f3dcfd2d364100cb96",
+   "n": 6033,
+   "doi": "10.1093/bioinformatics/btt086"
+  },
+  "cancer statistics in china 2015": {
+   "file": "papers/31b8939e26f46579.txt.gz",
+   "sha256": "e143fe7f7739ae4699fe02a3b7edcf474316bc387e77c04c0a5518b0362a8fcf",
+   "n": 13545,
+   "doi": "10.3322/caac.21338"
+  },
+  "qbase relative quantification framework and software for management and automated analysis of real time quantitative pcr data": {
+   "file": "papers/21b6d93c519c04a1.txt.gz",
+   "sha256": "9f766d7b5178959b8ac76974bc6dfb0ea733f81414a7af671392c6ddc0ed9c50",
+   "n": 3293,
+   "doi": "10.1186/gb-2007-8-2-r19"
+  },
+  "dissociable intrinsic connectivity networks for salience processing and executive control": {
+   "file": "papers/2d33bbf88a1bd801.txt.gz",
+   "sha256": "b1315da6800e027ca7e00dc5b72f55dcf47111bf34a368e1b9783c5ad2d93e9d",
+   "n": 5740,
+   "doi": "10.1523/jneurosci.5587-06.2007"
+  },
+  "a comprehensive set of sequence analysis programs for the vax": {
+   "file": "papers/4370f592f6025d68.txt.gz",
+   "sha256": "c606fe5538b6c0d3c67f217c57e31c36f935450ce6e87934f0d72bd63869694d",
+   "n": 14448,
+   "doi": "10.1093/nar/12.1part1.387"
+  },
+  "the danish civil registration system": {
+   "file": "papers/0a808034a5bf5e3e.txt.gz",
+   "sha256": "da810e3fede6574c014ef24f4c9c0795502b2ce4c3caa7b089261e7f62bd1fcf",
+   "n": 3191,
+   "doi": "10.1177/1403494810387965"
+  },
+  "the redcap consortium building an international community of software platform partners": {
+   "file": "papers/6f757e3e1519477a.txt.gz",
+   "sha256": "18bbe7f042a93065246e88c2245f56a34fcb491f5b459971bb836653b9d4a135",
+   "n": 9868,
+   "doi": "10.1016/j.jbi.2019.103208"
+  },
+  "rsem accurate transcript quantification from rna seq data with or without a reference genome": {
+   "file": "papers/68598254bc84c292.txt.gz",
+   "sha256": "e41403c70f22120f75dba0b461e292682b35ef218675880f46ed027d62927b32",
+   "n": 14236,
+   "doi": "10.1186/1471-2105-12-323"
+  },
+  "unicycler resolving bacterial genome assemblies from short and long sequencing reads": {
+   "file": "papers/0357ec4507ad111f.txt.gz",
+   "sha256": "6e2df524600f61941991c7873c781b862e9b0734733d336edd03eaadbaec7aa0",
+   "n": 4491,
+   "doi": "10.1371/journal.pcbi.1005595"
+  },
+  "unified segmentation": {
+   "file": "papers/87130c60e4fd715a.txt.gz",
+   "sha256": "e40e3652398fbee8a47e0647820fa75437a05f84ecf39502485f328fcfa67973",
+   "n": 6503,
+   "doi": "10.1016/j.neuroimage.2005.02.018"
+  },
+  "ultrafast and memory efficient alignment of short dna sequences to the human genome": {
+   "file": "papers/ec33be66b17db4ad.txt.gz",
+   "sha256": "30d147d28222df3771be4569711ad25786acf9213b86892105a727c1cbeae1fb",
+   "n": 18013,
+   "doi": "10.1186/gb-2009-10-3-r25"
+  },
+  "the perseus computational platform for comprehensive analysis of prote omics data": {
+   "file": "papers/9a5722dedad5a00f.txt.gz",
+   "sha256": "e2e89d284e702c69b9e01b9f1249f689af1eac12b3dd1720aa2ee324e1ea4c9b",
+   "n": 5354,
+   "doi": "10.1038/nmeth.3901"
+  },
+  "fast robust automated brain extraction": {
+   "file": "papers/c460feca08d356c2.txt.gz",
+   "sha256": "ca68aed43a4021d1ad42ec1cbc0014bd50e4e1ac3634f0ef546e883363900ff2",
+   "n": 8676,
+   "doi": "10.1002/hbm.10062"
+  },
+  "the european organization for research and treatment of cancer qlq c30 a quality of life instrument for use in international clinical trials in oncology": {
+   "file": "papers/ef95ff540511beb6.txt.gz",
+   "sha256": "2150f5032121590e265ba6a84cc19aeecf6dd840e4b872416ed0ff3df08bbc0c",
+   "n": 11613,
+   "doi": "10.1093/jnci/85.5.365"
+  },
+  "succinate is an inflammatory signal that induces il 1 through hif 1": {
+   "file": "papers/f6014955185dee3e.txt.gz",
+   "sha256": "4df602deaae581b523d252e23551ef4b6ffd9e33cd60d885df71967da40722b3",
+   "n": 2615,
+   "doi": "10.1038/nature11986"
+  },
+  "nivolumab versus docetaxel in advanced nonsquamous non small cell lung cancer": {
+   "file": "papers/0329021a5539f7ca.txt.gz",
+   "sha256": "fe7c79e16a17b9aa65d1123d848299d9202a270522affc59eead236679b4eff4",
+   "n": 7467,
+   "doi": "10.1056/nejmoa1507643"
+  },
+  "comparative protein modelling by satisfaction of spatial restraints": {
+   "file": "papers/9107580cc015c905.txt.gz",
+   "sha256": "1c8d8a0f4f6d3012e31095bddbfbfc9f7a72a1783126a9d7de0d2bf13859d1a3",
+   "n": 11234,
+   "doi": "10.1006/jmbi.1993.1626"
+  },
+  "a multi modal parcellation of human cerebral cortex": {
+   "file": "papers/c976311298f25b45.txt.gz",
+   "sha256": "6ae361e7662feabd16a528bc4e18f31b368a328e414783ae826f96923c70a57e",
+   "n": 3419,
+   "doi": "10.1038/nature18933"
+  },
+  "fieldtrip open source software for advanced analysis of meg eeg and invasive electrophysiological data": {
+   "file": "papers/0d1a5b04efac6495.txt.gz",
+   "sha256": "9fa5109fffae0c303c4a2d093afbc9ff4fee18e553f25f45fe1bbc0739a39568",
+   "n": 7246,
+   "doi": "10.1155/2011/156869"
+  },
+  "cancer statistics 2014": {
+   "file": "papers/c42ea9325fd6db58.txt.gz",
+   "sha256": "8cad7a258f9e2c1301af215a89aed80b0d6f401e4ad6c31f5c331ad82906646f",
+   "n": 10744,
+   "doi": "10.3322/caac.21208"
+  },
+  "protocol for micro purification enrichment pre fractionation and storage of peptides for proteomics using stagetips": {
+   "file": "papers/e6c610bcdb2b949e.txt.gz",
+   "sha256": "8c7c88dad24c2abbd620f836e703607833026e7c38a1069afa188b5a050c9394",
+   "n": 3371,
+   "doi": "10.1038/nprot.2007.261"
+  },
+  "nonparametric statistical testing of eeg and meg data": {
+   "file": "papers/598a6fa4bf00c73a.txt.gz",
+   "sha256": "67196d3bc8135efb0ce34e9f23b490af9d3706cfea6cb029159e85ef336b84ad",
+   "n": 6255,
+   "doi": "10.1016/j.jneumeth.2007.03.024"
+  },
+  "improved methods for building protein models in electron density maps and the location of errors in these models": {
+   "file": "papers/43b2d3a9e1776949.txt.gz",
+   "sha256": "3cc6409549d251723bb3b70fc3ff6ce4bb29c2b19c24eb1c66e99ca38cfbfadb",
+   "n": 13185,
+   "doi": "10.1107/s0108767390010224"
+  },
+  "decision curve analysis a novel method for evaluating prediction models": {
+   "file": "papers/536ddadc56d18f3e.txt.gz",
+   "sha256": "b9221b6f1dd138b3b6eb758849a7393336c213d88544a3f3e49840c0f3506a6c",
+   "n": 3026,
+   "doi": "10.1177/0272989x06295361"
+  },
+  "a film detection method for tritium labelled proteins and nucleic acids in polyacrylamide gels": {
+   "file": "papers/fbdf65414a4730a3.txt.gz",
+   "sha256": "173e7c1ff5d4f19f23fd6b7a0d396aef9d5b7db74bd192afdca9811adad8292c",
+   "n": 8619,
+   "doi": "10.1111/j.1432-1033.1974.tb03599.x"
+  },
+  "new response evaluation criteria in solid tumours revised recist guideline version 1 1": {
+   "file": "papers/7e860800a7f549fc.txt.gz",
+   "sha256": "2d8e6ba2924ba3811ea62afd761b26e1f060a16872371e072672d063e000330d",
+   "n": 20227,
+   "doi": "10.1016/j.ejca.2008.10.026"
+  },
+  "lysine acetylation targets protein complexes and co regulates major cellular functions": {
+   "file": "papers/4a304816d3fc1fb9.txt.gz",
+   "sha256": "3efdfcac983aa030809229e0114e4fb1f43b6c2970ebe8bb28ea023bf3747505",
+   "n": 3410,
+   "doi": "10.1126/science.1175371"
+  },
+  "comprehensive integration of single cell data": {
+   "file": "papers/007e2c109299cb9b.txt.gz",
+   "sha256": "ef04ed1342d46fe89f01cc3422666be4bfbd7d80af8a2404d9700e503dc168b5",
+   "n": 8809,
+   "doi": "10.1016/j.cell.2019.05.031"
+  },
+  "phenix a comprehensive python based system for macromolecular structure solution": {
+   "file": "papers/62ff5dfef6035e90.txt.gz",
+   "sha256": "cc98e89efe611b12e1f1c2cc23e2c43381543baa09b034ba8b3e42454fed0365",
+   "n": 19863,
+   "doi": "10.1107/s0907444909052925"
+  },
+  "measurement of health status ascertaining the minimal clinically important difference": {
+   "file": "papers/49780d0d1fa55827.txt.gz",
+   "sha256": "07578a5a795ee845b83efa70218ddf620146198a0d8fd67b2aa5b2adc1fcdc33",
+   "n": 3725,
+   "doi": "10.1016/0197-2456(89)90005-6"
+  },
+  "genome engineering using the crispr cas9 system": {
+   "file": "papers/4ec8184840b4cff2.txt.gz",
+   "sha256": "36c09f33454bd3af720f09841b66d24e730c3f4bf26f0aa528718eefc8ffae2c",
+   "n": 8506,
+   "doi": "10.1038/nprot.2013.143"
+  },
+  "htseq a python framework to work with high throughput sequencing data": {
+   "file": "papers/fdcb39fd566f4d60.txt.gz",
+   "sha256": "863eb97c40d53dfec6a140b6b63c25681ab5a84edf77faa5259e4b605b6de1af",
+   "n": 15208,
+   "doi": "10.1093/bioinformatics/btu638"
+  },
+  "macromolecular structure determination using x rays neutrons and electrons recent developments in phenix": {
+   "file": "papers/01754dbedbfb6d85.txt.gz",
+   "sha256": "5be336d17954c35d8b7f402e3af9404f9a3cb630c989215e06ff1769f8602cf1",
+   "n": 3619,
+   "doi": "10.1107/s2059798319011471"
+  },
+  "predicting the effects of coding non synonymous variants on protein function using the sift algorithm": {
+   "file": "papers/4a87725f9bceb9f8.txt.gz",
+   "sha256": "7bb0358f5a465e15d2ca86e074e0fef10dfac26fce22721a129f789a6a0344fc",
+   "n": 5528,
+   "doi": "10.1038/nprot.2009.86"
+  },
+  "fast scalable generation of high quality protein multiple sequence alignments using clustal omega": {
+   "file": "papers/fce065d40f3f6652.txt.gz",
+   "sha256": "023e360a6b286729ac24077fd84755341254286fe207d5f3474dcd6ca800f676",
+   "n": 11692,
+   "doi": "10.1038/msb.2011.75"
+  },
+  "a transcriptome database for astrocytes neurons and oligodendrocytes a new resource for understanding brain development and function": {
+   "file": "papers/a7d8308a4dd77142.txt.gz",
+   "sha256": "1ce55bc17a9adb02512a4882e1d52fbf25d339f8fd448a7b8e82a3fba429bd02",
+   "n": 2583,
+   "doi": "10.1523/jneurosci.4178-07.2008"
+  },
+  "comprehensive genomic characterization defines human glioblastoma genes and core pathways": {
+   "file": "papers/bc7ed8a6c37f2f68.txt.gz",
+   "sha256": "5db5d2ac0cf7258215dfa6047c32c057b2b458728c085a603482ca2f42dca660",
+   "n": 6421,
+   "doi": "10.1038/nature07385"
+  },
+  "cancer statistics 2012": {
+   "file": "papers/62486fd2f0140b95.txt.gz",
+   "sha256": "853238bc30d42fd71e9299d100433a5b6b38aec928383741ac45ec32b2e63c13",
+   "n": 10710,
+   "doi": "10.3322/caac.20138"
+  },
+  "the ccpn data model for nmr spectroscopy development of a software pipeline": {
+   "file": "papers/8442ccfca13c5110.txt.gz",
+   "sha256": "54fef71f17fa8eab6af08090f31a705dedd01620761d486ae9e00eb3cb96f471",
+   "n": 2711,
+   "doi": "10.1002/prot.20449"
+  },
+  "phosphorylation and regulation of akt pkb by the rictor mtor complex": {
+   "file": "papers/a2f9acedd168c47c.txt.gz",
+   "sha256": "74b0cf870b099ea207f858bb751cbbaadbce0c75ad495a1b98f073872b6d6f57",
+   "n": 5514,
+   "doi": "10.1126/science.1106148"
+  },
+  "relationship between the inhibition constant ki and the concentration of inhibitor which causes 50 per cent inhibition i50 of an enzymatic reaction": {
+   "file": "papers/a2b7aee16deaea5e.txt.gz",
+   "sha256": "dd73edc300dd5d1567ae5cedeec073329267518f2873a254dd74fc2c9a435904",
+   "n": 12788,
+   "doi": "10.1016/0006-2952(73)90196-2"
+  },
+  "the minimal preprocessing pipelines for the human connectome project": {
+   "file": "papers/347d6e841549d8f8.txt.gz",
+   "sha256": "e0179aeb946ad296b60b8a60314ab9947f159a159b421a2560d66ae5376983c5",
+   "n": 3762,
+   "doi": "10.1016/j.neuroimage.2013.04.127"
+  },
+  "an automated labeling system for subdividing the human cerebral cortex on mri scans into gyral based regions of interest": {
+   "file": "papers/1bb8725f2c00d48d.txt.gz",
+   "sha256": "2160444aa0539de309da4500b483cbab1bca3010315e40d261f04ab7fdbe538b",
+   "n": 9495,
+   "doi": "10.1016/j.neuroimage.2006.01.021"
+  },
+  "new guidelines to evaluate the response to treatment in solid tumors": {
+   "file": "papers/99e1302df1379dc6.txt.gz",
+   "sha256": "29ab820ef78a4364e2ef283063c1e80b7bde428106d0261ed9894c6858571623",
+   "n": 14187,
+   "doi": "10.1093/jnci/92.3.205"
+  },
+  "a new spm toolbox for combining probabilistic cytoarchitectonic maps and functional imaging data": {
+   "file": "papers/d2fdcc334950d766.txt.gz",
+   "sha256": "5d69db66f842e34abf1f4eca0220d87d1ee410193e6b20bb925e93ddc1dfc4f6",
+   "n": 3570,
+   "doi": "10.1016/j.neuroimage.2004.12.034"
+  },
+  "kegg new perspectives on genomes pathways diseases and drugs": {
+   "file": "papers/a228c08d9e64180d.txt.gz",
+   "sha256": "178f916c64b775b022acd3807e8ae83dc1353614ffc9c2e2cd425b4bc2de5c91",
+   "n": 5752,
+   "doi": "10.1093/nar/gkw1092"
+  },
+  "analyzing real time pcr data by the comparative ct method": {
+   "file": "papers/198469edbb8dec17.txt.gz",
+   "sha256": "c601a64858c6c202a349a0cfc3997600a3fe7c37d0360b8bbfe42b31a7b04fd5",
+   "n": 19331,
+   "doi": "10.1038/nprot.2008.73"
+  },
+  "external review and validation of the swedish national inpatient register": {
+   "file": "papers/23253fe7923e9d2c.txt.gz",
+   "sha256": "88f4c2ebbf0315b219a7425b9b9a8bf038fa8d1621d362535698f179b34656ad",
+   "n": 3584,
+   "doi": "10.1186/1471-2458-11-450"
+  },
+  "functional connectivity in the motor cortex of resting human brain using echo planar mri": {
+   "file": "papers/23966c92adfc4079.txt.gz",
+   "sha256": "cecc6fe0c20a08477e8d64a63e155497e4404abdfaa55c2fa2967f7e90061d5a",
+   "n": 8027,
+   "doi": "10.1002/mrm.1910340409"
+  },
+  "a more accurate method to estimate glomerular filtration rate from serum creatinine a new prediction equation": {
+   "file": "papers/d3fa5b00af0237b7.txt.gz",
+   "sha256": "4db62e839b2b0dc58090f336817808b4b0e38a48de577fc4b9232fc6e5560f7e",
+   "n": 13178,
+   "doi": "10.7326/0003-4819-130-6-199903160-00002"
+  },
+  "functional profiling of the saccharomyces cerevisiae genome": {
+   "file": "papers/4c36fad77ca8726d.txt.gz",
+   "sha256": "09928474a20416b2c1f2a1b15ec0c57044a46a7bab18542693c542d238021864",
+   "n": 3672,
+   "doi": "10.1038/nature00935"
+  },
+  "schedule for affective disorders and schizophrenia for school age children present and lifetime version k sads pl initial reliability and validity data": {
+   "file": "papers/1a70b782dcaeab98.txt.gz",
+   "sha256": "95bba724399c519dd4fb5424205f77bcadc6bc87e51878445972e10c6c8e5327",
+   "n": 7777,
+   "doi": "10.1097/00004583-199707000-00021"
+  },
+  "understanding the warburg effect the metabolic requirements of cell proliferation": {
+   "file": "papers/9e807a32c1738f90.txt.gz",
+   "sha256": "000fe2d2822413bb0b298d9a8ce6746c69dee924f4fc93df900a297305517cb6",
+   "n": 11333,
+   "doi": "10.1126/science.1160809"
+  },
+  "screening gt recombinant clones by hybridization to single plaques in situ": {
+   "file": "papers/dfee0965f8a05c6d.txt.gz",
+   "sha256": "192aefdb7db74d27285422439a555a271452c83ebf325dcd4dbdb82877cb2174",
+   "n": 4629,
+   "doi": "10.1126/science.322279"
+  },
+  "differential gene and transcript expression analysis of rna seq experiments with tophat and cufflinks": {
+   "file": "papers/8f82a74d193fb764.txt.gz",
+   "sha256": "f64d9701ba43b7cf25e5358efcf034df75a641cd97c94d5eee03a3cf3370c7f6",
+   "n": 10047,
+   "doi": "10.1038/nprot.2012.016"
+  },
+  "the cbio cancer genomics portal an open platform for exploring multidimensional cancer genomics data": {
+   "file": "papers/385f9cc327c8c5c9.txt.gz",
+   "sha256": "71545bb37aa94037e8aedcdcbe07682e8c486b991bac6b9eaf643cb38c1c479f",
+   "n": 11746,
+   "doi": "10.1158/2159-8290.cd-12-0095"
+  },
+  "transparent reporting of a multivariable prediction model for individual prognosis or diagnosis tripod explanation and elaboration": {
+   "file": "papers/7dc6eb11ba438615.txt.gz",
+   "sha256": "089ad54f56ac9a20a5015666fbe3618a697673a767b5b7ca67476ba9a99b070b",
+   "n": 2885,
+   "doi": "10.7326/m14-0698"
+  },
+  "a program for annotating and predicting the effects of single nucleotide polymorphisms snpeff": {
+   "file": "papers/de9ffeb7d5b5b865.txt.gz",
+   "sha256": "6a341e337be03e251136f01e5d488e74bde07d12942e749f94ed5772170e83c2",
+   "n": 7648,
+   "doi": "10.4161/fly.19695"
+  },
+  "standardisation of spirometry": {
+   "file": "papers/058c57013996b1dc.txt.gz",
+   "sha256": "32de3e385c61325c630208e1e4f6336163f75f5003a4d0f6dd5b2ab26d592f5e",
+   "n": 12230,
+   "doi": "10.1183/09031936.05.00034805"
+  },
+  "the pfam protein families database in 2019": {
+   "file": "papers/4e7a5f4eb58f3271.txt.gz",
+   "sha256": "884d4c787488284229fd26ddc491f5c2adc752637a759c3dfb0b0bdc4e712b53",
+   "n": 3583,
+   "doi": "10.1093/nar/gky995"
+  },
+  "near optimal probabilistic rna seq quantification": {
+   "file": "papers/74b02ab90ecd8eb8.txt.gz",
+   "sha256": "13e508aee2694f5af258623d2ddfab277a1957e4bbb837c3bd107b25d15ade4b",
+   "n": 6528,
+   "doi": "10.1038/nbt.3519"
+  },
+  "haploview analysis and visualization of ld and haplotype maps": {
+   "file": "papers/267fb435e9606634.txt.gz",
+   "sha256": "0043ef4d96490cb7d52d2480434b8ad98aa986673e69a4b69bf618e7dd405479",
+   "n": 12472,
+   "doi": "10.1093/bioinformatics/bth457"
+  },
+  "a statistical model for identifying proteins by tandem mass spectrometry": {
+   "file": "papers/47785ee45dc2265a.txt.gz",
+   "sha256": "cd08d84de281894e4804a7ca3853bf9583e7a41db55146d74362e2efa466270a",
+   "n": 4003,
+   "doi": "10.1021/ac0341261"
+  },
+  "whole brain segmentation automated labeling of neuroanatomical structures in the human brain": {
+   "file": "papers/6a3f82c4d35aacc1.txt.gz",
+   "sha256": "6408ffbc266578e62e17e90f489fee46930a2a76ec16824b07fb748424667afa",
+   "n": 6902,
+   "doi": "10.1016/s0896-6273(02)00569-x"
+  },
+  "cancer statistics 2021": {
+   "file": "papers/b0821958b2168264.txt.gz",
+   "sha256": "b9c7b21775ee72699fd357ca82fd27464b0dae2e3f24b8502191c7980ff5760b",
+   "n": 11093,
+   "doi": "10.3322/caac.21654"
+  },
+  "assessing the performance of prediction models a framework for traditional and novel measures": {
+   "file": "papers/6f03b6e541ba9c58.txt.gz",
+   "sha256": "6b879c8ace6f606f0fddafbdbf5ec22ce46c431f60a85c3675d08e2bd1562f61",
+   "n": 3230,
+   "doi": "10.1097/ede.0b013e3181c30fb2"
+  },
+  "the capsaicin receptor a heat activated ion channel in the pain pathway": {
+   "file": "papers/1a0ed1318b2b740d.txt.gz",
+   "sha256": "c2ec592d1df5a00b2080fe5b1f2e9d9e1ecc5ad1c9928e2f8b85535412c13932",
+   "n": 7393,
+   "doi": "10.1038/39807"
+  },
+  "a method and server for predicting damaging missense mutations": {
+   "file": "papers/23ac85a3a8259c34.txt.gz",
+   "sha256": "1396b66161a25fa1f2ae8af258e016927641a029048fc14fef2411fa07f49cf1",
+   "n": 10588,
+   "doi": "10.1038/nmeth0410-248"
+  },
+  "threshold free cluster enhancement addressing problems of smoothing threshold dependence and localisation in cluster inference": {
+   "file": "papers/a739034aeadbb18e.txt.gz",
+   "sha256": "d7fac83c26c3372d44fa1a7339d0221351d80e8dab352785016b2d80bdd98f01",
+   "n": 4243,
+   "doi": "10.1016/j.neuroimage.2008.03.061"
+  },
+  "quadas 2 a revised tool for the quality assessment of diagnostic accuracy studies": {
+   "file": "papers/4720697c8accf560.txt.gz",
+   "sha256": "eda9a696883862e12c6a73d8c554a302e490251caa638251bcc21ecd1f67626a",
+   "n": 8142,
+   "doi": "10.7326/0003-4819-155-8-201110180-00009"
+  },
+  "the ccp4 suite programs for protein crystallography": {
+   "file": "papers/79d5dbc2afdb6d7a.txt.gz",
+   "sha256": "49e53d4718358c8718ff22e97e9082d9c70f3593ad1344f5ac05b0bb93842447",
+   "n": 16502,
+   "doi": "10.1107/s0907444994003112"
+  },
+  "the scare 2020 guideline updating consensus surgical case report scare guidelines": {
+   "file": "papers/6fddb5ee088dc996.txt.gz",
+   "sha256": "13a2e25c4d608d6d9d385094af55df0fca15bec4c45c55d59d0bdcb1dc686d87",
+   "n": 4876,
+   "doi": "10.1016/j.ijsu.2020.10.034"
+  },
+  "cortical surface based analysis i segmentation and surface reconstruction": {
+   "file": "papers/fd1f0848f40c62b4.txt.gz",
+   "sha256": "44c8776b71dbb82d4ddf8be6ae88c7e2c44fd0cb8c34ae2d7cd364cb0b9a44fa",
+   "n": 8605,
+   "doi": "10.1006/nimg.1998.0395"
+  },
+  "a new equation to estimate glomerular filtration rate": {
+   "file": "papers/60de4f3a2ea3a268.txt.gz",
+   "sha256": "5704bbd3eab497511c5f55302b23ff7af460d746931be1d45e7dc25895610b37",
+   "n": 18372,
+   "doi": "10.7326/0003-4819-150-9-200905050-00006"
+  },
+  "estimating the sample mean and standard deviation from the sample size median range and or interquartile range": {
+   "file": "papers/90295a9883132f60.txt.gz",
+   "sha256": "d160e7b79309aa3ccdd4fdcc150b024b96846e2aadf7516552b1e1973dd7a0b0",
+   "n": 5213,
+   "doi": "10.1186/1471-2288-14-135"
+  },
+  "the organization of the human cerebral cortex estimated by intrinsic functional connectivity": {
+   "file": "papers/28b0c22cf68d3502.txt.gz",
+   "sha256": "342c3eec1956bbf568a60c26d2e5d96271bf40bd73663bbe9aa635afb1e9fdd2",
+   "n": 5992,
+   "doi": "10.1152/jn.00338.2011"
+  },
+  "bioinformatics enrichment tools paths toward the comprehensive functional analysis of large gene lists": {
+   "file": "papers/e2cd938398d8c383.txt.gz",
+   "sha256": "76514ab374216e2f67d4259a119717a40488357cb9a6fd0801e7a8ce3ab9e7f9",
+   "n": 11894,
+   "doi": "10.1093/nar/gkn923"
+  },
+  "a reproducible evaluation of ants similarity metric performance in brain image registration": {
+   "file": "papers/def39432af1c9d65.txt.gz",
+   "sha256": "ded384be1cc720100255f619f03cfc5919c61fae9a725b36a09ec61d70e484c7",
+   "n": 3216,
+   "doi": "10.1016/j.neuroimage.2010.09.025"
+  },
+  "circulating micrornas as stable blood based markers for cancer detection": {
+   "file": "papers/f6dff579e85be9aa.txt.gz",
+   "sha256": "4958b9423591a309ccaa6080de207342cc7c5a6ece712034ac681b30258130c8",
+   "n": 6655,
+   "doi": "10.1073/pnas.0804549105"
+  },
+  "crystallography nmr system a new software suite for macromolecular structure determination": {
+   "file": "papers/5e3d848bf97bfdc6.txt.gz",
+   "sha256": "fedac857c52edbb11800c8e868fa7d1017ead173535a75a488f183ea10d80b14",
+   "n": 16895,
+   "doi": "10.1107/s0907444998003254"
+  },
+  "nonhybrid finished microbial genome assemblies from long read smrt sequencing data": {
+   "file": "papers/0dcc349e58580dfd.txt.gz",
+   "sha256": "4f4fb9df609c7a46ae2e96871c59c4b42f356604d34f37bc86c25d26ff284f6d",
+   "n": 3520,
+   "doi": "10.1038/nmeth.2474"
+  },
+  "a global optimisation method for robust affine registration of brain images": {
+   "file": "papers/54568bbead2d1d8a.txt.gz",
+   "sha256": "0ea71990b883d89f098410a53aa38fcd047e81edc55b0845d08abc93f20ab867",
+   "n": 5634,
+   "doi": "10.1016/s1361-8415(01)00036-6"
+  },
+  "refinement of macromolecular structures by the maximum likelihood method": {
+   "file": "papers/6139ddb5631be92a.txt.gz",
+   "sha256": "d148b94887a98ece86a948ec6f64ca2869c8e6520a7b1ea6981248053187d736",
+   "n": 14441,
+   "doi": "10.1107/s0907444996012255"
+  },
+  "empirical statistical model to estimate the accuracy of peptide identifications made by ms ms and database search": {
+   "file": "papers/8ffe79f206a174ea.txt.gz",
+   "sha256": "66430c00ab4d682dbff202a21312eeba0f9703a0a045aed44c72bec62306365c",
+   "n": 4249,
+   "doi": "10.1021/ac025747h"
+  },
+  "spurious but systematic correlations in functional connectivity mri networks arise from subject motion": {
+   "file": "papers/2d6b1adc6dc7def0.txt.gz",
+   "sha256": "ef8bfb3d3d3b1ca07ca20cb431360c3c5e82e83d2f73eaa0452ab13840991fe8",
+   "n": 6009,
+   "doi": "10.1016/j.neuroimage.2011.10.018"
+  }
+ }
+}

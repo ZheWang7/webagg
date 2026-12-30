@@ -1,0 +1,142 @@
+{
+ "protocol": {
+  "cohort": "cite_v3",
+  "prior_cohorts": [
+   "cite_v1",
+   "cite_v2"
+  ],
+  "eps": 0.6,
+  "arms": [
+   0.9,
+   0.8,
+   0.7,
+   0.6
+  ],
+  "tau_max": 1150,
+  "delta_m": 0.05,
+  "cutoff": "2023-12-31",
+  "indexes": [
+   "openalex",
+   "europepmc"
+  ],
+  "reserve": 60,
+  "page_min": 2,
+  "page_max": 100,
+  "strata": [
+   [
+    3000,
+    6000
+   ],
+   [
+    6000,
+    12000
+   ],
+   [
+    12000,
+    24000
+   ],
+   [
+    24000,
+    64000
+   ]
+  ],
+  "year_max": 2021,
+  "elig_margin": 0.1,
+  "min_truth": 200,
+  "budget_usd": 25.0,
+  "seed": 20261225,
+  "cohort_size": 200,
+  "target_certified": null,
+  "screen_per_stratum": 110,
+  "exclude_dois": [
+   "10.1038/s41586-021-03819-2"
+  ],
+  "crosscheck_min": 0.95,
+  "max_attempts": 5
+ },
+ "status": {
+  "frozen": true,
+  "listed": 200,
+  "run": 200,
+  "certified": 198,
+  "target": null,
+  "set_aside": 0,
+  "failures": 0,
+  "complete": true
+ },
+ "interim": false,
+ "simulated": false,
+ "extensions": [],
+ "ledgers_missing": [],
+ "set_aside": {},
+ "infrastructure_failures": 0,
+ "theorem": {
+  "runs": 200,
+  "runs_crossed": 3,
+  "rate_upper95": 0.0383,
+  "max_allowance_used": 1.80633
+ },
+ "stops": [
+  {
+   "eps": 0.9,
+   "promised_recall": 0.1,
+   "runs": 200,
+   "certified": 200,
+   "violations": 0,
+   "rate_upper95": 0.0149,
+   "min_recall": 0.11772,
+   "median_recall": 0.96324
+  },
+  {
+   "eps": 0.8,
+   "promised_recall": 0.2,
+   "runs": 200,
+   "certified": 200,
+   "violations": 1,
+   "rate_upper95": 0.0235,
+   "min_recall": 0.11772,
+   "median_recall": 0.96324
+  },
+  {
+   "eps": 0.7,
+   "promised_recall": 0.3,
+   "runs": 200,
+   "certified": 200,
+   "violations": 3,
+   "rate_upper95": 0.0383,
+   "min_recall": 0.11772,
+   "median_recall": 0.96324
+  },
+  {
+   "eps": 0.6,
+   "promised_recall": 0.4,
+   "runs": 200,
+   "certified": 198,
+   "violations": 3,
+   "rate_upper95": 0.0387,
+   "min_recall": 0.11772,
+   "median_recall": 0.96325
+  }
+ ],
+ "all_cohorts": {
+  "runs": 205,
+  "theorem": {
+   "runs": 205,
+   "runs_crossed": 3,
+   "rate_upper95": 0.0374,
+   "max_allowance_used": 1.80633
+  },
+  "stops": {
+   "eps": 0.6,
+   "promised_recall": 0.4,
+   "runs": 205,
+   "certified": 201,
+   "violations": 3,
+   "rate_upper95": 0.0381,
+   "min_recall": 0.11772,
+   "median_recall": 0.96315
+  }
+ },
+ "steps_checked": 213075,
+ "steps_below": 867
+}
